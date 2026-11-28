@@ -5,8 +5,18 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://techparadice.com'
+const configuredSiteUrl = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.techparadice.com',
+)
+
+// Vercel serves www.techparadice.com as the production domain and redirects
+// the apex host to www. Keep canonicals and sitemap locations on that host even
+// when an older production environment variable still names the apex domain.
+if (configuredSiteUrl.hostname.toLowerCase() === 'techparadice.com') {
+  configuredSiteUrl.hostname = 'www.techparadice.com'
+}
+
+export const SITE_URL = configuredSiteUrl.origin
 
 export const BRAND = {
   name: 'TechParadice',
