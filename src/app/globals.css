@@ -148,6 +148,12 @@ html.dark .blog-content {
   letter-spacing: -0.5px;
 }
 
+[lang="ar"] .blog-content h2,
+[lang="ar"] .blog-content h3,
+[lang="ar"] .blog-content h4 {
+  font-family: var(--font-arabic), sans-serif;
+}
+
 html.dark .blog-content h2 {
   color: #ffffff;
 }
@@ -178,14 +184,8 @@ html.dark .blog-content h4 {
 
 .blog-content ul,
 .blog-content ol {
-  padding-left: 1.5em;
+  padding-inline-start: 1.5em;
   margin-bottom: 1.4em;
-}
-
-[dir="rtl"] .blog-content ul,
-[dir="rtl"] .blog-content ol {
-  padding-left: 0;
-  padding-right: 1.5em;
 }
 
 .blog-content li {
@@ -227,11 +227,14 @@ html.dark .blog-content b {
 }
 
 .blog-content blockquote {
-  border-left: 3px solid #5eead4;
+  border-inline-start: 3px solid #5eead4;
   margin: 1.6em 0;
   padding: 0.8em 1.2em;
   background: rgba(94, 234, 212, 0.08);
-  border-radius: 0 8px 8px 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
   color: rgba(13, 13, 13, 0.7);
   font-style: italic;
 }
@@ -241,12 +244,6 @@ html.dark .blog-content blockquote {
   color: rgba(255, 255, 255, 0.7);
 }
 
-[dir="rtl"] .blog-content blockquote {
-  border-left: none;
-  border-right: 3px solid #5eead4;
-  border-radius: 8px 0 0 8px;
-}
-
 .blog-content code {
   background: rgba(13, 13, 13, 0.06);
   border-radius: 4px;
@@ -254,6 +251,8 @@ html.dark .blog-content blockquote {
   font-size: 0.875em;
   padding: 0.15em 0.4em;
   color: #2acdaa;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 html.dark .blog-content code {
@@ -268,6 +267,9 @@ html.dark .blog-content code {
   overflow-x: auto;
   padding: 1.2em 1.4em;
   margin: 1.4em 0;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
 }
 
 html.dark .blog-content pre {

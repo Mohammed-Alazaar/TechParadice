@@ -26,10 +26,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return buildMetadata({
     title: post.metaTitle || post.title,
     description: post.metaDescription || post.excerpt,
-    keywords: post.metaKeywords,
+    keywords: [...new Set([...(post.focusKeyword ? [post.focusKeyword] : []), ...(post.secondaryKeywords ?? []), ...(post.metaKeywords ?? [])])],
     path: `/blog/${post.slug}`,
     alternatePath: `/ar/blog/${post.slug}`,
-    hasAlternate: Boolean(post.publishedAr),
+    hasAlternate: Boolean(post.publishedAr || post.draft),
   })
 }
 
@@ -42,10 +42,11 @@ export default async function BlogPostPage({ params }: Params) {
   const jsonLd = [
     {
       '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
+      '@type': 'Article',
       headline: post.title,
       description: post.excerpt,
-      author: { '@type': 'Person', name: post.author },
+      inLanguage: 'en',
+      author: ORG_REF,
       datePublished: post.date,
       dateModified: post.updatedAt ?? post.date,
       publisher: ORG_REF,

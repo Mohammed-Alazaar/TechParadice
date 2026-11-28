@@ -26,11 +26,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return buildMetadata({
     title: post.metaTitleAr || post.titleAr,
     description: post.metaDescriptionAr || post.excerptAr,
-    keywords: post.metaKeywordsAr,
+    keywords: [...new Set([...(post.focusKeywordAr ? [post.focusKeywordAr] : []), ...(post.secondaryKeywordsAr ?? []), ...(post.metaKeywordsAr ?? [])])],
     path: `/ar/blog/${post.slug}`,
     alternatePath: `/blog/${post.slug}`,
     locale: 'ar',
-    hasAlternate: Boolean(post.published),
+    hasAlternate: Boolean(post.published || post.draft),
   })
 }
 
@@ -77,11 +77,11 @@ export default async function ArBlogPostPage({ params }: Params) {
   const jsonLd = [
     {
       '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
+      '@type': 'Article',
       headline: post.titleAr,
       description: post.excerptAr,
       inLanguage: 'ar',
-      author: { '@type': 'Person', name: post.author },
+      author: ORG_REF,
       datePublished: post.date,
       dateModified: post.updatedAt ?? post.date,
       publisher: ORG_REF,
@@ -116,11 +116,11 @@ export default async function ArBlogPostPage({ params }: Params) {
             العودة إلى جميع المقالات
           </Link>
           <Badge tone="teal" className="mt-6">
-            {categoryLabels[post.category] ?? post.category}
+            {categoryLabels[post.category] ?? post.categoryAr ?? post.category}
           </Badge>
           <h1 className="mt-4 heading-h1 text-balance text-white">{post.titleAr}</h1>
           <p className="mt-6 text-[14px] text-muted">
-            {post.author} · {formatArabicDate(post.date)} · {localizeReadingTime(post.readingTime)}
+            {post.author} · {formatArabicDate(post.date)} · {localizeReadingTime(post.readingTimeAr ?? post.readingTime)}
           </p>
 
           <div className="relative mt-12 aspect-[16/8] overflow-hidden rounded-2xl bg-gradient-to-br from-teal/20 via-void to-surface">
@@ -153,7 +153,7 @@ export default async function ArBlogPostPage({ params }: Params) {
                       href={`/ar/blog/${r.slug}`}
                       className="block rounded-xl border border-border-dark bg-surface p-5 transition-all hover:-translate-y-1 hover:border-teal/40"
                     >
-                      <Badge>{categoryLabels[r.category] ?? r.category}</Badge>
+                      <Badge>{categoryLabels[r.category] ?? r.categoryAr ?? r.category}</Badge>
                       <p className="mt-3 font-display text-[17px] font-semibold text-white">
                         {r.titleAr}
                       </p>

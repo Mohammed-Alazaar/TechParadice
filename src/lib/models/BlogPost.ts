@@ -4,10 +4,12 @@ export interface IBlogPost extends Document {
   slug: string
   title: string
   excerpt: string
-  category: 'Web' | 'Design' | 'Growth' | 'Engineering'
+  category: string
+  categoryAr?: string
   author: string
   date: string
   readingTime: string
+  readingTimeAr?: string
   body: string[]
   cover?: string
   published: boolean
@@ -17,6 +19,14 @@ export interface IBlogPost extends Document {
   /** optional Arabic-specific cover; when empty the Arabic pages fall back to `cover` */
   coverAr?: string
   publishedAr: boolean
+  draft: boolean
+  tags?: string[]
+  tagsAr?: string[]
+  focusKeyword?: string
+  focusKeywordAr?: string
+  secondaryKeywords?: string[]
+  secondaryKeywordsAr?: string[]
+  importSource?: string
   // SEO meta — English (fall back to title/excerpt when empty)
   metaTitle?: string
   metaDescription?: string
@@ -32,10 +42,12 @@ const BlogPostSchema = new Schema<IBlogPost>(
     slug: { type: String, required: true, unique: true },
     title: { type: String, required: true },
     excerpt: { type: String, required: true },
-    category: { type: String, enum: ['Web', 'Design', 'Growth', 'Engineering'], required: true },
+    category: { type: String, required: true },
+    categoryAr: { type: String },
     author: { type: String, required: true },
     date: { type: String, required: true },
     readingTime: { type: String, required: true },
+    readingTimeAr: { type: String },
     body: [{ type: String }],
     cover: { type: String },
     published: { type: Boolean, default: true },
@@ -44,6 +56,14 @@ const BlogPostSchema = new Schema<IBlogPost>(
     bodyAr: [{ type: String }],
     coverAr: { type: String },
     publishedAr: { type: Boolean, default: false },
+    draft: { type: Boolean, default: false, index: true },
+    tags: [{ type: String }],
+    tagsAr: [{ type: String }],
+    focusKeyword: { type: String },
+    focusKeywordAr: { type: String },
+    secondaryKeywords: [{ type: String }],
+    secondaryKeywordsAr: [{ type: String }],
+    importSource: { type: String },
     metaTitle: { type: String },
     metaDescription: { type: String },
     metaKeywords: [{ type: String }],

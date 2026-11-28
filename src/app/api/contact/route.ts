@@ -5,6 +5,7 @@ import { BRAND } from '@/lib/utils'
 import dbConnect from '@/lib/mongodb'
 import InquiryModel from '@/lib/models/Inquiry'
 import { getPostHogClient } from '@/lib/posthog-server'
+import { verifyRecaptcha } from '@/lib/recaptcha'
 
 export const runtime = 'nodejs'
 
@@ -15,6 +16,7 @@ const schema = z.object({
   interest: z.string().min(1),
   budget: z.string().optional(),
   message: z.string().min(10),
+  recaptchaToken: z.string().min(1),
 })
 
 export async function POST(req: Request) {
@@ -34,7 +36,14 @@ export async function POST(req: Request) {
     )
   }
 
-  const data = parsed.data
+  const { recaptchaToken, ...data } = parsed.data
+  const captcha = await verifyRecaptcha(recaptchaToken)
+  if (!captcha.ok) {
+    return NextResponse.json(
+      { error: captcha.unavailable ? 'Spam protection is temporarily unavailable.' : 'Please complete the spam check and try again.' },
+      { status: captcha.unavailable ? 503 : 400 },
+    )
+  }
 
   try {
     await dbConnect()

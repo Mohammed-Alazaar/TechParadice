@@ -8,6 +8,7 @@ import { CheckCircle2, Loader2 } from 'lucide-react'
 import { Input, Textarea, Select } from '@/components/ui/Input'
 import { Button } from '@/components/ui/Button'
 import posthog from 'posthog-js'
+import { Recaptcha } from './Recaptcha'
 
 const contactSchema = z.object({
   name: z.string().min(2),
@@ -29,6 +30,8 @@ const copy = {
     budget: 'Budget (optional)',
     message: 'Tell us about your goals', messagePh: 'What would you like to achieve, improve, or launch?',
     send: 'Send message', sending: 'Sending…',
+    captchaError: 'Complete the reCAPTCHA check before sending.',
+    captchaUnavailable: 'Spam protection is unavailable. Please try again later.',
     successTitle: 'Thank you — your message is with us.',
     successBody: 'Mohammed will review it personally and aims to respond within one business day.',
     services: [
@@ -64,6 +67,8 @@ const copy = {
     budget: 'الميزانية (اختياري)',
     message: 'أخبرنا عن أهدافك', messagePh: 'ما الذي ترغب في إطلاقه أو تطويره أو تحسينه؟',
     send: 'إرسال الرسالة', sending: 'جارٍ الإرسال…',
+    captchaError: 'أكمل التحقق reCAPTCHA قبل الإرسال.',
+    captchaUnavailable: 'الحماية من الرسائل المزعجة غير متاحة. حاول مرة أخرى لاحقًا.',
     successTitle: 'شكراً لك — وصلتنا رسالتك.',
     successBody: 'سيراجع محمد رسالتك شخصياً، ويسعى إلى الرد خلال يوم عمل واحد.',
     services: [
@@ -99,6 +104,9 @@ interface ContactFormProps {
 
 export function ContactForm({ locale = 'en' }: ContactFormProps) {
   const [submitted, setSubmitted] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState('')
+  const [captchaError, setCaptchaError] = useState('')
+  const [captchaResetKey, setCaptchaResetKey] = useState(0)
   const t = copy[locale]
   const {
     register,
@@ -108,6 +116,11 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
   } = useForm<ContactInput>({ resolver: zodResolver(contactSchema) })
 
   async function onSubmit(data: ContactInput) {
+    if (!captchaToken) {
+      setCaptchaError(t.captchaError)
+      return
+    }
+    setCaptchaError('')
     const distinctId = posthog.get_distinct_id()
     const res = await fetch('/api/contact', {
       method: 'POST',
@@ -115,7 +128,7 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
         'Content-Type': 'application/json',
         'X-POSTHOG-DISTINCT-ID': distinctId ?? '',
       },
-      body: JSON.stringify(data),
+      body: JSON.stringify({ ...data, recaptchaToken: captchaToken }),
     })
     if (res.ok) {
       posthog.identify(distinctId, { name: data.name, email: data.email, company: data.company })
@@ -125,6 +138,10 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
       })
       setSubmitted(true)
       reset()
+    } else {
+      setCaptchaError(res.status === 503 ? t.captchaUnavailable : t.captchaError)
+      setCaptchaToken('')
+      setCaptchaResetKey((key) => key + 1)
     }
   }
 
@@ -153,6 +170,9 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
       </div>
 
       <Textarea label={t.message} placeholder={t.messagePh} {...register('message')} />
+
+      <Recaptcha key={captchaResetKey} onToken={setCaptchaToken} unavailableMessage={t.captchaUnavailable} />
+      {captchaError ? <p role="alert" className="text-sm text-red-500">{captchaError}</p> : null}
 
       <Button type="submit" size="lg" disabled={isSubmitting}>
         {isSubmitting ? (

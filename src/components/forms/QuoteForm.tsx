@@ -8,6 +8,7 @@ import { CheckCircle2, Loader2 } from 'lucide-react'
 import { Input, Textarea, Select } from '@/components/ui/Input'
 import { Button } from '@/components/ui/Button'
 import posthog from 'posthog-js'
+import { Recaptcha } from './Recaptcha'
 
 const quoteSchema = z.object({
   name: z.string().min(2),
@@ -33,6 +34,8 @@ const copy = {
     servicesLabel: 'Services you may need',
     message: 'Tell us about your project', messagePh: 'Share your goals, current challenges, and what success would look like.',
     send: 'Request a quote', sending: 'Sending…',
+    captchaError: 'Complete the reCAPTCHA check before sending.',
+    captchaUnavailable: 'Spam protection is unavailable. Please try again later.',
     successTitle: 'Thank you — your request is with us.',
     successBody: 'We review every request personally and aim to respond within one business day.',
     projectTypes: [
@@ -81,6 +84,8 @@ const copy = {
     servicesLabel: 'الخدمات المطلوبة',
     message: 'أخبرنا عن مشروعك', messagePh: 'شاركنا أهدافك وتحدياتك الحالية وكيف تتصور النجاح.',
     send: 'اطلب عرض سعر', sending: 'جارٍ الإرسال…',
+    captchaError: 'أكمل التحقق reCAPTCHA قبل الإرسال.',
+    captchaUnavailable: 'الحماية من الرسائل المزعجة غير متاحة. حاول مرة أخرى لاحقًا.',
     successTitle: 'شكراً لك — وصلنا طلبك.',
     successBody: 'نراجع كل طلب شخصياً، ونسعى إلى الرد خلال يوم عمل واحد.',
     projectTypes: [
@@ -127,6 +132,9 @@ interface QuoteFormProps {
 
 export function QuoteForm({ locale = 'en' }: QuoteFormProps) {
   const [submitted, setSubmitted] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState('')
+  const [captchaError, setCaptchaError] = useState('')
+  const [captchaResetKey, setCaptchaResetKey] = useState(0)
   const t = copy[locale]
   const {
     register,
@@ -139,6 +147,11 @@ export function QuoteForm({ locale = 'en' }: QuoteFormProps) {
   })
 
   async function onSubmit(data: QuoteInput) {
+    if (!captchaToken) {
+      setCaptchaError(t.captchaError)
+      return
+    }
+    setCaptchaError('')
     const distinctId = posthog.get_distinct_id()
     const res = await fetch('/api/quote', {
       method: 'POST',
@@ -146,7 +159,7 @@ export function QuoteForm({ locale = 'en' }: QuoteFormProps) {
         'Content-Type': 'application/json',
         'X-POSTHOG-DISTINCT-ID': distinctId ?? '',
       },
-      body: JSON.stringify(data),
+      body: JSON.stringify({ ...data, recaptchaToken: captchaToken }),
     })
     if (res.ok) {
       posthog.identify(distinctId, { name: data.name, email: data.email, company: data.company })
@@ -159,6 +172,10 @@ export function QuoteForm({ locale = 'en' }: QuoteFormProps) {
       })
       setSubmitted(true)
       reset()
+    } else {
+      setCaptchaError(res.status === 503 ? t.captchaUnavailable : t.captchaError)
+      setCaptchaToken('')
+      setCaptchaResetKey((key) => key + 1)
     }
   }
 
@@ -208,6 +225,9 @@ export function QuoteForm({ locale = 'en' }: QuoteFormProps) {
       </fieldset>
 
       <Textarea label={t.message} placeholder={t.messagePh} {...register('message')} />
+
+      <Recaptcha key={captchaResetKey} onToken={setCaptchaToken} unavailableMessage={t.captchaUnavailable} />
+      {captchaError ? <p role="alert" className="text-sm text-red-500">{captchaError}</p> : null}
 
       <Button type="submit" size="lg" disabled={isSubmitting}>
         {isSubmitting ? (
