@@ -14,26 +14,32 @@ function escapeXml(value: string): string {
 export async function GET() {
   const entries = await getSitemapEntries()
 
-  const urls = entries
+  // Keep the XML data deterministic and easy to read in both browsers and editors.
+  const urls = [...entries]
+    .sort((a, b) => (a.url < b.url ? -1 : a.url > b.url ? 1 : 0))
     .map((entry) => {
-      const alts = entry.alternates
+      const alternates = entry.alternates
         .map(
           (a) =>
-            `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${escapeXml(a.href)}" />`,
+            `    <xhtml:link rel="alternate" hreflang="${escapeXml(a.hreflang)}" href="${escapeXml(a.href)}" />`,
         )
         .join('\n')
-      return `  <url>
-    <loc>${escapeXml(entry.url)}</loc>${alts ? '\n' + alts : ''}
-    <lastmod>${entry.lastModified}</lastmod>
-    <changefreq>${entry.changeFrequency}</changefreq>
-    <priority>${entry.priority.toFixed(1)}</priority>
-  </url>`
+      return [
+        '  <url>',
+        `    <loc>${escapeXml(entry.url)}</loc>`,
+        ...(alternates ? [alternates] : []),
+        `    <lastmod>${escapeXml(entry.lastModified)}</lastmod>`,
+        `    <changefreq>${escapeXml(entry.changeFrequency)}</changefreq>`,
+        `    <priority>${entry.priority.toFixed(1)}</priority>`,
+        '  </url>',
+      ].join('\n')
     })
     .join('\n')
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `

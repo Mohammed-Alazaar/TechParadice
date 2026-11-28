@@ -8,6 +8,7 @@ import { CtaBanner } from '@/components/sections/CtaBanner'
 import { getPosts } from '@/lib/blog'
 import { buildMetadata } from '@/lib/seo'
 import { BasicPageSchema } from '@/components/seo/PageSchema'
+import { BlogCategoryFilter, BlogPagination } from '@/components/blog/BlogListingControls'
 
 export const revalidate = 300
 
@@ -18,11 +19,20 @@ export const metadata: Metadata = buildMetadata({
   path: '/blog',
 })
 
-const categories = ['All', 'Web', 'Design', 'Growth', 'Engineering']
+const pageSize = 9
 
-export default async function BlogPage() {
+export default async function BlogPage({ searchParams }: { searchParams?: { category?: string; page?: string } }) {
   const posts = await getPosts()
-  const [featured, ...rest] = posts
+  const knownCategories = Array.from(new Set(posts.map((post) => post.category)))
+  const activeCategory = knownCategories.includes(searchParams?.category ?? '') ? searchParams?.category ?? '' : ''
+  const filteredPosts = activeCategory ? posts.filter((post) => post.category === activeCategory) : posts
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / pageSize))
+  const requestedPage = Number(searchParams?.page ?? '1')
+  const currentPage = Number.isFinite(requestedPage) ? Math.min(Math.max(1, Math.floor(requestedPage)), totalPages) : 1
+  const pagePosts = filteredPosts.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+  const featured = currentPage === 1 ? pagePosts[0] : undefined
+  const rest = featured ? pagePosts.slice(1) : pagePosts
+  const categories = knownCategories.map((value) => ({ value, label: value }))
 
   return (
     <>
@@ -44,26 +54,11 @@ export default async function BlogPage() {
         }
         description="Clear, practical perspectives on strategy, design, engineering, SEO, and sustainable growth."
       >
-        <ul className="flex flex-wrap gap-2" aria-label="Categories">
-          {categories.map((c, i) => (
-            <li key={c}>
-              <button
-                type="button"
-                className={
-                  i === 0
-                    ? 'rounded-full border border-teal bg-teal/10 px-4 py-1.5 text-[13px] font-semibold text-teal'
-                    : 'rounded-full border border-border-dark bg-surface px-4 py-1.5 text-[13px] font-semibold text-white/70 hover:border-teal/40 hover:text-white'
-                }
-              >
-                {c}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <BlogCategoryFilter locale="en" categories={categories} activeCategory={activeCategory} />
       </PageHero>
 
+      {featured ? (
       <Section tone="void" className="pt-0">
-        {featured ? (
           <Link
             href={`/blog/${featured.slug}`}
             className="group grid gap-8 rounded-2xl border border-border-dark bg-surface p-8 transition-all hover:-translate-y-1 hover:border-teal/40 lg:grid-cols-[1.1fr_1fr] lg:p-10"
@@ -82,23 +77,12 @@ export default async function BlogPage() {
               <h2 className="mt-4 heading-h2 text-balance text-white">{featured.title}</h2>
               <p className="mt-4 text-body-lg text-white/70">{featured.excerpt}</p>
               <p className="mt-6 text-[13px] text-muted">
-                {featured.author} · {featured.date} · {featured.readingTime}
+                {[featured.author, featured.date, featured.readingTime].filter(Boolean).join(' · ')}
               </p>
             </div>
           </Link>
-        ) : (
-          <div className="rounded-2xl border border-border-dark bg-surface p-8 sm:p-10">
-            <h2 className="font-display text-h3 font-semibold text-white">
-              New articles are in progress
-            </h2>
-            <p className="mt-3 max-w-2xl text-white/65">
-              We are preparing practical articles on digital strategy, design,
-              engineering, SEO, and growth. In the meantime, contact us if you
-              have a specific question.
-            </p>
-          </div>
-        )}
       </Section>
+      ) : null}
 
       {rest.length > 0 ? (
         <Section tone="void" className="pt-0">
@@ -115,14 +99,20 @@ export default async function BlogPage() {
                   </h3>
                   <p className="mt-2 flex-1 text-[14px] text-white/60">{p.excerpt}</p>
                   <p className="mt-6 text-[12px] text-muted">
-                    {p.date} · {p.readingTime}
+                    {[p.date, p.readingTime].filter(Boolean).join(' · ')}
                   </p>
                 </Link>
               </li>
             ))}
           </ul>
         </Section>
+      ) : !featured ? (
+        <Section tone="void" className="pt-0"><p>No articles match this category yet.</p></Section>
       ) : null}
+
+      <div className="container-content pb-12">
+        <BlogPagination locale="en" currentPage={currentPage} totalPages={totalPages} category={activeCategory} />
+      </div>
 
       <CtaBanner
         heading="Have a digital challenge to solve?"

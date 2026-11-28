@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 
 export function ThemeToggle({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
-  const [isDark, setIsDark] = useState(true)
+  const [isDark, setIsDark] = useState(false)
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains('dark'))
@@ -26,6 +26,7 @@ export function ThemeToggle({ locale = 'en' }: { locale?: 'en' | 'ar' }) {
     <button
       type="button"
       onClick={toggle}
+      aria-pressed={isDark}
       aria-label={
         locale === 'ar'
           ? isDark

@@ -15,7 +15,6 @@ export function MobileNav({ locale = 'en' }: MobileNavProps) {
   const [open, setOpen] = useState(false)
   const nav = locale === 'ar' ? primaryNavAr : primaryNav
   const homeHref = locale === 'ar' ? '/ar' : '/'
-  const auditHref = locale === 'ar' ? '/ar/free-audit' : '/free-audit'
   const auditLabel = locale === 'ar' ? 'تدقيق مجاني' : 'Get a Free Audit'
   const openLabel = locale === 'ar' ? 'فتح القائمة' : 'Open menu'
   const closeLabel = locale === 'ar' ? 'إغلاق القائمة' : 'Close menu'
@@ -113,8 +112,8 @@ export function MobileNav({ locale = 'en' }: MobileNavProps) {
               ))}
             </nav>
 
-            <ButtonLink href={auditHref} size="lg" className="w-full">
-              {auditLabel}
+            <ButtonLink href={locale === 'ar' ? '/ar/contact' : '/contact'} size="lg" className="w-full">
+              {locale === 'ar' ? 'تواصل معنا' : 'Contact Us'}
             </ButtonLink>
           </div>
         </div>

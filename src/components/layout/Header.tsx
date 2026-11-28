@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { ChevronDown } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/Button'
 import { Wordmark } from '@/components/brand/Wordmark'
 import { cn } from '@/lib/utils'
-import { primaryNav, primaryNavAr, type NavItemGrouped } from './nav'
+import { primaryNav, primaryNavAr, type NavItem, type NavItemGrouped } from './nav'
 import { MobileNav } from './MobileNav'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ThemeToggle } from './ThemeToggle'
@@ -16,37 +16,36 @@ interface HeaderProps {
 }
 
 export function Header({ locale = 'en' }: HeaderProps) {
-  const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
+  const isHome = pathname === '/' || pathname === '/ar'
   const nav = locale === 'ar' ? primaryNavAr : primaryNav
+  const desktopNav = [
+    nav.find((item) => item.href.endsWith('/services')),
+    nav.find((item) => item.href.endsWith('/about')),
+    { label: locale === 'ar' ? 'أعمالنا' : 'Work', href: locale === 'ar' ? '/ar/work' : '/work' },
+    nav.find((item) => item.href.endsWith('/blog')),
+  ].filter((item): item is NavItem => Boolean(item))
   const homeHref = locale === 'ar' ? '/ar' : '/'
   const auditHref = locale === 'ar' ? '/ar/free-audit' : '/free-audit'
   const auditLabel = locale === 'ar' ? 'تدقيق مجاني' : 'Get a Free Audit'
   const homeLabel = locale === 'ar' ? 'TechParadice — الرئيسية' : 'TechParadice — Home'
   const navLabel = locale === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled
-          ? 'border-b border-border-light bg-white/90 backdrop-blur-lg dark:border-border-dark dark:bg-void/90'
-          : 'bg-transparent',
+        'fixed inset-x-0 top-0 z-50',
+        isHome && 'home-header',
+        'border-b border-border-light bg-white dark:border-border-light dark:bg-white',
       )}
     >
       <div className="container-content flex h-16 items-center justify-between lg:h-20">
         <Link href={homeHref} aria-label={homeLabel} className="shrink-0">
-          <Wordmark size="md" />
+          <Wordmark size="md" tone="on-light" />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label={navLabel}>
-          {nav.map((item) => {
+          {desktopNav.map((item) => {
             if ('groups' in item) {
               const grouped = item as NavItemGrouped
               return (
@@ -102,8 +101,8 @@ export function Header({ locale = 'en' }: HeaderProps) {
         <div className="flex items-center gap-3">
           <ThemeToggle locale={locale} />
           <LanguageSwitcher locale={locale} />
-          <ButtonLink href={auditHref} size="sm" className="hidden sm:inline-flex">
-            {auditLabel}
+          <ButtonLink href={locale === 'ar' ? '/ar/contact' : '/contact'} size="sm" className={cn('hidden sm:inline-flex', isHome && 'home-header-contact')}>
+            {locale === 'ar' ? 'تواصل معنا' : 'Contact Us'}
           </ButtonLink>
           <MobileNav locale={locale} />
         </div>

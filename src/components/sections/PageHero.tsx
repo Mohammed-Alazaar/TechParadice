@@ -12,7 +12,7 @@ export function PageHero({ eyebrow, title, description, children, className }: P
   return (
     <section
       className={cn(
-        'relative overflow-hidden bg-white pb-16 pt-32 dark:bg-void sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-48',
+        'page-hero relative overflow-hidden bg-white pb-12 pt-28 dark:bg-void sm:pb-14 sm:pt-32 lg:pb-16 lg:pt-36',
         className,
       )}
     >

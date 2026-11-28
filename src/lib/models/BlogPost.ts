@@ -27,6 +27,9 @@ export interface IBlogPost extends Document {
   secondaryKeywords?: string[]
   secondaryKeywordsAr?: string[]
   importSource?: string
+  translationId?: string
+  contentMarkdown?: string
+  contentMarkdownAr?: string
   // SEO meta — English (fall back to title/excerpt when empty)
   metaTitle?: string
   metaDescription?: string
@@ -64,6 +67,9 @@ const BlogPostSchema = new Schema<IBlogPost>(
     secondaryKeywords: [{ type: String }],
     secondaryKeywordsAr: [{ type: String }],
     importSource: { type: String },
+    translationId: { type: String, index: true },
+    contentMarkdown: { type: String },
+    contentMarkdownAr: { type: String },
     metaTitle: { type: String },
     metaDescription: { type: String },
     metaKeywords: [{ type: String }],

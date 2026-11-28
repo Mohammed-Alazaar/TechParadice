@@ -18,6 +18,8 @@ type SeoInput = {
    * pointing at a URL that 404s.
    */
   hasAlternate?: boolean
+  /** Set article pages to Open Graph's article type. */
+  openGraphType?: 'website' | 'article'
 }
 
 /**
@@ -44,6 +46,7 @@ export function buildMetadata({
   keywords,
   alternatePath,
   hasAlternate = true,
+  openGraphType = 'website',
 }: SeoInput): Metadata {
   const url = `${SITE_URL}${path}`
   const fullTitle = title.includes(BRAND.name) ? title : `${title} | ${BRAND.name}`
@@ -87,7 +90,7 @@ export function buildMetadata({
       siteName: BRAND.name,
       images: [{ url: image, width: 1200, height: 630, alt: BRAND.name }],
       locale: isAr ? 'ar_SA' : 'en_US',
-      type: 'website',
+      type: openGraphType,
     },
     twitter: {
       card: 'summary_large_image',

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "seed": "tsx scripts/seed.ts",
     "import:nahr-articles": "tsx scripts/import-nahr-articles.ts",
+    "import:seo-articles": "tsx scripts/import-seo-articles.ts",
     "og": "tsx scripts/generate-og-image.ts"
   },
   "dependencies": {

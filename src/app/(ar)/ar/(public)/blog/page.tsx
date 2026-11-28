@@ -8,6 +8,7 @@ import { CtaBanner } from '@/components/sections/CtaBanner'
 import { getArPosts } from '@/lib/blog'
 import { buildMetadata } from '@/lib/seo'
 import { BasicPageSchema } from '@/components/seo/PageSchema'
+import { BlogCategoryFilter, BlogPagination } from '@/components/blog/BlogListingControls'
 
 export const revalidate = 300
 
@@ -25,6 +26,11 @@ const categoryLabels: Record<string, string> = {
   Design: 'تصميم',
   Growth: 'نمو',
   Engineering: 'هندسة',
+  'B2B Marketing': 'التسويق بين الشركات',
+  'B2B Paid Advertising': 'الإعلانات المدفوعة بين الشركات',
+  'B2B Content Marketing': 'تسويق المحتوى بين الشركات',
+  'B2B Website Marketing': 'تسويق مواقع الشركات',
+  'Software Development': 'تطوير البرمجيات',
 }
 
 function formatArabicDate(date: string) {
@@ -48,9 +54,23 @@ function localizeReadingTime(readingTime: string) {
   return `${count} دقيقة قراءة`
 }
 
-export default async function ArBlogPage() {
+const pageSize = 9
+
+export default async function ArBlogPage({ searchParams }: { searchParams?: { category?: string; page?: string } }) {
   const posts = await getArPosts()
-  const [featured, ...rest] = posts
+  const knownCategories = Array.from(new Set(posts.map((post) => post.category)))
+  const activeCategory = knownCategories.includes(searchParams?.category ?? '') ? searchParams?.category ?? '' : ''
+  const filteredPosts = activeCategory ? posts.filter((post) => post.category === activeCategory) : posts
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / pageSize))
+  const requestedPage = Number(searchParams?.page ?? '1')
+  const currentPage = Number.isFinite(requestedPage) ? Math.min(Math.max(1, Math.floor(requestedPage)), totalPages) : 1
+  const pagePosts = filteredPosts.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+  const featured = currentPage === 1 ? pagePosts[0] : undefined
+  const rest = featured ? pagePosts.slice(1) : pagePosts
+  const categories = knownCategories.map((value) => ({
+    value,
+    label: posts.find((post) => post.category === value)?.categoryAr ?? categoryLabels[value] ?? value,
+  }))
 
   return (
     <>
@@ -72,22 +92,7 @@ export default async function ArBlogPage() {
         }
         description="رؤى وتجارب من فريقنا حول التطوير والتصميم وSEO والنمو، مكتوبة بوضوح لتساعدك على اتخاذ قرارات أفضل."
       >
-        <ul className="flex flex-wrap gap-2" aria-label="التصنيفات">
-          {Object.entries(categoryLabels).map(([, label], i) => (
-            <li key={label}>
-              <button
-                type="button"
-                className={
-                  i === 0
-                    ? 'rounded-full border border-teal bg-teal/10 px-4 py-1.5 text-[13px] font-semibold text-teal'
-                    : 'rounded-full border border-border-dark bg-surface px-4 py-1.5 text-[13px] font-semibold text-white/70 hover:border-teal/40 hover:text-white'
-                }
-              >
-                {label}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <BlogCategoryFilter locale="ar" categories={categories} activeCategory={activeCategory} />
       </PageHero>
 
       {featured ? (
@@ -110,7 +115,7 @@ export default async function ArBlogPage() {
               <h2 className="mt-4 heading-h2 text-balance text-white">{featured.titleAr}</h2>
               <p className="mt-4 text-body-lg text-white/70">{featured.excerptAr}</p>
               <p className="mt-6 text-[13px] text-muted">
-                {featured.author} · {formatArabicDate(featured.date)} · {localizeReadingTime(featured.readingTime)}
+                {[featured.author, featured.date ? formatArabicDate(featured.date) : '', localizeReadingTime(featured.readingTimeAr ?? featured.readingTime)].filter(Boolean).join(' · ')}
               </p>
             </div>
           </Link>
@@ -134,7 +139,7 @@ export default async function ArBlogPage() {
                   </h3>
                   <p className="mt-2 flex-1 text-[14px] text-white/60">{p.excerptAr}</p>
                   <p className="mt-6 text-[12px] text-muted">
-                    {formatArabicDate(p.date)} · {localizeReadingTime(p.readingTime)}
+                    {[p.date ? formatArabicDate(p.date) : '', localizeReadingTime(p.readingTimeAr ?? p.readingTime)].filter(Boolean).join(' · ')}
                   </p>
                 </Link>
               </li>
@@ -142,6 +147,8 @@ export default async function ArBlogPage() {
           </ul>
         )}
       </Section>
+
+      <div className="container-content pb-12"><BlogPagination locale="ar" currentPage={currentPage} totalPages={totalPages} category={activeCategory} /></div>
 
       <CtaBanner
         heading="هل لديك تحدٍ رقمي تريد حله؟"

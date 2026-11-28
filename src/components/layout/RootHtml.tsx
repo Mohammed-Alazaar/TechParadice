@@ -55,7 +55,7 @@ export function RootHtml({
     : `${figtree.variable} ${jakarta.variable}`
 
   return (
-    <html lang={locale} dir={dir} className={`${fontClass} dark`} suppressHydrationWarning>
+    <html lang={locale} dir={dir} className={fontClass} suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-head-element --
           `no-head-element` targets the Pages Router, where <head> must be
           next/head. This component is the App Router root shell (rendered by
@@ -70,7 +70,7 @@ export function RootHtml({
         {/* Anti-FOUC: set theme class before first paint */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){}})()`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})()`,
           }}
         />
         {/* Google Analytics - plain head tags let Google's installation checker

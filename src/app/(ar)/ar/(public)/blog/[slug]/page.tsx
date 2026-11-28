@@ -10,6 +10,8 @@ import { getArPost, getArPosts, getAllArPostSlugs, getPost } from '@/lib/blog'
 import { buildMetadata } from '@/lib/seo'
 import { ORG_REF } from '@/lib/schema'
 import { SITE_URL, ldJson } from '@/lib/utils'
+import { MarkdownArticle } from '@/components/blog/MarkdownArticle'
+import { getCuratedArticle, getCuratedTranslation } from '@/lib/b2b-articles'
 
 export const dynamicParams = true
 
@@ -23,14 +25,17 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = await getArPost(params.slug)
   if (!post) return {}
+  const curated = getCuratedArticle('ar', post.slug)
+  const translated = curated ? getCuratedTranslation(curated) : null
   return buildMetadata({
     title: post.metaTitleAr || post.titleAr,
     description: post.metaDescriptionAr || post.excerptAr,
     keywords: [...new Set([...(post.focusKeywordAr ? [post.focusKeywordAr] : []), ...(post.secondaryKeywordsAr ?? []), ...(post.metaKeywordsAr ?? [])])],
-    path: `/ar/blog/${post.slug}`,
-    alternatePath: `/blog/${post.slug}`,
+    path: curated?.canonicalPath ?? `/ar/blog/${post.slug}`,
+    alternatePath: translated?.canonicalPath ?? `/blog/${post.slug}`,
     locale: 'ar',
-    hasAlternate: Boolean(post.published || post.draft),
+    hasAlternate: translated ? true : Boolean(post.published || post.draft),
+    openGraphType: 'article',
   })
 }
 
@@ -70,7 +75,8 @@ export default async function ArBlogPostPage({ params }: Params) {
     notFound()
   }
 
-  const related = all.filter((p) => p.slug !== post.slug).slice(0, 2)
+  const related = all.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 2)
+  const curated = getCuratedArticle('ar', post.slug)
   // Arabic pages prefer an Arabic-specific cover, falling back to the shared one.
   const cover = post.coverAr || post.cover
 
@@ -81,13 +87,13 @@ export default async function ArBlogPostPage({ params }: Params) {
       headline: post.titleAr,
       description: post.excerptAr,
       inLanguage: 'ar',
-      author: ORG_REF,
-      datePublished: post.date,
-      dateModified: post.updatedAt ?? post.date,
+      ...(post.author ? { author: ORG_REF } : {}),
+      ...(post.date ? { datePublished: post.date, dateModified: post.updatedAt ?? post.date } : {}),
       publisher: ORG_REF,
       mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/ar/blog/${post.slug}` },
       ...(cover ? { image: cover } : {}),
       articleSection: post.category,
+      ...(curated ? { keywords: [curated.primaryKeyword, ...curated.secondaryKeywords] } : {}),
     },
     {
       '@context': 'https://schema.org',
@@ -120,7 +126,7 @@ export default async function ArBlogPostPage({ params }: Params) {
           </Badge>
           <h1 className="mt-4 heading-h1 text-balance text-white">{post.titleAr}</h1>
           <p className="mt-6 text-[14px] text-muted">
-            {post.author} · {formatArabicDate(post.date)} · {localizeReadingTime(post.readingTimeAr ?? post.readingTime)}
+            {[post.author, post.date ? formatArabicDate(post.date) : '', localizeReadingTime(post.readingTimeAr ?? post.readingTime)].filter(Boolean).join(' · ')}
           </p>
 
           <div className="relative mt-12 aspect-[16/8] overflow-hidden rounded-2xl bg-gradient-to-br from-teal/20 via-void to-surface">
@@ -133,15 +139,33 @@ export default async function ArBlogPostPage({ params }: Params) {
             )}
           </div>
 
-          <div
-            className="blog-content mt-12"
-            dangerouslySetInnerHTML={{
-              __html:
-                post.bodyAr.length === 1 && /<[a-z][\s\S]*>/i.test(post.bodyAr[0])
-                  ? post.bodyAr[0]
-                  : post.bodyAr.map((p) => `<p>${p}</p>`).join(''),
-            }}
-          />
+          {post.contentMarkdown ? (
+            <MarkdownArticle markdown={post.contentMarkdown} title={post.titleAr} locale="ar" />
+          ) : (
+            <div className="blog-content mt-12" dangerouslySetInnerHTML={{
+              __html: post.bodyAr.length === 1 && /<[a-z][\s\S]*>/i.test(post.bodyAr[0])
+                ? post.bodyAr[0]
+                : post.bodyAr.map((p) => `<p>${p}</p>`).join(''),
+            }} />
+          )}
+
+          {curated ? (
+            <section className="article-service-links mt-12 border-t border-border-light pt-8 dark:border-border-dark" aria-labelledby="article-services-heading">
+              <h2 id="article-services-heading">خدمات ذات صلة</h2>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {curated.services.map((service) => {
+                  const labels: Record<string, string> = {
+                    services: '\u0627\u0644\u062a\u0633\u0648\u064a\u0642 \u0627\u0644\u0631\u0642\u0645\u064a',
+                    seo: 'تحسين محركات البحث B2B',
+                    'web-development': 'تطوير المواقع',
+                    'content-creation': 'إنشاء المحتوى',
+                    'paid-advertising': 'إعلانات Google والإعلانات المدفوعة',
+                  }
+                  return <li key={service}><Link href={service === 'services' ? '/ar/services' : `/ar/services/${service}`}>{labels[service] ?? service}</Link></li>
+                })}
+              </ul>
+            </section>
+          ) : null}
 
           {related.length > 0 ? (
             <div className="mt-16 border-t border-border-dark pt-8">
@@ -170,8 +194,8 @@ export default async function ArBlogPostPage({ params }: Params) {
       <CtaBanner
         heading="هل تريد تطبيق هذه الأفكار في عملك؟"
         body="أخبرنا بما تريد تحسينه، وسنساعدك على تحديد خطوة تالية عملية."
-        ctaLabel="ابدأ المحادثة"
-        ctaHref="/ar/contact"
+        ctaLabel={curated ? '\u0627\u0637\u0644\u0628 \u062a\u062f\u0642\u064a\u0642\u0627\u064b \u0631\u0642\u0645\u064a\u0627\u064b \u0645\u062c\u0627\u0646\u064a\u0627\u064b' : '\u0627\u0628\u062f\u0623 \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629'}
+        ctaHref={curated ? '/ar/free-audit' : '/ar/contact'}
       />
     </>
   )
