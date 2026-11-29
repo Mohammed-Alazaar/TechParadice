@@ -16,6 +16,7 @@ export async function Footer({ locale = 'en' }: FooterProps) {
         { href: `${p}/work`, label: 'أعمالنا' },
         { href: `${p}/blog`, label: 'المدونة' },
         { href: `${p}/contact`, label: 'تواصل' },
+        { href: `${p}/faq`, label: 'الأسئلة الشائعة' },
       ]
     : [
         { href: `${p}/services`, label: 'Services' },
@@ -23,6 +24,7 @@ export async function Footer({ locale = 'en' }: FooterProps) {
         { href: `${p}/work`, label: 'Work' },
         { href: `${p}/blog`, label: 'Insights' },
         { href: `${p}/contact`, label: 'Contact' },
+        { href: `${p}/faq`, label: 'FAQ' },
       ]
 
   return (

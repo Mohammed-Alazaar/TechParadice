@@ -61,6 +61,7 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
   const bilingualStatic: { path: string; priority: number; changeFrequency: ChangeFreq }[] = [
     { path: '', priority: 1.0, changeFrequency: 'weekly' },
     { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/faq', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/work', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/industries', priority: 0.8, changeFrequency: 'monthly' },

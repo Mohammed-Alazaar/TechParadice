@@ -24,7 +24,7 @@ export function Faq({ items, tone = 'dark' }: Props) {
               type="button"
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-6 py-5 text-left text-void transition-colors hover:text-teal dark:text-white"
+              className="flex w-full items-center justify-between gap-6 py-5 text-start text-void transition-colors hover:text-teal dark:text-white"
             >
               <span className="flex items-start gap-3 font-display text-[17px] font-semibold">
                 <span
@@ -51,7 +51,7 @@ export function Faq({ items, tone = 'dark' }: Props) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="max-w-3xl pl-9 text-[15px] leading-relaxed text-void/70 dark:text-white/70">
+                <p className="max-w-3xl ps-9 text-[15px] leading-relaxed text-void/70 dark:text-white/70">
                   {item.a}
                 </p>
               </div>
