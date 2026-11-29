@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import dbConnect from './mongodb'
 import ServiceModel from './models/Service'
+import { DEFAULT_SERVICES } from './default-services'
 
 export const ICON_MAP: Record<string, LucideIcon> = {
   Activity,
@@ -72,14 +73,21 @@ export type ArabicService = Service & {
 // icon is a React component (non-serializable) — cache raw DB docs, add icon at call site
 type RawService = Omit<Service, 'icon'>
 
+const defaultServices: RawService[] = DEFAULT_SERVICES.map((service) => ({
+  ...service,
+  _id: `default-${service.slug}`,
+}))
+
 const getRawServices = unstable_cache(
   async (): Promise<RawService[]> => {
     try {
       await dbConnect()
       const docs = await ServiceModel.find({}).sort({ order: 1 }).lean()
-      return docs.map(toRaw)
+      const services = new Map(defaultServices.map((service) => [service.slug, service]))
+      docs.map(toRaw).forEach((service) => services.set(service.slug, service))
+      return [...services.values()].sort((a, b) => a.order - b.order)
     } catch {
-      return []
+      return defaultServices
     }
   },
   ['services'],
@@ -91,9 +99,9 @@ const getRawService = unstable_cache(
     try {
       await dbConnect()
       const doc = await ServiceModel.findOne({ slug }).lean()
-      return doc ? toRaw(doc) : null
+      return doc ? toRaw(doc) : defaultServices.find((service) => service.slug === slug) ?? null
     } catch {
-      return null
+      return defaultServices.find((service) => service.slug === slug) ?? null
     }
   },
   ['service'],
@@ -105,9 +113,9 @@ export const getAllServiceSlugs = unstable_cache(
     try {
       await dbConnect()
       const docs = await ServiceModel.find({}, { slug: 1 }).lean()
-      return docs.map((d: any) => d.slug)
+      return [...new Set([...DEFAULT_SERVICES.map((service) => service.slug), ...docs.map((d: any) => d.slug)])]
     } catch {
-      return []
+      return DEFAULT_SERVICES.map((service) => service.slug)
     }
   },
   ['service-slugs'],
