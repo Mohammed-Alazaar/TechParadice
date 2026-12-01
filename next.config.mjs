@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The reCAPTCHA site key is public by design; expose it to the client bundle
+  // while keeping the matching secret available only to server-side code.
+  env: {
+    RECAPTCHA_SITE_KEY: process.env.RECAPTCHA_SITE_KEY,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

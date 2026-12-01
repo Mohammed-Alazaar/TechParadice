@@ -39,7 +39,7 @@ export async function POST(req: Request) {
   }
 
   const { recaptchaToken, ...data } = parsed.data
-  const captcha = await verifyRecaptcha(recaptchaToken)
+  const captcha = await verifyRecaptcha(recaptchaToken, 'quote_submit')
   if (!captcha.ok) {
     return NextResponse.json(
       { error: captcha.unavailable ? 'Spam protection is temporarily unavailable.' : 'Please complete the spam check and try again.' },
