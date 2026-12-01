@@ -1,31 +1,9 @@
-import { Figtree, Plus_Jakarta_Sans, Noto_Sans_Arabic } from 'next/font/google'
 import Script from 'next/script'
 import { BRAND, ldJson } from '@/lib/utils'
 import { siteGraph } from '@/lib/schema'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { PHProvider } from '@/app/posthog-provider'
 import '@/app/globals.css'
-
-const figtree = Figtree({
-  subsets: ['latin'],
-  variable: '--font-figtree',
-  weight: ['300', '400', '600', '700', '800'],
-  display: 'swap',
-})
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-plus-jakarta',
-  weight: ['400', '500', '600'],
-  display: 'swap',
-})
-
-const notoArabic = Noto_Sans_Arabic({
-  subsets: ['arabic'],
-  variable: '--font-arabic',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-})
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID
 // Microsoft Clarity project id (overridable per environment; set to '' to disable).
@@ -50,12 +28,8 @@ export function RootHtml({
 }) {
   const isAr = locale === 'ar'
   const dir = isAr ? 'rtl' : 'ltr'
-  const fontClass = isAr
-    ? `${figtree.variable} ${jakarta.variable} ${notoArabic.variable}`
-    : `${figtree.variable} ${jakarta.variable}`
-
   return (
-    <html lang={locale} dir={dir} className={fontClass} suppressHydrationWarning>
+    <html lang={locale} dir={dir} suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-head-element --
           `no-head-element` targets the Pages Router, where <head> must be
           next/head. This component is the App Router root shell (rendered by
@@ -63,6 +37,12 @@ export function RootHtml({
           is the correct and only way to emit these tags server-side. The rule
           does not recognise the shell being factored out into a component. */}
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
         {/* Blog feed discovery (set here rather than via metadata alternates,
             which page-level alternates would otherwise override). */}
         <link rel="alternate" type="application/rss+xml" title={`${BRAND.name} — Blog`} href="/feed.xml" />

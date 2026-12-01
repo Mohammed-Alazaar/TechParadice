@@ -5,6 +5,9 @@
 @layer base {
   :root {
     color-scheme: light dark;
+    --font-figtree: 'Figtree';
+    --font-plus-jakarta: 'Plus Jakarta Sans';
+    --font-arabic: 'Noto Sans Arabic';
   }
 
   html {
