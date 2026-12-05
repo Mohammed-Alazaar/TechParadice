@@ -33,12 +33,19 @@ export function Recaptcha({
         strategy="afterInteractive"
         onReady={() => {
           const api = window.grecaptcha
-          if (!api || typeof api.execute !== 'function' || typeof api.ready !== 'function') {
+          // api.js only defines grecaptcha.ready at first; execute arrives once the
+          // full reCAPTCHA library finishes loading, so check it inside ready().
+          if (!api || typeof api.ready !== 'function') {
             onReady(null)
             return
           }
           api.ready(() => {
-            onReady((action) => api.execute(siteKey, { action }))
+            const loaded = window.grecaptcha
+            if (!loaded || typeof loaded.execute !== 'function') {
+              onReady(null)
+              return
+            }
+            onReady((action) => loaded.execute(siteKey, { action }))
           })
         }}
         onError={() => onReady(null)}
