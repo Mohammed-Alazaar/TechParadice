@@ -175,7 +175,7 @@ export function ContactForm({ locale = 'en' }: ContactFormProps) {
 
       <Textarea label={t.message} placeholder={t.messagePh} {...register('message')} />
 
-      <Recaptcha onReady={setRecaptchaExecutor} unavailableMessage={t.captchaUnavailable} />
+      <Recaptcha onReady={(executor) => setRecaptchaExecutor(() => executor)} unavailableMessage={t.captchaUnavailable} />
       {captchaError ? <p role="alert" className="text-sm text-red-500">{captchaError}</p> : null}
 
       <Button type="submit" size="lg" disabled={isSubmitting}>
