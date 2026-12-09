@@ -31,6 +31,8 @@ export type CaseStudy = {
   seoTitle?: string
   seoDescription?: string
   keywords?: string[]
+  /** Pin to the top of /work: 1 = first, 2 = second. */
+  pinned?: number
 }
 
 export type CaseStudyAr = {
@@ -62,6 +64,7 @@ export type CaseStudyAr = {
   seoTitleAr?: string
   seoDescriptionAr?: string
   keywordsAr?: string[]
+  pinned?: number
 }
 
 function toStudy(doc: any): CaseStudy {
@@ -207,6 +210,7 @@ function staticToStudy(p: StaticProject): CaseStudy {
     seoTitle: p.seo.title,
     seoDescription: p.seo.description,
     keywords: p.seo.keywords,
+    pinned: p.pinned,
   }
 }
 
@@ -238,6 +242,7 @@ function staticToArStudy(p: StaticProject): CaseStudyAr {
     seoTitleAr: p.ar.seo.title,
     seoDescriptionAr: p.ar.seo.description,
     keywordsAr: p.ar.seo.keywords,
+    pinned: p.pinned,
   }
 }
 
@@ -246,10 +251,14 @@ function sortKey(s: { date?: string; year: string }) {
   return /^\d{4}$/.test(s.year) ? `${s.year}-00-00` : '0000'
 }
 
-function mergeStudies<T extends { slug: string; date?: string; year: string }>(db: T[], local: T[]): T[] {
+type Sortable = { slug: string; date?: string; year: string; pinned?: number }
+
+function mergeStudies<T extends Sortable>(db: T[], local: T[]): T[] {
   const dbSlugs = new Set(db.map((s) => s.slug))
-  return [...db, ...local.filter((s) => !dbSlugs.has(s.slug))].sort((a, b) =>
-    sortKey(b).localeCompare(sortKey(a)),
+  const pins = new Map(local.filter((s) => s.pinned).map((s) => [s.slug, s.pinned as number]))
+  const pinOf = (s: T) => s.pinned ?? pins.get(s.slug) ?? Infinity
+  return [...db, ...local.filter((s) => !dbSlugs.has(s.slug))].sort(
+    (a, b) => pinOf(a) - pinOf(b) || sortKey(b).localeCompare(sortKey(a)),
   )
 }
 

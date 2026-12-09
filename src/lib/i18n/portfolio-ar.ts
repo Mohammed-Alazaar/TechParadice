@@ -8,6 +8,7 @@ export const portfolioIndustryLabelsAr: Record<string, string> = {
   'B2B laboratory equipment': 'B2B / معدات المختبرات',
   'Emergency & special-purpose vehicles': 'المركبات الإسعافية والمركبات الخاصة',
   'Specialty vehicle manufacturing': 'تصنيع المركبات المتخصصة',
+  'SaaS / PDF tools': 'SaaS / أدوات PDF',
 }
 
 export const portfolioServiceLabelsAr: Record<string, string> = {
