@@ -9,6 +9,8 @@
  *    use your own image instead, put it in /public/work/ and set `cover`.
  * 4. `date` (YYYY-MM-DD) controls the order on /work (newest first) and the
  *    "Completed" date shown on the project page.
+ * 5. To pin a project to the top of /work, set `pinned` (1 = first, 2 = second…).
+ *    Pinned projects come before all others.
  *
  * Projects added through the admin dashboard are still shown as well. If a
  * dashboard project uses the same slug as one here, the dashboard version wins.
@@ -23,6 +25,8 @@ export type StaticProject = {
   date?: string
   /** Shown instead of the date when no date is set; defaults to "Not publicly disclosed". */
   year?: string
+  /** Pin to the top of /work: 1 = first, 2 = second, and so on. */
+  pinned?: number
   /** Optional local or remote cover image; defaults to a live homepage screenshot. */
   cover?: string
   industry: string
@@ -55,10 +59,88 @@ const VEHICLES_AR = 'المركبات الإسعافية والمركبات ال
 
 export const staticProjects: StaticProject[] = [
   {
+    slug: 'exactpdfedit',
+    client: 'ExactPDFEdit',
+    website: 'https://exactpdfedit.com',
+    year: '2026',
+    pinned: 1,
+    industry: 'SaaS / PDF tools',
+    services: ['Website Development', 'UI/UX Design', 'SEO & Content'],
+    tags: ['Free', 'Privacy-first', '6 languages', 'WebAssembly (MuPDF)', 'Supabase', 'Vercel'],
+    title: 'A free, privacy-first PDF editor that edits existing text in any language',
+    outcome: 'Website, editor and blog in 6 languages',
+    summary:
+      'We designed and built ExactPDFEdit, a free, privacy-first PDF editor that edits existing text in any language without changing its look.',
+    challenge:
+      'Most online PDF editors either cannot change existing text or replace it with a different font, and many break right-to-left scripts such as Arabic and Hebrew. They also upload your files to a server. ExactPDFEdit set out to edit existing text in place, in any language, without changing its look and without the file ever leaving the browser.',
+    approach: [
+      'Built the editor to run fully in the browser with WebAssembly (MuPDF), so files are never uploaded.',
+      'Used HarfBuzz text shaping and Noto/Liberation fonts to render right-to-left and complex scripts correctly.',
+      'Planned the website, editor and blog in 6 languages from the start, with tool landing pages and a multilingual SEO blog.',
+    ],
+    solution: [
+      'True in-place text editing with original fonts, plus move, restyle, align and text boxes.',
+      'Correct right-to-left Arabic and Hebrew shaping, plus Turkish, Greek, Cyrillic, Hindi, Thai, Chinese and Korean.',
+      'Image tools (add, replace, move, resize, rotate, copy and paste), page tools (add, delete, reorder) and signatures.',
+      'An optional free account built on Supabase (auth, database, storage) for saving files, hosted on Vercel.',
+      'Website, editor and blog in English, Arabic, Turkish, German, Spanish and French.',
+      '14+ tool landing pages, a multilingual SEO blog with 40+ articles per language, and an admin panel for posts.',
+      'Ready for AI search: llms.txt, structured data, AI crawler access, and link previews with the logo.',
+    ],
+    results: [
+      { value: '6', label: 'languages' },
+      { value: '14+', label: 'tool landing pages' },
+      { value: '40+', label: 'blog articles per language' },
+    ],
+    seo: {
+      title: 'ExactPDFEdit: Building a Privacy-First PDF Editor',
+      description:
+        'How TechParadice designed and built ExactPDFEdit, a free, privacy-first PDF editor that edits existing text in any language without changing its look.',
+      keywords: ['ExactPDFEdit', 'PDF editor', 'edit PDF text', 'Arabic PDF editor', 'WebAssembly', 'multilingual SEO'],
+    },
+    ar: {
+      industry: 'SaaS / أدوات PDF',
+      tags: ['مجاني', 'الخصوصية أولًا', '6 لغات', 'WebAssembly (MuPDF)', 'Supabase', 'Vercel'],
+      title: 'محرر PDF مجاني يضع الخصوصية أولًا ويعدّل النص الموجود بأي لغة',
+      outcome: 'الموقع والمحرر والمدونة بست لغات',
+      summary:
+        'صممنا وبنينا ExactPDFEdit، محرر PDF مجاني يضع الخصوصية أولًا، ويعدّل النص الموجود بأي لغة دون أن يغيّر شكله.',
+      challenge:
+        'معظم محررات PDF على الإنترنت لا تستطيع تعديل النص الموجود أو تستبدله بخط مختلف، وكثير منها يُفسد الكتابة من اليمين إلى اليسار مثل العربية والعبرية، كما أنها ترفع ملفاتك إلى خوادمها. هدف ExactPDFEdit إلى تعديل النص في مكانه وبأي لغة دون تغيير شكله، ودون أن يغادر الملف المتصفح.',
+      approach: [
+        'بنينا المحرر ليعمل بالكامل داخل المتصفح باستخدام WebAssembly (MuPDF)، فلا تُرفع الملفات أبدًا.',
+        'استخدمنا تشكيل النص عبر HarfBuzz وخطوط Noto/Liberation لعرض الكتابة من اليمين إلى اليسار واللغات المعقدة بشكل صحيح.',
+        'خططنا الموقع والمحرر والمدونة بست لغات منذ البداية، مع صفحات مخصصة للأدوات ومدونة متعددة اللغات محسّنة لمحركات البحث.',
+      ],
+      solution: [
+        'تعديل حقيقي للنص في مكانه بالخطوط الأصلية، مع نقل النص وتغيير تنسيقه ومحاذاته وإضافة مربعات نص.',
+        'تشكيل صحيح للعربية والعبرية من اليمين إلى اليسار، مع دعم التركية واليونانية والسيريلية والهندية والتايلاندية والصينية والكورية.',
+        'أدوات الصور (إضافة واستبدال ونقل وتغيير الحجم وتدوير ونسخ ولصق)، وأدوات الصفحات (إضافة وحذف وإعادة ترتيب) والتوقيعات.',
+        'حساب مجاني اختياري مبني على Supabase (المصادقة وقاعدة البيانات والتخزين) لحفظ الملفات، مستضاف على Vercel.',
+        'الموقع والمحرر والمدونة بالإنجليزية والعربية والتركية والألمانية والإسبانية والفرنسية.',
+        'أكثر من 14 صفحة مخصصة للأدوات، ومدونة متعددة اللغات بأكثر من 40 مقالًا لكل لغة، ولوحة تحكم لإدارة المقالات.',
+        'جاهز للبحث بالذكاء الاصطناعي: ملف llms.txt وبيانات منظمة وإتاحة الوصول لزواحف الذكاء الاصطناعي ومعاينات روابط تعرض الشعار.',
+      ],
+      results: [
+        { value: '6', label: 'لغات' },
+        { value: '+14', label: 'صفحة مخصصة للأدوات' },
+        { value: '+40', label: 'مقالًا لكل لغة' },
+      ],
+      seo: {
+        title: 'ExactPDFEdit: بناء محرر PDF يضع الخصوصية أولًا',
+        description:
+          'كيف صممت TechParadice وبنت ExactPDFEdit، محرر PDF مجاني يضع الخصوصية أولًا ويعدّل النص الموجود بأي لغة، ومنها العربية، دون أن يغيّر شكله.',
+        keywords: ['ExactPDFEdit', 'محرر PDF', 'تعديل نص PDF', 'تعديل PDF عربي', 'WebAssembly', 'SEO متعدد اللغات'],
+      },
+    },
+  },
+  {
     // Copied from the DragLab record in scripts/seed.ts so it shows on /work
     // without depending on the database.
     slug: 'draglab-germany',
     client: 'DragLab Germany',
+    website: 'https://draglab-germany-1.onrender.com',
+    pinned: 2,
     industry: 'B2B laboratory equipment',
     services: ['Website Development', 'UI/UX Design', 'SEO & Content', 'Analytics & Reporting'],
     tags: ['Node.js', 'Express', 'MongoDB', 'Multilingual', 'Custom CMS', 'Cloudinary'],
