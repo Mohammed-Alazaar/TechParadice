@@ -6,6 +6,8 @@ export const portfolioIndustryLabelsAr: Record<string, string> = {
   'DTC beauty': 'DTC / التجميل',
   'B2B / Lab Equipment': 'B2B / معدات المختبرات',
   'B2B laboratory equipment': 'B2B / معدات المختبرات',
+  'Emergency & special-purpose vehicles': 'المركبات الإسعافية والمركبات الخاصة',
+  'Specialty vehicle manufacturing': 'تصنيع المركبات المتخصصة',
 }
 
 export const portfolioServiceLabelsAr: Record<string, string> = {

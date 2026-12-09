@@ -1,27 +1,41 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
 import { PageHero } from '@/components/sections/PageHero'
-import { Section } from '@/components/ui/Section'
-import { Badge } from '@/components/ui/Badge'
 import { CtaBanner } from '@/components/sections/CtaBanner'
+import { WorkGrid } from '@/components/work/WorkGrid'
 import { getArPortfolio } from '@/lib/portfolio'
-import { localizePortfolioIndustryAr, localizePortfolioServiceAr } from '@/lib/i18n/portfolio-ar'
+import { toArCard } from '@/lib/work-view'
 import { buildMetadata } from '@/lib/seo'
 import { BasicPageSchema } from '@/components/seo/PageSchema'
+import { SITE_URL, ldJson } from '@/lib/utils'
 
 export const revalidate = 300
 
+const description =
+  'استكشف أعمال TechParadice في تطوير المواقع وتحسين محركات البحث والمشاريع الرقمية، مع معاينة حية للصفحة الرئيسية لكل مشروع والخدمات المقدمة ومنهجية العمل.'
+
 export const metadata: Metadata = buildMetadata({
   title: 'أعمالنا | TechParadice',
-  description: 'استكشف دراسات حالة من TechParadice في تطوير المواقع والتطبيقات وتصميم UI/UX وSEO والنمو الرقمي.',
+  description,
   path: '/ar/work',
   alternatePath: '/work',
   locale: 'ar',
+  keywords: ['أعمال TechParadice', 'مشاريع تطوير المواقع', 'دراسات حالة SEO', 'مواقع ووردبريس'],
 })
 
 export default async function ArWorkPage() {
   const portfolio = await getArPortfolio()
+  const items = portfolio.map(toArCard)
+
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}${item.href}`,
+      name: `${item.client} — ${item.title}`,
+    })),
+  }
 
   return (
     <>
@@ -30,82 +44,45 @@ export default async function ArWorkPage() {
         path="/work"
         type="CollectionPage"
         name="أعمالنا | TechParadice"
-        description="استكشف دراسات حالة من TechParadice في تطوير المواقع والتطبيقات وتصميم UI/UX وSEO والنمو الرقمي."
+        description={description}
         crumb="أعمالنا"
       />
+      {items.length > 0 ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(itemList) }} />
+      ) : null}
       <PageHero
-        eyebrow="أعمال مختارة"
+        eyebrow="أعمالنا"
         title={
           <>
-            مشروعات بُنيت حول{' '}
-            <span className="text-teal">تحديات واضحة.</span>
+            مواقع وأعمال نمو رقمي{' '}
+            <span className="text-teal">لشركات حقيقية.</span>
           </>
         }
-        description="تعرّف إلى سياق كل مشروع ومنهجنا وما نفذناه والنتائج المتاحة لكل تعاون."
-      >
-        <ul className="flex flex-wrap gap-2" aria-label="تصفية">
-          {['الكل', 'تطوير الويب', 'التطبيقات', 'تصميم UI/UX', 'التسويق'].map((f, i) => (
-            <li key={f}>
-              <button
-                type="button"
-                className={
-                  i === 0
-                    ? 'rounded-full border border-teal bg-teal/10 px-4 py-1.5 text-[13px] font-semibold text-teal'
-                    : 'rounded-full border border-border-dark bg-surface px-4 py-1.5 text-[13px] font-semibold text-white/70 hover:border-teal/40 hover:text-white'
-                }
-              >
-                {f}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </PageHero>
+        description="تصفّح المواقع التي بنيناها وحسّناها. افتح أي مشروع لترى صفحته الرئيسية والخدمات التي قدمناها وطريقة عملنا."
+      />
 
-      <Section tone="void" className="pt-0">
-        {portfolio.length === 0 ? (
-          <p className="text-muted">لا توجد دراسات حالة منشورة حاليًا. عد قريبًا للاطلاع على أحدث أعمالنا.</p>
-        ) : (
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {portfolio.map((c) => (
-              <li key={c.slug}>
-                <Link
-                  href={`/ar/work/${c.slug}`}
-                  className="group block overflow-hidden rounded-2xl border border-border-dark bg-surface transition-all hover:-translate-y-1 hover:border-teal/40"
-                >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-teal/20 via-surface to-void">
-                    {c.cover ? (
-                      <Image src={c.cover} alt={c.client} fill className="object-cover" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="font-display text-[48px] font-extrabold tracking-tight text-white/10">
-                          {c.client}
-                        </span>
-                      </div>
-                    )}
-                    <div className="absolute right-4 top-4">
-                      <Badge tone="teal">{c.outcomeAr}</Badge>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <p className="text-caption uppercase text-muted">
-                      {localizePortfolioIndustryAr(c.industry)} ·{' '}
-                      {c.year === 'Not publicly disclosed' ? 'غير معلن' : c.year}
-                    </p>
-                    <h2 className="mt-2 font-display text-h4 font-semibold text-white">
-                      {c.titleAr}
-                    </h2>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {c.services.map((s) => (
-                        <Badge key={s}>{localizePortfolioServiceAr(s)}</Badge>
-                      ))}
-                    </div>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Section>
+      <section className="work-listing">
+        <div className="container-content">
+          {items.length > 0 ? (
+            <WorkGrid
+              items={items}
+              locale="ar"
+              labels={{
+                all: 'كل المشاريع',
+                view: 'عرض المشروع',
+                filter: 'تصفية المشاريع حسب الخدمة',
+                tags: 'الوسوم',
+                count: { one: 'مشروع واحد', other: 'عدد المشاريع: {n}' },
+              }}
+            />
+          ) : (
+            <div className="work-empty">
+              <h2>نعمل على إعداد دراسات الحالة</h2>
+              <p>نوثّق مشاريع مختارة بتفاصيل أكثر. تواصل معنا في الأثناء لمناقشة خبراتنا المرتبطة بمشروعك.</p>
+            </div>
+          )}
+        </div>
+      </section>
 
       <CtaBanner
         heading="هل تريد مناقشة مشروعك؟"

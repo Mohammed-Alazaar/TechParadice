@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import { Badge } from '@/components/ui/Badge'
 import { getPortfolio } from '@/lib/portfolio'
+import { workCoverUrl } from '@/lib/site-preview'
 
 export async function FeaturedWork() {
   const portfolio = await getPortfolio()
@@ -39,8 +40,8 @@ export async function FeaturedWork() {
               className="group block overflow-hidden rounded-2xl border border-border-light bg-white transition-all duration-300 hover:-translate-y-1 hover:border-teal/40 dark:border-border-dark dark:bg-surface"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-teal/20 via-neutral-100 to-white dark:via-surface dark:to-void">
-                {item.cover ? (
-                  <Image src={item.cover} alt={item.client} fill className="object-cover" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+                {workCoverUrl(item) ? (
+                  <Image src={workCoverUrl(item)!} alt={item.client} fill className="object-cover" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="font-display text-[48px] font-extrabold tracking-tight text-void/10 dark:text-white/10">
