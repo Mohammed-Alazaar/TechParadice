@@ -2,6 +2,7 @@ import { SITE_URL } from './utils'
 import { getAllServiceSlugs } from './services'
 import { getAllCaseStudySlugs, getAllArCaseStudySlugs } from './portfolio'
 import { getAllPostSlugs, getAllArPostSlugs } from './blog'
+import { products } from '@/content/products/products'
 
 export type ChangeFreq = 'weekly' | 'monthly' | 'yearly'
 
@@ -64,6 +65,7 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
     { path: '/faq', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/work', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/products', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/industries', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/industries/restaurants', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/industries/real-estate', priority: 0.7, changeFrequency: 'monthly' },
@@ -102,6 +104,17 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
   for (const slug of serviceSlugs) {
     entries.push(
       ...pair(`/services/${slug}`, `/ar/services/${slug}`, {
+        priority: 0.8,
+        changeFrequency: 'monthly',
+        lastModified: now,
+      }),
+    )
+  }
+
+  // Our own products (bilingual, kept in code).
+  for (const { slug } of products) {
+    entries.push(
+      ...pair(`/products/${slug}`, `/ar/products/${slug}`, {
         priority: 0.8,
         changeFrequency: 'monthly',
         lastModified: now,

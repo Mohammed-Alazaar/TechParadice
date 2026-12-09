@@ -18,8 +18,12 @@ export function MobileNav({ locale = 'en' }: MobileNavProps) {
   const [openGroup, setOpenGroup] = useState<string | null>(null)
   const baseNav = locale === 'ar' ? primaryNavAr : primaryNav
   const workItem: NavItem = { label: locale === 'ar' ? 'أعمالنا' : 'Work', href: locale === 'ar' ? '/ar/work' : '/work' }
+  const productsItem: NavItem = {
+    label: locale === 'ar' ? 'منتجاتنا' : 'Products',
+    href: locale === 'ar' ? '/ar/products' : '/products',
+  }
   const aboutIndex = baseNav.findIndex((item) => item.href.endsWith('/about'))
-  const nav = [...baseNav.slice(0, aboutIndex + 1), workItem, ...baseNav.slice(aboutIndex + 1)]
+  const nav = [...baseNav.slice(0, aboutIndex + 1), workItem, productsItem, ...baseNav.slice(aboutIndex + 1)]
   const viewAllLabel = (label: string) => (locale === 'ar' ? `عرض كل ${label}` : `View all ${label.toLowerCase()}`)
 
   const closeMenu = () => {
