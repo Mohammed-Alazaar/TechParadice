@@ -40,6 +40,22 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Apex → www. This used to be a Vercel domain-level redirect, but that
+      // runs before the app and can't exempt paths, so verifiers that refuse
+      // to follow redirects (OpenAI business profile) failed on the apex. Do
+      // the redirect here instead and leave verification files on the apex.
+      {
+        source: '/',
+        has: [{ type: 'host', value: 'techparadice.com' }],
+        destination: 'https://www.techparadice.com/',
+        permanent: true,
+      },
+      {
+        source: '/:path((?!openai-business-profile-[a-f0-9]+\\.html$).*)',
+        has: [{ type: 'host', value: 'techparadice.com' }],
+        destination: 'https://www.techparadice.com/:path',
+        permanent: true,
+      },
       // Portfolio → Work
       { source: '/portfolio', destination: '/work', permanent: true },
       { source: '/portfolio/:slug', destination: '/work/:slug', permanent: true },
