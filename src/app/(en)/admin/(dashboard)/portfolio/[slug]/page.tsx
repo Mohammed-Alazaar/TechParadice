@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import { notFound } from 'next/navigation'
 import dbConnect from '@/lib/mongodb'
 import CaseStudyModel from '@/lib/models/CaseStudy'
@@ -14,7 +16,7 @@ export default async function EditCaseStudyPage({ params }: Params) {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-white">Edit Case Study</h1>
+      <h1 className="font-display text-2xl font-bold text-white">Edit Project</h1>
       <div className="mt-6">
         <PortfolioForm initialData={serialized} />
       </div>

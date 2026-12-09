@@ -1,16 +1,11 @@
 /**
- * TechParadice's own products, shown on /products and /ar/products, each with
- * its own page at /products/<slug> and /ar/products/<slug>.
+ * TechParadice's own products as they were before they moved to the admin
+ * dashboard.
  *
- * HOW TO ADD A PRODUCT
- * 1. Copy the entry below and give it a unique, URL-safe `slug`.
- * 2. Fill in the English fields and the matching `ar` block.
- * 3. Set `website` to the product's live URL. The previews are generated from
- *    this URL automatically, so no image upload is needed. To use your own
- *    image instead, put it in /public/products/ and set `cover`.
- * 4. Products are listed in the order they appear here.
- *
- * While the list is empty, the page shows a "coming soon" message.
+ * Products are now added, edited and deleted in the admin dashboard
+ * (Admin → Products). This list was imported into the database once (see
+ * src/lib/content-migration.ts) and is only used as a fallback when the
+ * database can't be reached. Editing it does not change the live site.
  */
 
 export type Product = {
@@ -104,6 +99,3 @@ export const products: Product[] = [
   },
 ]
 
-export function getProduct(slug: string) {
-  return products.find((p) => p.slug === slug)
-}

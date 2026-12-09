@@ -3,12 +3,15 @@ export const dynamic = 'force-dynamic'
 import dbConnect from '@/lib/mongodb'
 import BlogPostModel from '@/lib/models/BlogPost'
 import CaseStudyModel from '@/lib/models/CaseStudy'
+import ProductModel from '@/lib/models/Product'
+import { ensureContentMigrated } from '@/lib/content-migration'
 import ServiceModel from '@/lib/models/Service'
 import InquiryModel from '@/lib/models/Inquiry'
 
 type Stats = {
   posts: number
   studies: number
+  products: number
   services: number
   inquiries: number
   newInquiries: number
@@ -17,19 +20,21 @@ type Stats = {
 async function getStats(): Promise<{ stats: Stats; error: string | null }> {
   try {
     await dbConnect()
-    const [posts, studies, services, inquiries, newInquiries] = await Promise.all([
+    await ensureContentMigrated()
+    const [posts, studies, products, services, inquiries, newInquiries] = await Promise.all([
       BlogPostModel.countDocuments(),
       CaseStudyModel.countDocuments(),
+      ProductModel.countDocuments(),
       ServiceModel.countDocuments(),
       InquiryModel.countDocuments(),
       InquiryModel.countDocuments({ status: 'new' }),
     ])
-    return { stats: { posts, studies, services, inquiries, newInquiries }, error: null }
+    return { stats: { posts, studies, products, services, inquiries, newInquiries }, error: null }
   } catch (err) {
     console.error('[admin/dashboard] failed to load stats', err)
     const message = err instanceof Error ? err.message : 'Unknown database error'
     return {
-      stats: { posts: 0, studies: 0, services: 0, inquiries: 0, newInquiries: 0 },
+      stats: { posts: 0, studies: 0, products: 0, services: 0, inquiries: 0, newInquiries: 0 },
       error: message,
     }
   }
@@ -40,7 +45,8 @@ export default async function AdminDashboard() {
 
   const cards = [
     { label: 'Blog Posts', value: stats.posts, href: '/admin/blog' },
-    { label: 'Case Studies', value: stats.studies, href: '/admin/portfolio' },
+    { label: 'Portfolio Projects', value: stats.studies, href: '/admin/portfolio' },
+    { label: 'Products', value: stats.products, href: '/admin/products' },
     { label: 'Services', value: stats.services, href: '/admin/services' },
     {
       label: 'Inquiries',
@@ -64,7 +70,7 @@ export default async function AdminDashboard() {
         </div>
       ) : null}
 
-      <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-5">
         {cards.map((card) => (
           <a
             key={card.label}

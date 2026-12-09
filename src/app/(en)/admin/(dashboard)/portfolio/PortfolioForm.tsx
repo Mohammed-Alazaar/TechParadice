@@ -29,6 +29,20 @@ interface PortfolioFormProps {
     resultsAr?: { value: string; label: string }[]
     testimonialAr?: { quote: string; author: string; role: string }
     publishedAr?: boolean
+    website?: string
+    date?: string
+    pinned?: number
+    summary?: string
+    tags?: string[]
+    seoTitle?: string
+    seoDescription?: string
+    keywords?: string[]
+    industryAr?: string
+    summaryAr?: string
+    tagsAr?: string[]
+    seoTitleAr?: string
+    seoDescriptionAr?: string
+    keywordsAr?: string[]
   }
 }
 
@@ -36,7 +50,9 @@ function slugify(str: string) {
   return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
-const REQUIRED: string[] = ['slug', 'client', 'title', 'industry', 'timeline', 'year', 'outcome', 'challenge']
+const REQUIRED: string[] = ['slug', 'client', 'title', 'industry', 'outcome', 'challenge']
+
+const list = (v: string, sep: string | RegExp = ',') => v.split(sep).map((s) => s.trim()).filter(Boolean)
 
 const emptyForm = {
   slug: '', client: '', title: '', industry: '', services: '',
@@ -49,6 +65,10 @@ const emptyForm = {
   resultsAr: [{ value: '', label: '' }] as { value: string; label: string }[],
   testimonialArQuote: '', testimonialArAuthor: '', testimonialArRole: '',
   publishedAr: false,
+  website: '', date: '', pinned: '', summary: '', tags: '',
+  seoTitle: '', seoDescription: '', keywords: '',
+  industryAr: '', summaryAr: '', tagsAr: '',
+  seoTitleAr: '', seoDescriptionAr: '', keywordsAr: '',
 }
 
 export function PortfolioForm({ initialData }: PortfolioFormProps) {
@@ -85,6 +105,20 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
     testimonialArAuthor: initialData?.testimonialAr?.author ?? '',
     testimonialArRole: initialData?.testimonialAr?.role ?? '',
     publishedAr: initialData?.publishedAr ?? false,
+    website: initialData?.website ?? '',
+    date: initialData?.date ?? '',
+    pinned: initialData?.pinned ? String(initialData.pinned) : '',
+    summary: initialData?.summary ?? '',
+    tags: initialData?.tags?.join(', ') ?? '',
+    seoTitle: initialData?.seoTitle ?? '',
+    seoDescription: initialData?.seoDescription ?? '',
+    keywords: initialData?.keywords?.join(', ') ?? '',
+    industryAr: initialData?.industryAr ?? '',
+    summaryAr: initialData?.summaryAr ?? '',
+    tagsAr: initialData?.tagsAr?.join('، ') ?? '',
+    seoTitleAr: initialData?.seoTitleAr ?? '',
+    seoDescriptionAr: initialData?.seoDescriptionAr ?? '',
+    keywordsAr: initialData?.keywordsAr?.join('، ') ?? '',
   })
 
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -95,7 +129,7 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
     setErrors((e) => { const next = { ...e }; delete next[key]; return next })
     setForm((f) => {
       const next = { ...f, [key]: value }
-      if (key === 'title' && !isEdit && (f.slug === '' || f.slug === slugify(f.title))) {
+      if (key === 'client' && !isEdit && (f.slug === '' || f.slug === slugify(f.client))) {
         next.slug = slugify(value as string)
       }
       return next
@@ -137,7 +171,23 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
       slug: form.slug, client: form.client, title: form.title,
       industry: form.industry,
       services: form.services.split(',').map((s) => s.trim()).filter(Boolean),
-      timeline: form.timeline, year: form.year, outcome: form.outcome,
+      timeline: form.timeline.trim() || 'Not publicly disclosed',
+      year: form.date ? form.date.slice(0, 4) : form.year.trim() || 'Not publicly disclosed',
+      outcome: form.outcome,
+      website: form.website.trim(),
+      date: form.date,
+      pinned: form.pinned ? Number(form.pinned) : null,
+      summary: form.summary.trim(),
+      tags: list(form.tags),
+      seoTitle: form.seoTitle.trim(),
+      seoDescription: form.seoDescription.trim(),
+      keywords: list(form.keywords),
+      industryAr: form.industryAr.trim(),
+      summaryAr: form.summaryAr.trim(),
+      tagsAr: list(form.tagsAr, /[,،]/),
+      seoTitleAr: form.seoTitleAr.trim(),
+      seoDescriptionAr: form.seoDescriptionAr.trim(),
+      keywordsAr: list(form.keywordsAr, /[,،]/),
       cover: form.cover,
       challenge: form.challenge,
       approach: form.approach.split('\n').map((s) => s.trim()).filter(Boolean),
@@ -145,7 +195,7 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
       results: form.results.filter((r) => r.value && r.label),
       testimonial: form.testimonialQuote
         ? { quote: form.testimonialQuote, author: form.testimonialAuthor, role: form.testimonialRole }
-        : undefined,
+        : null,
       published: form.published,
       titleAr: form.titleAr || undefined,
       outcomeAr: form.outcomeAr || undefined,
@@ -155,7 +205,7 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
       resultsAr: form.resultsAr.filter((r) => r.value && r.label),
       testimonialAr: form.testimonialArQuote
         ? { quote: form.testimonialArQuote, author: form.testimonialArAuthor, role: form.testimonialArRole }
-        : undefined,
+        : null,
       publishedAr: form.publishedAr,
     }
 
@@ -179,7 +229,7 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
   }
 
   async function handleDelete() {
-    if (!confirm('Delete this case study?')) return
+    if (!confirm(`Delete "${form.client}" from the portfolio? It will be removed from the website in English and Arabic.`)) return
     await fetch(`/api/admin/portfolio/${initialData!.slug}`, { method: 'DELETE' })
     router.push('/admin/portfolio')
     router.refresh()
@@ -221,6 +271,23 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
           <Field label="Title" error={errors.title}>
             <input value={form.title} onChange={(e) => set('title', e.target.value)} className={inp(errors.title)} />
           </Field>
+          <Field label="Summary (shown on the project card and at the top of the page)">
+            <textarea value={form.summary} onChange={(e) => set('summary', e.target.value)} rows={3} className={inp()} />
+          </Field>
+          <div className="grid grid-cols-2 gap-4">
+            <Field label="Website (live preview and Visit button)">
+              <input value={form.website} onChange={(e) => set('website', e.target.value)} className={inp()} placeholder="https://example.com" dir="ltr" />
+            </Field>
+            <Field label="Completed date (optional, sets the order)">
+              <input type="date" value={form.date} onChange={(e) => set('date', e.target.value)} className={inp()} />
+            </Field>
+            <Field label="Pin to top (1 = first, 2 = second; empty = not pinned)">
+              <input type="number" min={1} value={form.pinned} onChange={(e) => set('pinned', e.target.value)} className={inp()} />
+            </Field>
+            <Field label="Tags (comma-separated)">
+              <input value={form.tags} onChange={(e) => set('tags', e.target.value)} className={inp()} placeholder="WordPress, SEO" />
+            </Field>
+          </div>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Industry" error={errors.industry}>
               <input value={form.industry} onChange={(e) => set('industry', e.target.value)} className={inp(errors.industry)} />
@@ -228,11 +295,11 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
             <Field label="Outcome (e.g. +38% conversion)" error={errors.outcome}>
               <input value={form.outcome} onChange={(e) => set('outcome', e.target.value)} className={inp(errors.outcome)} />
             </Field>
-            <Field label="Timeline (e.g. 12 weeks)" error={errors.timeline}>
-              <input value={form.timeline} onChange={(e) => set('timeline', e.target.value)} className={inp(errors.timeline)} />
+            <Field label="Timeline (optional, e.g. 12 weeks)">
+              <input value={form.timeline} onChange={(e) => set('timeline', e.target.value)} className={inp()} />
             </Field>
-            <Field label="Year" error={errors.year}>
-              <input value={form.year} onChange={(e) => set('year', e.target.value)} className={inp(errors.year)} />
+            <Field label="Year (used when no date is set)">
+              <input value={form.year} onChange={(e) => set('year', e.target.value)} className={inp()} />
             </Field>
           </div>
           <Field label="Services (comma-separated)">
@@ -271,7 +338,11 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
               </div>
             </div>
           </div>
-          <ImageUpload value={form.cover} onChange={(url) => set('cover', url)} />
+          <SeoFields
+            title={form.seoTitle} description={form.seoDescription} keywords={form.keywords}
+            onChange={(k, v) => set(k === 'title' ? 'seoTitle' : k === 'description' ? 'seoDescription' : 'keywords', v)}
+          />
+          <ImageUpload value={form.cover} onChange={(url) => set('cover', url)} label="Cover image (optional; without one, a live screenshot of the website is used)" />
           <label className="flex items-center gap-2 text-[13px] text-white/70">
             <input type="checkbox" checked={form.published} onChange={(e) => set('published', e.target.checked)} className="accent-teal" />
             Published (English)
@@ -280,12 +351,23 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
       ) : (
         <>
           <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-[12px] text-amber-400">
-            Arabic content is served at <code dir="ltr">/ar/work/{form.slug || '[slug]'}</code>. Client name, industry, services, timeline, year, and cover image are shared.
+            Arabic content is served at <code dir="ltr">/ar/work/{form.slug || '[slug]'}</code>. Client name, website, date, services and cover image are shared with English.
           </div>
 
           <Field label="العنوان (Title in Arabic)">
             <input dir="rtl" value={form.titleAr} onChange={(e) => set('titleAr', e.target.value)} className={`${inp()} text-right`} placeholder="عنوان دراسة الحالة..." />
           </Field>
+          <Field label="الملخص (Summary in Arabic)">
+            <textarea dir="rtl" value={form.summaryAr} onChange={(e) => set('summaryAr', e.target.value)} rows={3} className={`${inp()} text-right`} />
+          </Field>
+          <div className="grid grid-cols-2 gap-4">
+            <Field label="القطاع (Industry in Arabic)">
+              <input dir="rtl" value={form.industryAr} onChange={(e) => set('industryAr', e.target.value)} className={`${inp()} text-right`} />
+            </Field>
+            <Field label="الوسوم (Tags in Arabic, comma-separated)">
+              <input dir="rtl" value={form.tagsAr} onChange={(e) => set('tagsAr', e.target.value)} className={`${inp()} text-right`} />
+            </Field>
+          </div>
           <Field label="النتيجة (Outcome in Arabic)">
             <input dir="rtl" value={form.outcomeAr} onChange={(e) => set('outcomeAr', e.target.value)} className={`${inp()} text-right`} placeholder="+38% تحويل" />
           </Field>
@@ -322,6 +404,14 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
               </div>
             </div>
           </div>
+          <SeoFields
+            rtl
+            title={form.seoTitleAr} description={form.seoDescriptionAr} keywords={form.keywordsAr}
+            onChange={(k, v) => set(k === 'title' ? 'seoTitleAr' : k === 'description' ? 'seoDescriptionAr' : 'keywordsAr', v)}
+          />
+          <p className="text-[12px] text-white/40">
+            The Arabic page goes live only when it is published and has a title, outcome, challenge, and at least one approach and solution item.
+          </p>
           <label className="flex items-center gap-2 text-[13px] text-white/70">
             <input type="checkbox" checked={form.publishedAr} onChange={(e) => set('publishedAr', e.target.checked)} className="accent-teal" />
             Published (Arabic) — منشور بالعربية
@@ -340,7 +430,7 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
 
       <div className="flex gap-3 pt-2">
         <button type="button" onClick={handleSave} disabled={saving} className="rounded-lg bg-teal px-5 py-2 text-[13px] font-semibold text-void disabled:opacity-50">
-          {saving ? 'Saving…' : isEdit ? 'Save changes' : 'Create case study'}
+          {saving ? 'Saving…' : isEdit ? 'Save changes' : 'Create project'}
         </button>
         {isEdit ? (
           <button type="button" onClick={handleDelete} className="rounded-lg border border-red-500/30 px-5 py-2 text-[13px] font-semibold text-red-400 hover:bg-red-500/10">
@@ -350,6 +440,29 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
         <button type="button" onClick={() => router.push('/admin/portfolio')} className="rounded-lg border border-white/10 px-5 py-2 text-[13px] text-white/50 hover:text-white">
           Cancel
         </button>
+      </div>
+    </div>
+  )
+}
+
+function SeoFields({
+  title, description, keywords, onChange, rtl,
+}: {
+  title: string
+  description: string
+  keywords: string
+  onChange: (key: 'title' | 'description' | 'keywords', value: string) => void
+  rtl?: boolean
+}) {
+  const dir = rtl ? 'rtl' : undefined
+  const cls = `${inp()} ${rtl ? 'text-right' : ''}`
+  return (
+    <div className="rounded-lg border border-white/10 p-4">
+      <p className="mb-3 text-[13px] font-medium text-white/70">SEO (optional)</p>
+      <div className="space-y-3">
+        <input dir={dir} value={title} onChange={(e) => onChange('title', e.target.value)} placeholder="SEO title" className={cls} />
+        <textarea dir={dir} value={description} onChange={(e) => onChange('description', e.target.value)} rows={2} placeholder="SEO description" className={cls} />
+        <input dir={dir} value={keywords} onChange={(e) => onChange('keywords', e.target.value)} placeholder="Keywords, comma-separated" className={cls} />
       </div>
     </div>
   )

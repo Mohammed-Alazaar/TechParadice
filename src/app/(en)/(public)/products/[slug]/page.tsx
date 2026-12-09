@@ -1,22 +1,24 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ProductDetail } from '@/components/products/ProductDetail'
-import { getProduct, products } from '@/content/products/products'
+import { getProduct, getProducts } from '@/lib/products'
 import { workCoverUrl } from '@/lib/site-preview'
 import { buildMetadata } from '@/lib/seo'
 import { ORG_REF } from '@/lib/schema'
 import { SITE_URL, ldJson } from '@/lib/utils'
 
-export const dynamicParams = false
+export const dynamicParams = true
+export const revalidate = 300
 
 type Params = { params: { slug: string } }
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const products = await getProducts('en')
   return products.map((p) => ({ slug: p.slug }))
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const product = getProduct(params.slug)
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const product = await getProduct(params.slug, 'en')
   if (!product) return {}
   const seo = product.seo
   return buildMetadata({
@@ -24,13 +26,14 @@ export function generateMetadata({ params }: Params): Metadata {
     description: seo.description,
     path: `/products/${product.slug}`,
     alternatePath: `/ar/products/${product.slug}`,
+    hasAlternate: product.publishedAr,
     keywords: seo.keywords,
     image: workCoverUrl(product, 'og'),
   })
 }
 
-export default function ProductPage({ params }: Params) {
-  const product = getProduct(params.slug)
+export default async function ProductPage({ params }: Params) {
+  const product = await getProduct(params.slug, 'en')
   if (!product) notFound()
 
   const url = `${SITE_URL}/products/${product.slug}`

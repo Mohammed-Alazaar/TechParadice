@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/sections/PageHero'
 import { ProductGrid } from '@/components/products/ProductGrid'
-import { products } from '@/content/products/products'
+import { getProducts } from '@/lib/products'
 import { buildMetadata } from '@/lib/seo'
 import { BasicPageSchema } from '@/components/seo/PageSchema'
 
 const description =
   'Software products built by TechParadice. Explore the tools we design, build, and run ourselves.'
+
+export const revalidate = 300
 
 export const metadata: Metadata = buildMetadata({
   title: 'Our Products',
@@ -15,7 +17,9 @@ export const metadata: Metadata = buildMetadata({
   keywords: ['TechParadice products', 'TechParadice software', 'online tools'],
 })
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const products = await getProducts('en')
+
   return (
     <>
       <BasicPageSchema

@@ -1,19 +1,10 @@
 /**
- * Client projects shown on /work and /ar/work.
+ * The Portfolio projects as they were before they moved to the admin dashboard.
  *
- * HOW TO ADD A PROJECT
- * 1. Copy one entry below and give it a unique, URL-safe `slug`.
- * 2. Fill in the English fields and the matching `ar` block.
- * 3. Set `website` to the live site. The homepage preview on the work pages is
- *    generated from this URL automatically, so no image upload is needed. To
- *    use your own image instead, put it in /public/work/ and set `cover`.
- * 4. `date` (YYYY-MM-DD) controls the order on /work (newest first) and the
- *    "Completed" date shown on the project page.
- * 5. To pin a project to the top of /work, set `pinned` (1 = first, 2 = second…).
- *    Pinned projects come before all others.
- *
- * Projects added through the admin dashboard are still shown as well. If a
- * dashboard project uses the same slug as one here, the dashboard version wins.
+ * Projects are now added, edited and deleted in the admin dashboard
+ * (Admin → Portfolio). This list was imported into the database once (see
+ * src/lib/content-migration.ts) and is only used as a fallback when the
+ * database can't be reached. Editing it does not change the live site.
  */
 
 export type StaticProject = {

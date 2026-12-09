@@ -1,7 +1,8 @@
 import { unstable_cache } from 'next/cache'
 import dbConnect from './mongodb'
 import CaseStudyModel from './models/CaseStudy'
-import { staticProjects, type StaticProject } from '@/content/work/projects'
+import { staticProjects } from '@/content/work/projects'
+import { ensureContentMigrated, staticProjectToDoc } from './content-migration'
 
 export type CaseStudy = {
   _id: string
@@ -75,9 +76,8 @@ function toArStudy(doc: any): CaseStudyAr {
   return { ...doc, _id: doc._id?.toString() }
 }
 
-// Older databases may still mark these demonstration records as published.
-// They are not verified client work, so public reads exclude them even before
-// the revised seed safely sets their publish flags to false.
+// Demonstration records from the original seed script. The one-time import in
+// content-migration.ts deletes them; this filter also hides them until it runs.
 const unverifiedLegacyStudySlugs = ['northwind-commerce', 'orbit-fintech-app', 'acacia-growth']
 
 const publishedEnglishStudyFilter = {
@@ -95,202 +95,80 @@ const completeArabicStudyFilter = {
   'solutionAr.0': { $exists: true },
 }
 
-const getDbPortfolio = unstable_cache(
-  async (): Promise<CaseStudy[]> => {
-    try {
-      await dbConnect()
-      const docs = await CaseStudyModel.find(publishedEnglishStudyFilter).sort({ year: -1 }).lean()
-      return docs.map(toStudy)
-    } catch {
-      return []
-    }
-  },
-  ['portfolio'],
-  { revalidate: 300, tags: ['portfolio'] },
-)
-
-const getDbCaseStudy = unstable_cache(
-  async (slug: string): Promise<CaseStudy | null> => {
-    try {
-      await dbConnect()
-      const doc = await CaseStudyModel.findOne({ $and: [{ slug }, publishedEnglishStudyFilter] }).lean()
-      return doc ? toStudy(doc) : null
-    } catch {
-      return null
-    }
-  },
-  ['case-study'],
-  { revalidate: 300, tags: ['portfolio'] },
-)
-
-const getAllDbCaseStudySlugs = unstable_cache(
-  async (): Promise<string[]> => {
-    try {
-      await dbConnect()
-      const docs = await CaseStudyModel.find(publishedEnglishStudyFilter, { slug: 1 }).lean()
-      return docs.map((d) => d.slug)
-    } catch {
-      return []
-    }
-  },
-  ['case-study-slugs'],
-  { revalidate: 300, tags: ['portfolio'] },
-)
-
-const getDbArPortfolio = unstable_cache(
-  async (): Promise<CaseStudyAr[]> => {
-    try {
-      await dbConnect()
-      const docs = await CaseStudyModel.find(completeArabicStudyFilter).sort({ year: -1 }).lean()
-      return docs.map(toArStudy)
-    } catch {
-      return []
-    }
-  },
-  ['portfolio-ar'],
-  { revalidate: 300, tags: ['portfolio'] },
-)
-
-const getDbArCaseStudy = unstable_cache(
-  async (slug: string): Promise<CaseStudyAr | null> => {
-    try {
-      await dbConnect()
-      const doc = await CaseStudyModel.findOne({ $and: [{ slug }, completeArabicStudyFilter] }).lean()
-      return doc ? toArStudy(doc) : null
-    } catch {
-      return null
-    }
-  },
-  ['case-study-ar'],
-  { revalidate: 300, tags: ['portfolio'] },
-)
-
-const getAllDbArCaseStudySlugs = unstable_cache(
-  async (): Promise<string[]> => {
-    try {
-      await dbConnect()
-      const docs = await CaseStudyModel.find(completeArabicStudyFilter, { slug: 1 }).lean()
-      return docs.map((d) => d.slug)
-    } catch {
-      return []
-    }
-  },
-  ['case-study-slugs-ar'],
-  { revalidate: 300, tags: ['portfolio'] },
-)
-
 // ---------------------------------------------------------------------------
-// Projects kept in code (src/content/work/projects.ts) are merged with the
-// records managed in the admin dashboard. A dashboard record wins when both
-// use the same slug. Lists are ordered newest first by completion date.
+// Portfolio projects are managed in the admin dashboard (Portfolio) and stored
+// in the CaseStudy collection. The projects that used to live in
+// src/content/work/projects.ts were imported once (see content-migration.ts);
+// that file is now only a fallback for when the database can't be reached.
 // ---------------------------------------------------------------------------
 
-function staticToStudy(p: StaticProject): CaseStudy {
-  return {
-    _id: `static:${p.slug}`,
-    slug: p.slug,
-    client: p.client,
-    title: p.title,
-    industry: p.industry,
-    services: p.services,
-    timeline: 'Not publicly disclosed',
-    year: p.date ? p.date.slice(0, 4) : (p.year ?? 'Not publicly disclosed'),
-    outcome: p.outcome,
-    cover: p.cover,
-    challenge: p.challenge,
-    approach: p.approach,
-    solution: p.solution,
-    results: p.results ?? [],
-    published: true,
-    publishedAr: true,
-    website: p.website,
-    date: p.date,
-    summary: p.summary,
-    tags: p.tags,
-    seoTitle: p.seo.title,
-    seoDescription: p.seo.description,
-    keywords: p.seo.keywords,
-    pinned: p.pinned,
-  }
-}
-
-function staticToArStudy(p: StaticProject): CaseStudyAr {
-  return {
-    _id: `static:${p.slug}`,
-    slug: p.slug,
-    client: p.client,
-    title: p.title,
-    titleAr: p.ar.title,
-    industry: p.industry,
-    industryAr: p.ar.industry,
-    services: p.services,
-    timeline: 'Not publicly disclosed',
-    year: p.date ? p.date.slice(0, 4) : (p.year ?? 'Not publicly disclosed'),
-    outcome: p.outcome,
-    outcomeAr: p.ar.outcome,
-    cover: p.cover,
-    challengeAr: p.ar.challenge,
-    approachAr: p.ar.approach,
-    solutionAr: p.ar.solution,
-    resultsAr: p.ar.results ?? [],
-    publishedAr: true,
-    published: true,
-    website: p.website,
-    date: p.date,
-    summaryAr: p.ar.summary,
-    tagsAr: p.ar.tags,
-    seoTitleAr: p.ar.seo.title,
-    seoDescriptionAr: p.ar.seo.description,
-    keywordsAr: p.ar.seo.keywords,
-    pinned: p.pinned,
-  }
-}
-
+/** Pinned projects first (1, 2, …), then newest completion date first. */
 function sortKey(s: { date?: string; year: string }) {
   if (s.date) return s.date
   return /^\d{4}$/.test(s.year) ? `${s.year}-00-00` : '0000'
 }
 
-type Sortable = { slug: string; date?: string; year: string; pinned?: number }
+type Sortable = { date?: string; year: string; pinned?: number | null }
 
-function mergeStudies<T extends Sortable>(db: T[], local: T[]): T[] {
-  const dbSlugs = new Set(db.map((s) => s.slug))
-  const pins = new Map(local.filter((s) => s.pinned).map((s) => [s.slug, s.pinned as number]))
-  const pinOf = (s: T) => s.pinned ?? pins.get(s.slug) ?? Infinity
-  return [...db, ...local.filter((s) => !dbSlugs.has(s.slug))].sort(
-    (a, b) => pinOf(a) - pinOf(b) || sortKey(b).localeCompare(sortKey(a)),
-  )
+export function sortStudies<T extends Sortable>(list: T[]): T[] {
+  const pinOf = (s: T) => s.pinned || Infinity
+  return [...list].sort((a, b) => pinOf(a) - pinOf(b) || sortKey(b).localeCompare(sortKey(a)))
 }
 
-const staticEn = () => staticProjects.map(staticToStudy)
-const staticAr = () => staticProjects.map(staticToArStudy)
+const fallbackDocs = () =>
+  staticProjects.map((p) => ({ _id: `static:${p.slug}`, ...staticProjectToDoc(p) }))
+
+async function load<T>(query: () => Promise<T>, fallback: () => T): Promise<T> {
+  try {
+    await dbConnect()
+    await ensureContentMigrated()
+    return await query()
+  } catch (err) {
+    console.error('[portfolio] database unavailable, using built-in projects', err)
+    return fallback()
+  }
+}
+
+const getDbPortfolio = unstable_cache(
+  async (): Promise<CaseStudy[]> =>
+    load(
+      async () => sortStudies((await CaseStudyModel.find(publishedEnglishStudyFilter).lean()).map(toStudy)),
+      () => sortStudies(fallbackDocs().map(toStudy)),
+    ),
+  ['portfolio-v2'],
+  { revalidate: 300, tags: ['portfolio'] },
+)
+
+const getDbArPortfolio = unstable_cache(
+  async (): Promise<CaseStudyAr[]> =>
+    load(
+      async () => sortStudies((await CaseStudyModel.find(completeArabicStudyFilter).lean()).map(toArStudy)),
+      () => sortStudies(fallbackDocs().map(toArStudy)),
+    ),
+  ['portfolio-ar-v2'],
+  { revalidate: 300, tags: ['portfolio'] },
+)
 
 export async function getPortfolio(): Promise<CaseStudy[]> {
-  return mergeStudies(await getDbPortfolio(), staticEn())
+  return getDbPortfolio()
 }
 
 export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
-  const db = await getDbCaseStudy(slug)
-  if (db) return db
-  return staticEn().find((s) => s.slug === slug) ?? null
+  return (await getDbPortfolio()).find((s) => s.slug === slug) ?? null
 }
 
 export async function getAllCaseStudySlugs(): Promise<string[]> {
-  const db = await getAllDbCaseStudySlugs()
-  return Array.from(new Set([...db, ...staticProjects.map((p) => p.slug)]))
+  return (await getDbPortfolio()).map((s) => s.slug)
 }
 
 export async function getArPortfolio(): Promise<CaseStudyAr[]> {
-  return mergeStudies(await getDbArPortfolio(), staticAr())
+  return getDbArPortfolio()
 }
 
 export async function getArCaseStudy(slug: string): Promise<CaseStudyAr | null> {
-  const db = await getDbArCaseStudy(slug)
-  if (db) return db
-  return staticAr().find((s) => s.slug === slug) ?? null
+  return (await getDbArPortfolio()).find((s) => s.slug === slug) ?? null
 }
 
 export async function getAllArCaseStudySlugs(): Promise<string[]> {
-  const db = await getAllDbArCaseStudySlugs()
-  return Array.from(new Set([...db, ...staticProjects.map((p) => p.slug)]))
+  return (await getDbArPortfolio()).map((s) => s.slug)
 }
