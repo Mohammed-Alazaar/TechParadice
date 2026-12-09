@@ -23,6 +23,7 @@ export function Header({ locale = 'en' }: HeaderProps) {
     nav.find((item) => item.href.endsWith('/services')),
     nav.find((item) => item.href.endsWith('/about')),
     { label: locale === 'ar' ? 'أعمالنا' : 'Work', href: locale === 'ar' ? '/ar/work' : '/work' },
+    { label: locale === 'ar' ? 'منتجاتنا' : 'Products', href: locale === 'ar' ? '/ar/products' : '/products' },
     nav.find((item) => item.href.endsWith('/blog')),
   ].filter((item): item is NavItem => Boolean(item))
   const homeHref = locale === 'ar' ? '/ar' : '/'

@@ -64,6 +64,7 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
     { path: '/faq', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/work', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/products', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/industries', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/industries/restaurants', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/industries/real-estate', priority: 0.7, changeFrequency: 'monthly' },
