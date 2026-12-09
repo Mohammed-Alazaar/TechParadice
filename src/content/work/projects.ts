@@ -17,9 +17,12 @@
 export type StaticProject = {
   slug: string
   client: string
-  website: string
-  /** ISO date the project was completed, e.g. 2026-08-04 */
-  date: string
+  /** Live client website. Optional; without it the page shows no homepage preview. */
+  website?: string
+  /** ISO date the project was completed, e.g. 2026-08-04. Optional. */
+  date?: string
+  /** Shown instead of the date when no date is set; defaults to "Not publicly disclosed". */
+  year?: string
   /** Optional local or remote cover image; defaults to a live homepage screenshot. */
   cover?: string
   industry: string
@@ -51,6 +54,79 @@ const VEHICLES_EN = 'Emergency & special-purpose vehicles'
 const VEHICLES_AR = 'المركبات الإسعافية والمركبات الخاصة'
 
 export const staticProjects: StaticProject[] = [
+  {
+    // Copied from the DragLab record in scripts/seed.ts so it shows on /work
+    // without depending on the database.
+    slug: 'draglab-germany',
+    client: 'DragLab Germany',
+    industry: 'B2B laboratory equipment',
+    services: ['Website Development', 'UI/UX Design', 'SEO & Content', 'Analytics & Reporting'],
+    tags: ['Node.js', 'Express', 'MongoDB', 'Multilingual', 'Custom CMS', 'Cloudinary'],
+    title: 'Multilingual B2B platform for a laboratory equipment manufacturer',
+    outcome: 'Content administration across 5 languages',
+    summary:
+      'A global, 5-language B2B platform with a product catalogue, customer submission workflows, content publishing, and an admin panel for non-technical staff.',
+    challenge:
+      'DragLab required a global digital platform that combined a multilingual product catalogue, structured customer-submission workflows, content publishing, and an administrative interface suitable for non-technical staff.',
+    approach: [
+      'Organised products, models, articles, case studies, FAQs, and glossary entries within a unified multilingual content architecture.',
+      'Designed an administrative CMS that enabled authorized users to publish content, update records, and manage inquiries without editing code.',
+      'Created 6 public submission flows, with status-based handling where applicable, PDF generation for quote and distributor forms, and automated confirmation and internal notification emails.',
+      'Protected public forms with a nonce-based Content Security Policy (CSP), CSRF tokens, and Google reCAPTCHA Enterprise.',
+    ],
+    solution: [
+      'A Node.js and Express MVC platform with EJS server-side rendering to support performance and SEO requirements.',
+      '18 Mongoose models covering products, nested model variants, accessories, 6 submission types, articles, case studies, FAQs, a glossary, testimonials, and industry landing pages.',
+      'A 5-language publishing system (EN, DE, ES, TR, FR) with language-specific publishing controls and hreflang annotations across relevant routes.',
+      'An image workflow using Cloudinary CDN and Sharp, PDF generation with pdf-lib and pdfkit, and subscriber exports to Excel through ExcelJS.',
+      'A weighted MongoDB full-text search index covering product names, descriptions, and keyword tags in all 5 supported languages.',
+    ],
+    results: [
+      { value: '5', label: 'supported languages' },
+      { value: '18', label: 'data models' },
+      { value: '6', label: 'customer-facing submission workflows' },
+    ],
+    seo: {
+      title: 'DragLab Germany: Multilingual B2B Platform',
+      description:
+        'How TechParadice built a 5-language B2B platform for DragLab Germany, with a product catalogue, submission workflows, a custom CMS, and multilingual SEO.',
+      keywords: ['DragLab', 'multilingual B2B website', 'laboratory equipment website', 'custom CMS', 'Node.js development', 'hreflang'],
+    },
+    ar: {
+      industry: 'B2B / معدات المختبرات',
+      tags: ['Node.js', 'Express', 'MongoDB', 'متعدد اللغات', 'نظام إدارة محتوى مخصص', 'Cloudinary'],
+      title: 'منصة B2B متعددة اللغات لشركة مصنّعة لمعدات المختبرات',
+      outcome: 'إدارة المحتوى عبر 5 لغات',
+      summary:
+        'منصة B2B عالمية بخمس لغات تضم دليل منتجات ومسارات لاستقبال نماذج العملاء ونظاماً لنشر المحتوى ولوحة إدارة للموظفين غير التقنيين.',
+      challenge:
+        'احتاجت DragLab إلى منصة رقمية عالمية تجمع بين دليل منتجات متعدد اللغات ومسارات منظّمة لاستقبال نماذج العملاء ونظام لنشر المحتوى ولوحة إدارة مناسبة للموظفين غير التقنيين.',
+      approach: [
+        'نظّمنا المنتجات والطرازات والمقالات ودراسات الحالة والأسئلة الشائعة ومعجم المصطلحات ضمن بنية محتوى موحّدة ومتعددة اللغات.',
+        'صممنا لوحة إدارة CMS تتيح للمستخدمين المخوّلين نشر المحتوى وتحديث السجلات وإدارة الطلبات دون تعديل الكود.',
+        'أنشأنا 6 مسارات عامة لاستقبال النماذج، مع إدارة الحالات عند الحاجة، وتوليد ملفات PDF لطلبات عروض الأسعار وطلبات الموزعين، وإرسال رسائل تأكيد وتنبيهات داخلية تلقائياً.',
+        'حمينا النماذج العامة بسياسة CSP تعتمد على nonce، إلى جانب رموز CSRF وGoogle reCAPTCHA Enterprise.',
+      ],
+      solution: [
+        'منصة مبنية بـ Node.js وExpress وفق نمط MVC، مع التصيير من جانب الخادم عبر EJS لدعم متطلبات الأداء وSEO.',
+        '18 نموذج بيانات في Mongoose تشمل المنتجات وطرازاتها الفرعية والملحقات و6 أنواع من النماذج، إضافة إلى المقالات ودراسات الحالة والأسئلة الشائعة ومعجم المصطلحات وشهادات العملاء وصفحات القطاعات.',
+        'نظام نشر يدعم 5 لغات (EN, DE, ES, TR, FR)، مع التحكم في حالة النشر لكل لغة وإضافة hreflang إلى المسارات المعنية.',
+        'معالجة الصور عبر Cloudinary CDN وSharp، وتوليد ملفات PDF باستخدام pdf-lib وpdfkit، وتصدير بيانات المشتركين إلى Excel عبر ExcelJS.',
+        'فهرس MongoDB مرجّح للبحث النصي يشمل أسماء المنتجات وأوصافها وكلماتها المفتاحية باللغات الخمس المدعومة.',
+      ],
+      results: [
+        { value: '5', label: 'لغات مدعومة' },
+        { value: '18', label: 'نموذج بيانات' },
+        { value: '6', label: 'مسارات للنماذج الموجّهة للعملاء' },
+      ],
+      seo: {
+        title: 'DragLab Germany: منصة B2B متعددة اللغات',
+        description:
+          'كيف بنت TechParadice منصة B2B بخمس لغات لشركة DragLab Germany، مع دليل منتجات ومسارات للنماذج ونظام إدارة محتوى مخصص وSEO متعدد اللغات.',
+        keywords: ['DragLab', 'موقع B2B متعدد اللغات', 'موقع معدات مختبرات', 'نظام إدارة محتوى مخصص', 'تطوير Node.js', 'hreflang'],
+      },
+    },
+  },
   {
     slug: 'mobile-command-control',
     client: 'Mobile Command Control',

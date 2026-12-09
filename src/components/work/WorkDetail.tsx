@@ -117,6 +117,7 @@ export function WorkDetail({ data, labels, locale }: Props) {
         </div>
       </header>
 
+      {data.desktopSrc ? (
       <section className="work-showcase" aria-label={labels.preview}>
         <div className="container-content">
           <div className="work-showcase-stage">
@@ -137,6 +138,7 @@ export function WorkDetail({ data, labels, locale }: Props) {
           {data.website ? <p className="work-showcase-note">{labels.previewNote}</p> : null}
         </div>
       </section>
+      ) : null}
 
       <section className="work-body">
         <div className="container-content work-body-grid">
