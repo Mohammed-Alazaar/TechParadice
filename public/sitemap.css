@@ -1,0 +1,98 @@
+/*
+ * Browser view for /sitemap.xml. Crawlers ignore this file and read the XML.
+ *
+ * Chrome only shows its collapsible XML tree when a document has no
+ * stylesheet and no elements from other namespaces. Our sitemap uses
+ * <xhtml:link> hreflang alternates, so without this file Chrome dumps the
+ * text of every element onto one line. XSLT is no longer an option: Chrome
+ * removed it. CSS on XML still works in every browser, so this file lays the
+ * document out as indented, syntax-coloured XML markup.
+ */
+@namespace url(http://www.sitemaps.org/schemas/sitemap/0.9);
+@namespace xhtml url(http://www.w3.org/1999/xhtml);
+
+urlset {
+  display: block;
+  counter-reset: urls;
+  margin: 0;
+  padding: 16px 20px 32px;
+  background: #ffffff;
+  color: #1f2328;
+  font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  overflow-wrap: anywhere;
+}
+
+urlset::before {
+  display: block;
+  white-space: pre-wrap;
+  color: #881280;
+  content:
+    '<?xml version="1.0" encoding="UTF-8"?>\A'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">';
+}
+
+urlset::after {
+  display: block;
+  white-space: pre-wrap;
+  color: #881280;
+  content: '</urlset>\A\A<!-- ' counter(urls) ' URLs -->';
+}
+
+url {
+  display: block;
+  counter-increment: urls;
+  margin-left: 2ch;
+}
+
+url::before,
+url::after {
+  display: block;
+  color: #881280;
+}
+url::before { content: '<url>'; }
+url::after { content: '</url>'; }
+
+loc,
+lastmod,
+changefreq,
+priority,
+xhtml|link {
+  display: block;
+  margin-left: 2ch;
+  color: #1f2328;
+}
+
+loc { color: #1a1aa6; }
+
+loc::before,
+lastmod::before,
+changefreq::before,
+priority::before,
+loc::after,
+lastmod::after,
+changefreq::after,
+priority::after {
+  color: #881280;
+}
+loc::before { content: '<loc>'; }
+loc::after { content: '</loc>'; }
+lastmod::before { content: '<lastmod>'; }
+lastmod::after { content: '</lastmod>'; }
+changefreq::before { content: '<changefreq>'; }
+changefreq::after { content: '</changefreq>'; }
+priority::before { content: '<priority>'; }
+priority::after { content: '</priority>'; }
+
+xhtml|link::before {
+  color: #881280;
+  content: '<xhtml:link rel="' attr(rel) '" hreflang="' attr(hreflang) '" href="' attr(href) '" />';
+}
+
+@media (prefers-color-scheme: dark) {
+  urlset { background: #1e1e1e; color: #d4d4d4; }
+  urlset::before, urlset::after, url::before, url::after, xhtml|link::before,
+  loc::before, loc::after, lastmod::before, lastmod::after,
+  changefreq::before, changefreq::after, priority::before, priority::after { color: #569cd6; }
+  loc { color: #ce9178; }
+  lastmod, changefreq, priority { color: #d4d4d4; }
+}

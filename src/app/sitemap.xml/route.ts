@@ -36,7 +36,11 @@ export async function GET() {
     })
     .join('\n')
 
+  // The CSS stylesheet only changes how browsers display this file (as
+  // indented XML markup); crawlers ignore it. See public/sitemap.css for why
+  // it is CSS rather than XSLT.
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="/sitemap.css"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
