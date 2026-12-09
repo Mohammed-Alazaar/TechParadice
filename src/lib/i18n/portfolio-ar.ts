@@ -28,6 +28,9 @@ export const portfolioServiceLabelsAr: Record<string, string> = {
   'Paid Ads': 'الإعلانات المدفوعة',
   'Paid Advertising': 'الإعلانات المدفوعة',
   'Content Creation': 'إنتاج المحتوى',
+  'Digital Marketing': 'التسويق الرقمي',
+  'Email Marketing': 'التسويق عبر البريد الإلكتروني',
+  'Lead Generation': 'توليد العملاء المحتملين',
 }
 
 export function localizePortfolioIndustryAr(industry: string) {
