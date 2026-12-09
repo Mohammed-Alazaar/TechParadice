@@ -139,7 +139,7 @@ export const staticProjects: StaticProject[] = [
     // without depending on the database.
     slug: 'draglab-germany',
     client: 'DragLab Germany',
-    website: 'https://draglab-germany-1.onrender.com',
+    website: 'https://drag-lab-germany.vercel.app',
     pinned: 2,
     industry: 'B2B laboratory equipment',
     services: ['Website Development', 'UI/UX Design', 'SEO & Content', 'Analytics & Reporting'],
