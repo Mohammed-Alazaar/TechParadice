@@ -1,27 +1,39 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
 import { PageHero } from '@/components/sections/PageHero'
-import { Section } from '@/components/ui/Section'
-import { Badge } from '@/components/ui/Badge'
 import { CtaBanner } from '@/components/sections/CtaBanner'
+import { WorkGrid } from '@/components/work/WorkGrid'
 import { getPortfolio } from '@/lib/portfolio'
+import { toEnCard } from '@/lib/work-view'
 import { buildMetadata } from '@/lib/seo'
 import { BasicPageSchema } from '@/components/seo/PageSchema'
+import { SITE_URL, ldJson } from '@/lib/utils'
 
 export const revalidate = 300
 
+const description =
+  'Explore TechParadice client work: websites, SEO, and digital projects, each with a live homepage preview, the services delivered, and how we approached it.'
+
 export const metadata: Metadata = buildMetadata({
   title: 'Our Work',
-  description:
-    'Explore selected TechParadice work across websites, mobile products, design, SEO, content, and digital campaigns.',
+  description,
   path: '/work',
+  keywords: ['TechParadice portfolio', 'website development projects', 'SEO case studies', 'WordPress websites'],
 })
-
-const filters = ['All', 'Web', 'Mobile', 'Design', 'Marketing']
 
 export default async function WorkPage() {
   const portfolio = await getPortfolio()
+  const items = portfolio.map(toEnCard)
+
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}${item.href}`,
+      name: `${item.client} | ${item.title}`,
+    })),
+  }
 
   return (
     <>
@@ -30,87 +42,48 @@ export default async function WorkPage() {
         path="/work"
         type="CollectionPage"
         name="Our Work"
-        description="Explore selected TechParadice work across websites, mobile products, design, SEO, content, and digital campaigns."
+        description={description}
         crumb="Our Work"
       />
+      {items.length > 0 ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(itemList) }} />
+      ) : null}
       <PageHero
-        eyebrow="Client work"
+        eyebrow="Our work"
         title={
           <>
-            Selected projects and{' '}
-            <span className="text-teal">the thinking behind them.</span>
+            Websites and growth work{' '}
+            <span className="text-teal">for real businesses.</span>
           </>
         }
-        description="Explore the business context, our approach, the work delivered, and the available outcomes for each engagement."
-      >
-        <ul className="flex flex-wrap gap-2" aria-label="Filter">
-          {filters.map((f, i) => (
-            <li key={f}>
-              <button
-                type="button"
-                className={
-                  i === 0
-                    ? 'rounded-full border border-teal bg-teal/10 px-4 py-1.5 text-[13px] font-semibold text-teal'
-                    : 'rounded-full border border-border-dark bg-surface px-4 py-1.5 text-[13px] font-semibold text-white/70 hover:border-teal/40 hover:text-white'
-                }
-              >
-                {f}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </PageHero>
+        description="Browse the websites we have built and optimized. Open any project to see its homepage, the services we delivered, and how we approached the work."
+      />
 
-      <Section tone="void" className="pt-0">
-        {portfolio.length > 0 ? (
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {portfolio.map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={`/work/${c.slug}`}
-                className="group block overflow-hidden rounded-2xl border border-border-dark bg-surface transition-all hover:-translate-y-1 hover:border-teal/40"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-teal/20 via-surface to-void">
-                  {c.cover ? (
-                    <Image src={c.cover} alt={c.client} fill className="object-cover" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="font-display text-[48px] font-extrabold tracking-tight text-white/10">
-                        {c.client}
-                      </span>
-                    </div>
-                  )}
-                  <div className="absolute right-4 top-4">
-                    <Badge tone="teal">{c.outcome}</Badge>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <p className="text-caption uppercase text-muted">
-                    {c.industry} · {c.year}
-                  </p>
-                  <h2 className="mt-2 font-display text-h4 font-semibold text-white">{c.title}</h2>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {c.services.map((s) => (
-                      <Badge key={s}>{s}</Badge>
-                    ))}
-                  </div>
-                </div>
-              </Link>
-            </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="rounded-2xl border border-border-dark bg-surface p-8 sm:p-10">
-            <h2 className="font-display text-h3 font-semibold text-white">
-              Case studies are being prepared
-            </h2>
-            <p className="mt-3 max-w-2xl text-white/65">
-              We are documenting selected engagements in more detail. Contact us
-              to discuss relevant experience for your project in the meantime.
-            </p>
-          </div>
-        )}
-      </Section>
+      <section className="work-listing">
+        <div className="container-content">
+          {items.length > 0 ? (
+            <WorkGrid
+              items={items}
+              locale="en"
+              labels={{
+                all: 'All projects',
+                view: 'View project',
+                filter: 'Filter projects by service',
+                tags: 'Tags',
+                count: { one: '{n} project', other: '{n} projects' },
+              }}
+            />
+          ) : (
+            <div className="work-empty">
+              <h2>Case studies are being prepared</h2>
+              <p>
+                We are documenting selected engagements in more detail. Contact us to discuss relevant
+                experience for your project in the meantime.
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
 
       <CtaBanner
         heading="Have a similar challenge?"

@@ -1,0 +1,467 @@
+/**
+ * Client projects shown on /work and /ar/work.
+ *
+ * HOW TO ADD A PROJECT
+ * 1. Copy one entry below and give it a unique, URL-safe `slug`.
+ * 2. Fill in the English fields and the matching `ar` block.
+ * 3. Set `website` to the live site. The homepage preview on the work pages is
+ *    generated from this URL automatically, so no image upload is needed. To
+ *    use your own image instead, put it in /public/work/ and set `cover`.
+ * 4. `date` (YYYY-MM-DD) controls the order on /work (newest first) and the
+ *    "Completed" date shown on the project page.
+ *
+ * Projects added through the admin dashboard are still shown as well. If a
+ * dashboard project uses the same slug as one here, the dashboard version wins.
+ */
+
+export type StaticProject = {
+  slug: string
+  client: string
+  website: string
+  /** ISO date the project was completed, e.g. 2026-08-04 */
+  date: string
+  /** Optional local or remote cover image; defaults to a live homepage screenshot. */
+  cover?: string
+  industry: string
+  services: string[]
+  tags: string[]
+  title: string
+  outcome: string
+  summary: string
+  challenge: string
+  approach: string[]
+  solution: string[]
+  results?: { value: string; label: string }[]
+  seo: { title: string; description: string; keywords: string[] }
+  ar: {
+    industry: string
+    tags: string[]
+    title: string
+    outcome: string
+    summary: string
+    challenge: string
+    approach: string[]
+    solution: string[]
+    results?: { value: string; label: string }[]
+    seo: { title: string; description: string; keywords: string[] }
+  }
+}
+
+const VEHICLES_EN = 'Emergency & special-purpose vehicles'
+const VEHICLES_AR = 'المركبات الإسعافية والمركبات الخاصة'
+
+export const staticProjects: StaticProject[] = [
+  {
+    slug: 'mobile-command-control',
+    client: 'Mobile Command Control',
+    website: 'https://mobilecommandcontrol.com/',
+    date: '2026-08-04',
+    industry: VEHICLES_EN,
+    services: ['Website Development', 'SEO'],
+    tags: ['WordPress', 'Technical SEO', 'On-page SEO', 'Site performance', 'Command vehicles'],
+    title: 'WordPress website and SEO for a mobile command and control vehicle builder',
+    outcome: 'Faster, search-ready product website',
+    summary:
+      'Website development and digital optimization for a company specializing in mobile command and control vehicles, focused on performance, SEO, and online visibility.',
+    challenge:
+      'Mobile command and control vehicles are a specialised purchase researched by government agencies, emergency services, and fleet buyers. The company needed a website that presents its vehicles clearly, loads quickly, and can be found by buyers searching for command, communications, and incident-response vehicles.',
+    approach: [
+      'Planned a clear page structure around vehicle types, capabilities, and enquiry paths so buyers reach the right information quickly.',
+      'Researched the search terms used by agencies and fleet buyers and mapped them to the relevant pages.',
+      'Reviewed performance and technical SEO foundations before launch so the site starts on a clean base.',
+    ],
+    solution: [
+      'A WordPress website presenting the command and control vehicle range with structured product and capability sections.',
+      'On-page SEO across key pages: titles, meta descriptions, heading structure, internal links, and image alt text.',
+      'Technical SEO setup including XML sitemap, indexing controls, and clean URLs.',
+      'Performance optimization through image compression, caching, and a lighter page build.',
+    ],
+    seo: {
+      title: 'Mobile Command Control: WordPress Website & SEO',
+      description:
+        'How TechParadice built and optimized the Mobile Command Control website on WordPress, improving performance, technical SEO, and online visibility.',
+      keywords: ['mobile command vehicle website', 'command and control vehicles', 'WordPress development', 'technical SEO', 'website performance'],
+    },
+    ar: {
+      industry: VEHICLES_AR,
+      tags: ['ووردبريس', 'SEO التقني', 'تحسين الصفحات', 'أداء الموقع', 'مركبات القيادة'],
+      title: 'موقع ووردبريس وتحسين محركات البحث لشركة متخصصة في مركبات القيادة والتحكم المتنقلة',
+      outcome: 'موقع منتجات أسرع وجاهز لمحركات البحث',
+      summary:
+        'تطوير الموقع وتحسينه رقمياً لشركة متخصصة في مركبات القيادة والتحكم المتنقلة، مع التركيز على الأداء وSEO والظهور على الإنترنت.',
+      challenge:
+        'مركبات القيادة والتحكم المتنقلة منتج متخصص تبحث عنه الجهات الحكومية وخدمات الطوارئ ومشترو الأساطيل. احتاجت الشركة إلى موقع يعرض مركباتها بوضوح ويُحمَّل بسرعة ويظهر للمشترين الذين يبحثون عن مركبات القيادة والاتصالات والاستجابة للحوادث.',
+      approach: [
+        'خططنا بنية صفحات واضحة حول أنواع المركبات وقدراتها ومسارات الاستفسار، ليصل المشتري إلى المعلومة المناسبة بسرعة.',
+        'درسنا عبارات البحث التي يستخدمها مشترو الأساطيل والجهات المختصة، وربطناها بالصفحات المناسبة.',
+        'راجعنا أساسيات الأداء وSEO التقني قبل الإطلاق ليبدأ الموقع على أساس سليم.',
+      ],
+      solution: [
+        'موقع ووردبريس يعرض مجموعة مركبات القيادة والتحكم في أقسام منظّمة للمنتجات والقدرات.',
+        'تحسين الصفحات الرئيسية لمحركات البحث: العناوين ووصف الميتا وتسلسل العناوين والروابط الداخلية والنص البديل للصور.',
+        'إعداد SEO التقني بما في ذلك خريطة الموقع XML وضوابط الفهرسة وروابط نظيفة.',
+        'تحسين الأداء عبر ضغط الصور والتخزين المؤقت وبناء صفحات أخف.',
+      ],
+      seo: {
+        title: 'Mobile Command Control: موقع ووردبريس وتحسين SEO',
+        description:
+          'كيف طوّرت TechParadice موقع Mobile Command Control على ووردبريس وحسّنت أداءه وSEO التقني وظهوره على الإنترنت.',
+        keywords: ['موقع مركبات القيادة', 'مركبات القيادة والتحكم', 'تطوير ووردبريس', 'SEO تقني', 'أداء الموقع'],
+      },
+    },
+  },
+  {
+    slug: 'toyota-ambulance',
+    client: 'Toyota Ambulance',
+    website: 'https://toyotaambulance.com/',
+    date: '2026-08-25',
+    industry: VEHICLES_EN,
+    services: ['Website Development', 'SEO'],
+    tags: ['WordPress', 'Product website', 'On-page SEO', 'Site structure', 'UX', 'Ambulances'],
+    title: 'Product-focused WordPress website for Toyota-based ambulance vehicles',
+    outcome: 'Clearer structure and stronger search visibility',
+    summary:
+      'Developed and optimized a product-focused website showcasing Toyota-based ambulance vehicles, improving website structure, search visibility, and user experience.',
+    challenge:
+      'Toyota-based ambulances come in several platforms and configurations. Buyers needed an easy way to compare the range, while the business needed product pages that rank for model-specific ambulance searches.',
+    approach: [
+      'Organised the range by Toyota platform so each vehicle has its own focused page.',
+      'Mapped model-specific search terms to product pages and supporting content.',
+      'Simplified navigation and enquiry paths to improve the experience on desktop and mobile.',
+    ],
+    solution: [
+      'A WordPress product website with dedicated pages for each Toyota ambulance platform.',
+      'Improved site structure with logical categories, breadcrumbs, and internal linking between related models.',
+      'On-page SEO for every product page: titles, meta descriptions, headings, and descriptive image alt text.',
+      'Technical SEO and speed improvements, including XML sitemap, indexing checks, and optimized images.',
+    ],
+    seo: {
+      title: 'Toyota Ambulance: Product Website & SEO',
+      description:
+        'TechParadice developed and optimized the Toyota Ambulance website on WordPress, improving its structure, search visibility, and user experience.',
+      keywords: ['Toyota ambulance website', 'ambulance product website', 'WordPress development', 'ambulance SEO', 'site structure'],
+    },
+    ar: {
+      industry: VEHICLES_AR,
+      tags: ['ووردبريس', 'موقع منتجات', 'تحسين الصفحات', 'بنية الموقع', 'تجربة المستخدم', 'سيارات إسعاف'],
+      title: 'موقع ووردبريس يركّز على المنتجات لسيارات الإسعاف المبنية على تويوتا',
+      outcome: 'بنية أوضح وظهور أقوى في البحث',
+      summary:
+        'تطوير وتحسين موقع يركّز على المنتجات ويعرض سيارات الإسعاف المبنية على هياكل تويوتا، مع تحسين بنية الموقع وظهوره في البحث وتجربة المستخدم.',
+      challenge:
+        'تتوفر سيارات الإسعاف المبنية على تويوتا بعدة طرازات وتجهيزات. احتاج المشترون إلى طريقة سهلة لمقارنة المجموعة، واحتاجت الشركة إلى صفحات منتجات تظهر في عمليات البحث الخاصة بكل طراز.',
+      approach: [
+        'نظّمنا المجموعة حسب طراز تويوتا لتكون لكل مركبة صفحة مخصصة.',
+        'ربطنا عبارات البحث الخاصة بكل طراز بصفحات المنتجات والمحتوى الداعم.',
+        'بسّطنا التنقل ومسارات الاستفسار لتحسين التجربة على الحاسوب والجوال.',
+      ],
+      solution: [
+        'موقع منتجات على ووردبريس بصفحات مخصصة لكل طراز من سيارات إسعاف تويوتا.',
+        'بنية موقع محسّنة بتصنيفات منطقية ومسارات تنقل وروابط داخلية بين الطرازات المتشابهة.',
+        'تحسين كل صفحة منتج لمحركات البحث: العناوين ووصف الميتا والعناوين الفرعية والنص البديل للصور.',
+        'تحسينات SEO التقني والسرعة، بما في ذلك خريطة الموقع XML وفحص الفهرسة وتحسين الصور.',
+      ],
+      seo: {
+        title: 'Toyota Ambulance: موقع منتجات وتحسين SEO',
+        description:
+          'طوّرت TechParadice موقع Toyota Ambulance على ووردبريس وحسّنت بنيته وظهوره في البحث وتجربة المستخدم.',
+        keywords: ['موقع سيارات إسعاف تويوتا', 'موقع منتجات سيارات الإسعاف', 'تطوير ووردبريس', 'SEO لسيارات الإسعاف', 'بنية الموقع'],
+      },
+    },
+  },
+  {
+    slug: 'land-cruiser-ambulance',
+    client: 'Land Cruiser Ambulance',
+    website: 'https://landcruiserambulance.com/',
+    date: '2026-09-15',
+    industry: VEHICLES_EN,
+    services: ['Website Development', 'SEO'],
+    tags: ['WordPress', 'Content structure', 'On-page SEO', 'Website optimization', 'Ambulances'],
+    title: 'Website presentation and SEO for Land Cruiser ambulance vehicles',
+    outcome: 'Stronger presentation and content structure',
+    summary:
+      'Worked on the website presentation and digital presence of Land Cruiser ambulance vehicles, focusing on SEO, content structure, and website optimization.',
+    challenge:
+      'Land Cruiser ambulances are chosen for rough terrain and remote operations. The website had to show the vehicles convincingly and explain their specifications in a way that both buyers and search engines understand.',
+    approach: [
+      'Reworked how the vehicles are presented, putting imagery and key specifications first.',
+      'Restructured content into clear sections for models, equipment, and use cases.',
+      'Targeted Land Cruiser ambulance search terms across the main pages.',
+    ],
+    solution: [
+      'A WordPress website with a stronger visual presentation of the Land Cruiser ambulance range.',
+      'A clear content structure with consistent headings and specification sections.',
+      'On-page and technical SEO: metadata, internal links, XML sitemap, and indexing checks.',
+      'Website optimization for faster loading, including image compression and caching.',
+    ],
+    seo: {
+      title: 'Land Cruiser Ambulance: Website & SEO',
+      description:
+        'TechParadice improved the Land Cruiser Ambulance website with better presentation, a clearer content structure, SEO, and website optimization.',
+      keywords: ['Land Cruiser ambulance', 'ambulance website', 'WordPress development', 'content structure', 'SEO optimization'],
+    },
+    ar: {
+      industry: VEHICLES_AR,
+      tags: ['ووردبريس', 'بنية المحتوى', 'تحسين الصفحات', 'تحسين الموقع', 'سيارات إسعاف'],
+      title: 'عرض الموقع وتحسين SEO لسيارات إسعاف لاند كروزر',
+      outcome: 'عرض أقوى وبنية محتوى أوضح',
+      summary:
+        'عملنا على عرض الموقع والحضور الرقمي لسيارات إسعاف لاند كروزر، مع التركيز على SEO وبنية المحتوى وتحسين الموقع.',
+      challenge:
+        'تُختار سيارات إسعاف لاند كروزر للطرق الوعرة والعمليات في المناطق النائية. كان على الموقع أن يعرض المركبات بشكل مقنع ويشرح مواصفاتها بطريقة يفهمها المشترون ومحركات البحث.',
+      approach: [
+        'أعدنا طريقة عرض المركبات لتتصدر الصور والمواصفات الأساسية.',
+        'أعدنا هيكلة المحتوى في أقسام واضحة للطرازات والتجهيزات وحالات الاستخدام.',
+        'استهدفنا عبارات البحث الخاصة بسيارات إسعاف لاند كروزر في الصفحات الرئيسية.',
+      ],
+      solution: [
+        'موقع ووردبريس بعرض بصري أقوى لمجموعة سيارات إسعاف لاند كروزر.',
+        'بنية محتوى واضحة بعناوين متسقة وأقسام للمواصفات.',
+        'تحسين الصفحات وSEO التقني: بيانات الميتا والروابط الداخلية وخريطة الموقع XML وفحص الفهرسة.',
+        'تحسين الموقع لتحميل أسرع، بما في ذلك ضغط الصور والتخزين المؤقت.',
+      ],
+      seo: {
+        title: 'Land Cruiser Ambulance: الموقع وتحسين SEO',
+        description:
+          'حسّنت TechParadice موقع Land Cruiser Ambulance بعرض أفضل وبنية محتوى أوضح وتحسين SEO وأداء الموقع.',
+        keywords: ['سيارة إسعاف لاند كروزر', 'موقع سيارات إسعاف', 'تطوير ووردبريس', 'بنية المحتوى', 'تحسين SEO'],
+      },
+    },
+  },
+  {
+    slug: 'hiace-ambulance',
+    client: 'Hiace Ambulance',
+    website: 'https://hiaceambulance.com/',
+    date: '2026-10-02',
+    industry: VEHICLES_EN,
+    services: ['Website Development', 'SEO'],
+    tags: ['WordPress', 'Technical SEO', 'On-page SEO', 'Product line', 'Ambulances'],
+    title: 'Website development and SEO for a Toyota Hiace ambulance product line',
+    outcome: 'Dedicated, search-optimized product line site',
+    summary:
+      'Website development and SEO optimization for a specialized ambulance vehicle product line based on Toyota Hiace models.',
+    challenge:
+      'The Hiace ambulance line needed its own home online: a focused website that explains the available configurations and ranks for Hiace ambulance searches instead of being buried inside a larger catalogue.',
+    approach: [
+      'Built a dedicated site around the Hiace product line and its configurations.',
+      'Planned keyword targeting for Hiace ambulance models and related terms.',
+      'Kept the build light so pages load quickly on mobile connections.',
+    ],
+    solution: [
+      'A WordPress website dedicated to the Toyota Hiace ambulance product line.',
+      'Product and configuration pages with consistent layouts and clear calls to enquire.',
+      'On-page SEO across the site plus technical setup: XML sitemap, indexing, and clean URLs.',
+      'Performance tuning through optimized images and caching.',
+    ],
+    seo: {
+      title: 'Hiace Ambulance: WordPress Website & SEO',
+      description:
+        'TechParadice built and optimized the Hiace Ambulance website on WordPress, a dedicated, search-ready site for a Toyota Hiace ambulance product line.',
+      keywords: ['Hiace ambulance', 'Toyota Hiace ambulance website', 'WordPress development', 'SEO optimization', 'ambulance product line'],
+    },
+    ar: {
+      industry: VEHICLES_AR,
+      tags: ['ووردبريس', 'SEO التقني', 'تحسين الصفحات', 'خط منتجات', 'سيارات إسعاف'],
+      title: 'تطوير موقع وتحسين SEO لخط سيارات إسعاف تويوتا هايس',
+      outcome: 'موقع مخصص لخط المنتجات ومحسّن للبحث',
+      summary:
+        'تطوير الموقع وتحسين محركات البحث لخط منتجات متخصص من سيارات الإسعاف المبنية على طرازات تويوتا هايس.',
+      challenge:
+        'احتاج خط سيارات إسعاف هايس إلى موقع خاص به: موقع مركّز يشرح التجهيزات المتاحة ويظهر في عمليات البحث عن سيارات إسعاف هايس بدلاً من أن يضيع داخل دليل منتجات أكبر.',
+      approach: [
+        'بنينا موقعاً مخصصاً لخط منتجات هايس وتجهيزاته.',
+        'خططنا استهداف الكلمات المفتاحية لطرازات إسعاف هايس والعبارات المرتبطة بها.',
+        'حافظنا على خفة الموقع لتُحمَّل الصفحات بسرعة على شبكات الجوال.',
+      ],
+      solution: [
+        'موقع ووردبريس مخصص لخط سيارات إسعاف تويوتا هايس.',
+        'صفحات للمنتجات والتجهيزات بتصميم متسق ودعوات واضحة للاستفسار.',
+        'تحسين الصفحات لمحركات البحث مع إعداد تقني: خريطة الموقع XML والفهرسة وروابط نظيفة.',
+        'تحسين الأداء عبر ضغط الصور والتخزين المؤقت.',
+      ],
+      seo: {
+        title: 'Hiace Ambulance: موقع ووردبريس وتحسين SEO',
+        description:
+          'طوّرت TechParadice موقع Hiace Ambulance على ووردبريس وحسّنته، ليكون موقعاً مخصصاً وجاهزاً للبحث لخط سيارات إسعاف تويوتا هايس.',
+        keywords: ['سيارة إسعاف هايس', 'موقع سيارات إسعاف تويوتا هايس', 'تطوير ووردبريس', 'تحسين SEO', 'خط منتجات سيارات الإسعاف'],
+      },
+    },
+  },
+  {
+    slug: 'ford-transit-ambulance',
+    client: 'Ford Transit Ambulance',
+    website: 'https://fordtransitambulance.com/',
+    date: '2026-10-21',
+    industry: VEHICLES_EN,
+    services: ['Website Development', 'SEO'],
+    tags: ['WordPress', 'Product presentation', 'On-page SEO', 'Digital visibility', 'Ambulances'],
+    title: 'Dedicated WordPress website for Ford Transit ambulance conversions',
+    outcome: 'Focused product presentation and visibility',
+    summary:
+      'Developed and optimized a dedicated website showcasing Ford Transit ambulance conversions, with a focus on product presentation, SEO, and digital visibility.',
+    challenge:
+      'Ford Transit ambulance conversions are compared closely on layout, equipment, and compliance. The business needed a dedicated website that presents each conversion clearly and is visible to buyers searching for Transit ambulances.',
+    approach: [
+      'Designed product pages that lead with photos, layouts, and key equipment.',
+      'Mapped Ford Transit ambulance search terms to the relevant conversion pages.',
+      'Added clear enquiry points throughout the product pages.',
+    ],
+    solution: [
+      'A dedicated WordPress website for the Ford Transit ambulance conversion range.',
+      'Product presentation with structured specification and equipment sections.',
+      'On-page SEO and technical setup: metadata, headings, internal links, XML sitemap, and indexing.',
+      'Faster page loads through image optimization and caching.',
+    ],
+    seo: {
+      title: 'Ford Transit Ambulance: Website & SEO',
+      description:
+        'TechParadice developed and optimized the Ford Transit Ambulance website, focusing on product presentation, SEO, and digital visibility.',
+      keywords: ['Ford Transit ambulance', 'ambulance conversion website', 'WordPress development', 'ambulance SEO', 'product presentation'],
+    },
+    ar: {
+      industry: VEHICLES_AR,
+      tags: ['ووردبريس', 'عرض المنتجات', 'تحسين الصفحات', 'الظهور الرقمي', 'سيارات إسعاف'],
+      title: 'موقع ووردبريس مخصص لتحويلات سيارات إسعاف فورد ترانزيت',
+      outcome: 'عرض مركّز للمنتجات وظهور أقوى',
+      summary:
+        'تطوير وتحسين موقع مخصص يعرض تحويلات سيارات إسعاف فورد ترانزيت، مع التركيز على عرض المنتجات وSEO والظهور الرقمي.',
+      challenge:
+        'يقارن المشترون تحويلات إسعاف فورد ترانزيت بدقة من حيث التصميم الداخلي والتجهيزات والمطابقة للمعايير. احتاجت الشركة إلى موقع مخصص يعرض كل تحويل بوضوح ويظهر لمن يبحث عن سيارات إسعاف ترانزيت.',
+      approach: [
+        'صممنا صفحات منتجات تبدأ بالصور والتصميم الداخلي والتجهيزات الأساسية.',
+        'ربطنا عبارات البحث الخاصة بسيارات إسعاف فورد ترانزيت بصفحات التحويلات المناسبة.',
+        'أضفنا نقاط استفسار واضحة في صفحات المنتجات.',
+      ],
+      solution: [
+        'موقع ووردبريس مخصص لمجموعة تحويلات سيارات إسعاف فورد ترانزيت.',
+        'عرض للمنتجات بأقسام منظّمة للمواصفات والتجهيزات.',
+        'تحسين الصفحات وإعداد تقني: بيانات الميتا والعناوين والروابط الداخلية وخريطة الموقع XML والفهرسة.',
+        'تحميل أسرع للصفحات عبر تحسين الصور والتخزين المؤقت.',
+      ],
+      seo: {
+        title: 'Ford Transit Ambulance: الموقع وتحسين SEO',
+        description:
+          'طوّرت TechParadice موقع Ford Transit Ambulance وحسّنته، مع التركيز على عرض المنتجات وSEO والظهور الرقمي.',
+        keywords: ['سيارة إسعاف فورد ترانزيت', 'موقع تحويل سيارات الإسعاف', 'تطوير ووردبريس', 'SEO لسيارات الإسعاف', 'عرض المنتجات'],
+      },
+    },
+  },
+  {
+    slug: 'mercedes-ambulances',
+    client: 'Mercedes Ambulances',
+    website: 'https://mercedesambulances.com/',
+    date: '2026-11-10',
+    industry: VEHICLES_EN,
+    services: ['Website Development', 'SEO'],
+    tags: ['WordPress', 'On-page SEO', 'Content improvements', 'Digital presence', 'Ambulances'],
+    title: 'Website development, SEO, and content for Mercedes-based ambulances',
+    outcome: 'Improved content and digital presence',
+    summary:
+      'Worked on the digital presence of Mercedes-based ambulance vehicles through website development, search engine optimization, and content improvements.',
+    challenge:
+      'Mercedes-based ambulances sit at the premium end of the market. The website needed content and presentation that match that positioning, and SEO foundations that help the range appear for Mercedes ambulance searches.',
+    approach: [
+      'Reviewed existing pages and content to find gaps in how the vehicles were described.',
+      'Improved copy and structure so key models and features are easy to scan.',
+      'Planned SEO work around Mercedes ambulance and Sprinter ambulance search terms.',
+    ],
+    solution: [
+      'WordPress website development for the Mercedes-based ambulance range.',
+      'Content improvements across key pages with clearer headings and product descriptions.',
+      'On-page and technical SEO: metadata, internal linking, XML sitemap, and indexing checks.',
+      'Image and caching optimization for faster loading.',
+    ],
+    seo: {
+      title: 'Mercedes Ambulances: Website, SEO & Content',
+      description:
+        'TechParadice strengthened the Mercedes Ambulances digital presence through WordPress development, SEO, and content improvements.',
+      keywords: ['Mercedes ambulance', 'Sprinter ambulance website', 'WordPress development', 'SEO', 'content optimization'],
+    },
+    ar: {
+      industry: VEHICLES_AR,
+      tags: ['ووردبريس', 'تحسين الصفحات', 'تحسين المحتوى', 'الحضور الرقمي', 'سيارات إسعاف'],
+      title: 'تطوير الموقع وتحسين SEO والمحتوى لسيارات الإسعاف المبنية على مرسيدس',
+      outcome: 'محتوى أفضل وحضور رقمي أقوى',
+      summary:
+        'عملنا على الحضور الرقمي لسيارات الإسعاف المبنية على مرسيدس من خلال تطوير الموقع وتحسين محركات البحث وتحسين المحتوى.',
+      challenge:
+        'تنتمي سيارات الإسعاف المبنية على مرسيدس إلى الفئة المتميزة في السوق. احتاج الموقع إلى محتوى وعرض يناسبان هذا الموقع، وإلى أساس SEO يساعد المجموعة على الظهور في عمليات البحث عن سيارات إسعاف مرسيدس.',
+      approach: [
+        'راجعنا الصفحات والمحتوى الحالي لتحديد الثغرات في وصف المركبات.',
+        'حسّنا النصوص والبنية لتكون الطرازات والميزات الأساسية سهلة التصفح.',
+        'خططنا أعمال SEO حول عبارات البحث الخاصة بسيارات إسعاف مرسيدس وسبرينتر.',
+      ],
+      solution: [
+        'تطوير موقع ووردبريس لمجموعة سيارات الإسعاف المبنية على مرسيدس.',
+        'تحسين المحتوى في الصفحات الرئيسية بعناوين أوضح ووصف أدق للمنتجات.',
+        'تحسين الصفحات وSEO التقني: بيانات الميتا والروابط الداخلية وخريطة الموقع XML وفحص الفهرسة.',
+        'تحسين الصور والتخزين المؤقت لتحميل أسرع.',
+      ],
+      seo: {
+        title: 'Mercedes Ambulances: الموقع وSEO والمحتوى',
+        description:
+          'عززت TechParadice الحضور الرقمي لـ Mercedes Ambulances من خلال تطوير ووردبريس وتحسين SEO والمحتوى.',
+        keywords: ['سيارة إسعاف مرسيدس', 'موقع سيارات إسعاف سبرينتر', 'تطوير ووردبريس', 'SEO', 'تحسين المحتوى'],
+      },
+    },
+  },
+  {
+    slug: 'infinity-chassis-units',
+    client: 'Infinity Chassis Units',
+    website: 'http://infinitychassis.com/',
+    date: '2026-11-28',
+    industry: 'Specialty vehicle manufacturing',
+    services: ['Website Development', 'SEO'],
+    tags: ['WordPress', 'Technical SEO', 'Site performance', 'Digital marketing', 'Vehicle manufacturing'],
+    title: 'Technical SEO and website optimization for a specialty vehicle manufacturer',
+    outcome: 'Stronger technical SEO and site performance',
+    summary:
+      'Contributed to website optimization and digital marketing for a specialized vehicle manufacturing business, focusing on technical SEO, website performance, and online visibility.',
+    challenge:
+      'Infinity Chassis builds specialised vehicles across several product categories. Its website needed a solid technical foundation and better performance so that its products can be found and its pages load reliably for international buyers.',
+    approach: [
+      'Audited the website for technical SEO issues affecting crawling and indexing.',
+      'Identified the heaviest pages and assets slowing the site down.',
+      'Aligned on-page SEO with the main product categories and buyer searches.',
+    ],
+    solution: [
+      'Website optimization on WordPress across key templates and product category pages.',
+      'Technical SEO fixes: XML sitemap, indexing controls, redirects, and metadata.',
+      'Performance improvements through image optimization, caching, and lighter pages.',
+      'Digital marketing support to grow online visibility for the product range.',
+    ],
+    seo: {
+      title: 'Infinity Chassis Units: Technical SEO & Website Optimization',
+      description:
+        'TechParadice supported Infinity Chassis Units with technical SEO, website performance improvements, and digital marketing for a specialty vehicle manufacturer.',
+      keywords: ['Infinity Chassis', 'vehicle manufacturer website', 'technical SEO', 'website performance', 'digital marketing'],
+    },
+    ar: {
+      industry: 'تصنيع المركبات المتخصصة',
+      tags: ['ووردبريس', 'SEO التقني', 'أداء الموقع', 'التسويق الرقمي', 'تصنيع المركبات'],
+      title: 'SEO تقني وتحسين الموقع لشركة تصنيع مركبات متخصصة',
+      outcome: 'SEO تقني أقوى وأداء أفضل للموقع',
+      summary:
+        'ساهمنا في تحسين الموقع والتسويق الرقمي لشركة متخصصة في تصنيع المركبات، مع التركيز على SEO التقني وأداء الموقع والظهور على الإنترنت.',
+      challenge:
+        'تصنّع Infinity Chassis مركبات متخصصة في عدة فئات. احتاج موقعها إلى أساس تقني متين وأداء أفضل لتظهر منتجاتها في البحث وتُحمَّل صفحاتها بشكل موثوق للمشترين الدوليين.',
+      approach: [
+        'دققنا الموقع بحثاً عن مشكلات SEO التقنية التي تؤثر في الزحف والفهرسة.',
+        'حددنا أثقل الصفحات والملفات التي تبطئ الموقع.',
+        'وائمنا تحسين الصفحات مع فئات المنتجات الرئيسية وعمليات بحث المشترين.',
+      ],
+      solution: [
+        'تحسين الموقع على ووردبريس في القوالب الرئيسية وصفحات فئات المنتجات.',
+        'إصلاحات SEO التقني: خريطة الموقع XML وضوابط الفهرسة وإعادة التوجيه وبيانات الميتا.',
+        'تحسين الأداء عبر ضغط الصور والتخزين المؤقت وصفحات أخف.',
+        'دعم التسويق الرقمي لزيادة ظهور مجموعة المنتجات على الإنترنت.',
+      ],
+      seo: {
+        title: 'Infinity Chassis Units: SEO تقني وتحسين الموقع',
+        description:
+          'دعمت TechParadice شركة Infinity Chassis Units بتحسين SEO التقني وأداء الموقع والتسويق الرقمي لشركة تصنيع مركبات متخصصة.',
+        keywords: ['Infinity Chassis', 'موقع شركة تصنيع مركبات', 'SEO تقني', 'أداء الموقع', 'التسويق الرقمي'],
+      },
+    },
+  },
+]

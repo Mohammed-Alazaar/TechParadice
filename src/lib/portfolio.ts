@@ -1,6 +1,7 @@
 import { unstable_cache } from 'next/cache'
 import dbConnect from './mongodb'
 import CaseStudyModel from './models/CaseStudy'
+import { staticProjects, type StaticProject } from '@/content/work/projects'
 
 export type CaseStudy = {
   _id: string
@@ -21,6 +22,15 @@ export type CaseStudy = {
   published: boolean
   /** same document also carries the Arabic publish flag */
   publishedAr?: boolean
+  /** Live client website; used for the homepage preview and "Visit website" link. */
+  website?: string
+  /** ISO completion date (YYYY-MM-DD). */
+  date?: string
+  summary?: string
+  tags?: string[]
+  seoTitle?: string
+  seoDescription?: string
+  keywords?: string[]
 }
 
 export type CaseStudyAr = {
@@ -44,6 +54,14 @@ export type CaseStudyAr = {
   publishedAr: boolean
   /** same document also carries the English publish flag */
   published?: boolean
+  website?: string
+  date?: string
+  industryAr?: string
+  summaryAr?: string
+  tagsAr?: string[]
+  seoTitleAr?: string
+  seoDescriptionAr?: string
+  keywordsAr?: string[]
 }
 
 function toStudy(doc: any): CaseStudy {
@@ -74,7 +92,7 @@ const completeArabicStudyFilter = {
   'solutionAr.0': { $exists: true },
 }
 
-export const getPortfolio = unstable_cache(
+const getDbPortfolio = unstable_cache(
   async (): Promise<CaseStudy[]> => {
     try {
       await dbConnect()
@@ -88,7 +106,7 @@ export const getPortfolio = unstable_cache(
   { revalidate: 300, tags: ['portfolio'] },
 )
 
-export const getCaseStudy = unstable_cache(
+const getDbCaseStudy = unstable_cache(
   async (slug: string): Promise<CaseStudy | null> => {
     try {
       await dbConnect()
@@ -102,7 +120,7 @@ export const getCaseStudy = unstable_cache(
   { revalidate: 300, tags: ['portfolio'] },
 )
 
-export const getAllCaseStudySlugs = unstable_cache(
+const getAllDbCaseStudySlugs = unstable_cache(
   async (): Promise<string[]> => {
     try {
       await dbConnect()
@@ -116,7 +134,7 @@ export const getAllCaseStudySlugs = unstable_cache(
   { revalidate: 300, tags: ['portfolio'] },
 )
 
-export const getArPortfolio = unstable_cache(
+const getDbArPortfolio = unstable_cache(
   async (): Promise<CaseStudyAr[]> => {
     try {
       await dbConnect()
@@ -130,7 +148,7 @@ export const getArPortfolio = unstable_cache(
   { revalidate: 300, tags: ['portfolio'] },
 )
 
-export const getArCaseStudy = unstable_cache(
+const getDbArCaseStudy = unstable_cache(
   async (slug: string): Promise<CaseStudyAr | null> => {
     try {
       await dbConnect()
@@ -144,7 +162,7 @@ export const getArCaseStudy = unstable_cache(
   { revalidate: 300, tags: ['portfolio'] },
 )
 
-export const getAllArCaseStudySlugs = unstable_cache(
+const getAllDbArCaseStudySlugs = unstable_cache(
   async (): Promise<string[]> => {
     try {
       await dbConnect()
@@ -157,3 +175,113 @@ export const getAllArCaseStudySlugs = unstable_cache(
   ['case-study-slugs-ar'],
   { revalidate: 300, tags: ['portfolio'] },
 )
+
+// ---------------------------------------------------------------------------
+// Projects kept in code (src/content/work/projects.ts) are merged with the
+// records managed in the admin dashboard. A dashboard record wins when both
+// use the same slug. Lists are ordered newest first by completion date.
+// ---------------------------------------------------------------------------
+
+function staticToStudy(p: StaticProject): CaseStudy {
+  return {
+    _id: `static:${p.slug}`,
+    slug: p.slug,
+    client: p.client,
+    title: p.title,
+    industry: p.industry,
+    services: p.services,
+    timeline: 'Not publicly disclosed',
+    year: p.date.slice(0, 4),
+    outcome: p.outcome,
+    cover: p.cover,
+    challenge: p.challenge,
+    approach: p.approach,
+    solution: p.solution,
+    results: p.results ?? [],
+    published: true,
+    publishedAr: true,
+    website: p.website,
+    date: p.date,
+    summary: p.summary,
+    tags: p.tags,
+    seoTitle: p.seo.title,
+    seoDescription: p.seo.description,
+    keywords: p.seo.keywords,
+  }
+}
+
+function staticToArStudy(p: StaticProject): CaseStudyAr {
+  return {
+    _id: `static:${p.slug}`,
+    slug: p.slug,
+    client: p.client,
+    title: p.title,
+    titleAr: p.ar.title,
+    industry: p.industry,
+    industryAr: p.ar.industry,
+    services: p.services,
+    timeline: 'Not publicly disclosed',
+    year: p.date.slice(0, 4),
+    outcome: p.outcome,
+    outcomeAr: p.ar.outcome,
+    cover: p.cover,
+    challengeAr: p.ar.challenge,
+    approachAr: p.ar.approach,
+    solutionAr: p.ar.solution,
+    resultsAr: p.ar.results ?? [],
+    publishedAr: true,
+    published: true,
+    website: p.website,
+    date: p.date,
+    summaryAr: p.ar.summary,
+    tagsAr: p.ar.tags,
+    seoTitleAr: p.ar.seo.title,
+    seoDescriptionAr: p.ar.seo.description,
+    keywordsAr: p.ar.seo.keywords,
+  }
+}
+
+function sortKey(s: { date?: string; year: string }) {
+  if (s.date) return s.date
+  return /^\d{4}$/.test(s.year) ? `${s.year}-00-00` : '0000'
+}
+
+function mergeStudies<T extends { slug: string; date?: string; year: string }>(db: T[], local: T[]): T[] {
+  const dbSlugs = new Set(db.map((s) => s.slug))
+  return [...db, ...local.filter((s) => !dbSlugs.has(s.slug))].sort((a, b) =>
+    sortKey(b).localeCompare(sortKey(a)),
+  )
+}
+
+const staticEn = () => staticProjects.map(staticToStudy)
+const staticAr = () => staticProjects.map(staticToArStudy)
+
+export async function getPortfolio(): Promise<CaseStudy[]> {
+  return mergeStudies(await getDbPortfolio(), staticEn())
+}
+
+export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
+  const db = await getDbCaseStudy(slug)
+  if (db) return db
+  return staticEn().find((s) => s.slug === slug) ?? null
+}
+
+export async function getAllCaseStudySlugs(): Promise<string[]> {
+  const db = await getAllDbCaseStudySlugs()
+  return Array.from(new Set([...db, ...staticProjects.map((p) => p.slug)]))
+}
+
+export async function getArPortfolio(): Promise<CaseStudyAr[]> {
+  return mergeStudies(await getDbArPortfolio(), staticAr())
+}
+
+export async function getArCaseStudy(slug: string): Promise<CaseStudyAr | null> {
+  const db = await getDbArCaseStudy(slug)
+  if (db) return db
+  return staticAr().find((s) => s.slug === slug) ?? null
+}
+
+export async function getAllArCaseStudySlugs(): Promise<string[]> {
+  const db = await getAllDbArCaseStudySlugs()
+  return Array.from(new Set([...db, ...staticProjects.map((p) => p.slug)]))
+}

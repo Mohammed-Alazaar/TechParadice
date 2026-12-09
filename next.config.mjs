@@ -13,6 +13,12 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
       },
+      {
+        // Live client homepage screenshots on the work pages (src/lib/site-preview.ts).
+        protocol: 'https',
+        hostname: 's0.wp.com',
+        pathname: '/mshots/v1/**',
+      },
     ],
   },
   skipTrailingSlashRedirect: true,

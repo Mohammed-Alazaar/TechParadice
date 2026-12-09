@@ -8,6 +8,7 @@ import { CtaBanner } from '@/components/sections/CtaBanner'
 import { Testimonial } from '@/components/sections/Testimonial'
 import { getArServices } from '@/lib/services'
 import { getArPortfolio } from '@/lib/portfolio'
+import { workCoverUrl } from '@/lib/site-preview'
 import { localizePortfolioIndustryAr } from '@/lib/i18n/portfolio-ar'
 import { BRAND } from '@/lib/utils'
 import { buildMetadata } from '@/lib/seo'
@@ -110,8 +111,8 @@ export default async function ArHomePage() {
                   className="group block overflow-hidden rounded-2xl border border-border-dark bg-void transition-all hover:-translate-y-1 hover:border-teal/40"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-teal/20 via-surface to-void">
-                    {c.cover ? (
-                      <Image src={c.cover} alt={c.client} fill className="object-cover" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
+                    {workCoverUrl(c) ? (
+                      <Image src={workCoverUrl(c)!} alt={c.client} fill className="object-cover" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center font-display text-[48px] font-extrabold text-white/10">
                         {c.client}
