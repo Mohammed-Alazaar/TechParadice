@@ -2,7 +2,7 @@ import { SITE_URL } from './utils'
 import { getAllServiceSlugs } from './services'
 import { getAllCaseStudySlugs, getAllArCaseStudySlugs } from './portfolio'
 import { getAllPostSlugs, getAllArPostSlugs } from './blog'
-import { products } from '@/content/products/products'
+import { getProducts } from './products'
 
 export type ChangeFreq = 'weekly' | 'monthly' | 'yearly'
 
@@ -43,13 +43,15 @@ function single(path: string, opts: Opts): SitemapEntry {
 export async function getSitemapEntries(): Promise<SitemapEntry[]> {
   const now = new Date().toISOString()
 
-  const [serviceSlugs, workSlugs, arWorkSlugs, blogSlugs, arBlogSlugs] =
+  const [serviceSlugs, workSlugs, arWorkSlugs, blogSlugs, arBlogSlugs, enProducts, arProducts] =
     await Promise.all([
       getAllServiceSlugs(),
       getAllCaseStudySlugs(),
       getAllArCaseStudySlugs(),
       getAllPostSlugs(),
       getAllArPostSlugs(),
+      getProducts('en'),
+      getProducts('ar'),
     ])
 
   // Blog posts and case studies are single documents with independent publish
@@ -111,15 +113,18 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
     )
   }
 
-  // Our own products (bilingual, kept in code).
-  for (const { slug } of products) {
-    entries.push(
-      ...pair(`/products/${slug}`, `/ar/products/${slug}`, {
-        priority: 0.8,
-        changeFrequency: 'monthly',
-        lastModified: now,
-      }),
-    )
+  // Our own products (managed in the admin dashboard).
+  const arProductSet = new Set(arProducts.map((p) => p.slug))
+  const productOpts: Opts = { priority: 0.8, changeFrequency: 'monthly', lastModified: now }
+  for (const { slug } of enProducts) {
+    if (arProductSet.has(slug)) {
+      entries.push(...pair(`/products/${slug}`, `/ar/products/${slug}`, productOpts))
+    } else {
+      entries.push(single(`/products/${slug}`, productOpts))
+    }
+  }
+  for (const { slug } of arProducts) {
+    if (!enProducts.some((p) => p.slug === slug)) entries.push(single(`/ar/products/${slug}`, productOpts))
   }
 
   // Case studies: pair where both languages are published, otherwise single.

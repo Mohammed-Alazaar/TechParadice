@@ -2,12 +2,13 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { LayoutDashboard, FileText, Briefcase, Settings, MessageSquare, LogOut, Layers } from 'lucide-react'
+import { LayoutDashboard, FileText, Briefcase, Settings, MessageSquare, LogOut, Layers, Package } from 'lucide-react'
 
 const nav = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
   { href: '/admin/blog', label: 'Blog', icon: FileText },
   { href: '/admin/portfolio', label: 'Portfolio', icon: Briefcase },
+  { href: '/admin/products', label: 'Products', icon: Package },
   { href: '/admin/services', label: 'Services', icon: Layers },
   { href: '/admin/inquiries', label: 'Inquiries', icon: MessageSquare },
 ]

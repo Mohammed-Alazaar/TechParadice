@@ -14,11 +14,14 @@ export async function GET() {
 export async function POST(req: Request) {
   await dbConnect()
   const body = await req.json()
-  if (!body.slug && body.title) {
-    body.slug = body.title.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  if (!body.slug && (body.client || body.title)) {
+    body.slug = (body.client || body.title).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
   }
   if (!body.slug) {
     return NextResponse.json({ error: 'Slug is required' }, { status: 400 })
+  }
+  if (await CaseStudyModel.exists({ slug: body.slug })) {
+    return NextResponse.json({ error: `A project with the slug "${body.slug}" already exists` }, { status: 409 })
   }
   const study = await CaseStudyModel.create(body)
   revalidateTag('portfolio')
