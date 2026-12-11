@@ -32,6 +32,7 @@ Social profiles: LinkedIn https://www.linkedin.com/company/techparadice/ · Inst
 - [Work / case studies](https://techparadice.com/work): Published client work with documented context and outcomes.
 - [About](https://techparadice.com/about): Founder background and team model.
 - [Blog](https://techparadice.com/blog): Articles on engineering, design, and growth.
+- [Startups](https://techparadice.com/startups): Marketing, website, software and app development for startups in 12 Gulf and Middle East countries (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan, Iraq, Lebanon, Morocco, Tunisia).
 - [Contact](https://techparadice.com/contact): Contact the team; replies are normally sent within one business day.
 
 ## Arabic (العربية)

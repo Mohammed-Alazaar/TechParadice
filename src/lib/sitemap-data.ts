@@ -3,6 +3,8 @@ import { getAllServiceSlugs } from './services'
 import { getAllCaseStudySlugs, getAllArCaseStudySlugs } from './portfolio'
 import { getAllPostSlugs, getAllArPostSlugs } from './blog'
 import { getProducts } from './products'
+import { startupCountries } from '@/content/startups/countries'
+import { startupServices } from '@/content/startups/services'
 
 export type ChangeFreq = 'weekly' | 'monthly' | 'yearly'
 
@@ -100,6 +102,18 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
     entries.push(
       ...pair(`/in/${city}`, `/ar/in/${city}`, { priority: 0.6, changeFrequency: 'monthly', lastModified: now }),
     )
+  }
+
+  // Startup landing pages: hub, one page per country and one per country × service (bilingual).
+  entries.push(...pair('/startups', '/ar/startups', { priority: 0.8, changeFrequency: 'monthly', lastModified: now }))
+  for (const country of startupCountries) {
+    entries.push(
+      ...pair(`/startups/${country.slug}`, `/ar/startups/${country.slug}`, { priority: 0.7, changeFrequency: 'monthly', lastModified: now }),
+    )
+    for (const service of startupServices) {
+      const path = `/startups/${country.slug}/${service.slug}`
+      entries.push(...pair(path, `/ar${path}`, { priority: 0.7, changeFrequency: 'monthly', lastModified: now }))
+    }
   }
 
   // Services share one slug set across both languages.

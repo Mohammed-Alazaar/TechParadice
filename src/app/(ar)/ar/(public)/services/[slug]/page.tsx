@@ -267,6 +267,8 @@ export default async function ArServiceDetailPage({ params }: Params) {
         body="شاركنا أهدافك ووضعك الحالي والقيود التي تواجهها، وسنساعدك على تحديد نطاق عملي وخطوة تالية واضحة."
         ctaHref="/ar/contact"
         ctaLabel="ناقش مشروعك"
+        secondaryHref="/ar/work"
+        secondaryLabel="اطّلع على أعمالنا"
       />
     </>
   )

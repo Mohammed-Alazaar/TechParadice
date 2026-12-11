@@ -109,6 +109,8 @@ export default async function ArCaseStudyPage({ params }: Params) {
         body="أخبرنا بما تريد تحقيقه، وسنساعدك على تحديد المسار المناسب من الفكرة إلى النتيجة."
         ctaLabel="اطلب تدقيقك المجاني"
         ctaHref="/ar/free-audit"
+        secondaryHref="/ar/services"
+        secondaryLabel="استكشف خدماتنا"
       />
     </>
   )

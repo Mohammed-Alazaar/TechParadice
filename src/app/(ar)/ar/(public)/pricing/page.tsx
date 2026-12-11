@@ -133,6 +133,8 @@ export default function ArPricingPage() {
         body="شاركنا احتياجاتك وميزانيتك، وسنقترح نطاقاً واضحاً وخطوة تالية عملية."
         ctaLabel="اطلب عرضًا"
         ctaHref="/ar/contact"
+        secondaryHref="/ar/work"
+        secondaryLabel="اطّلع على أعمالنا"
       />
     </>
   )

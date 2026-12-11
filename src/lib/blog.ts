@@ -86,6 +86,8 @@ const arabicCategories: Record<string, string> = {
   'B2B Content Marketing': 'تسويق المحتوى بين الشركات',
   'B2B Website Marketing': 'تسويق مواقع الشركات',
   'Software Development': 'تطوير البرمجيات',
+  'B2B SEO': 'تحسين محركات البحث للشركات',
+  'Startup Growth': 'نمو الشركات الناشئة',
 }
 
 function readingTime(markdown: string) {
@@ -101,7 +103,7 @@ function toCuratedPost(article: ReturnType<typeof getCuratedArticles>[number]): 
     excerpt: article.metaDescription,
     category: article.category,
     author: '',
-    date: '',
+    date: article.publishedAt ?? '',
     readingTime: readingTime(article.markdown),
     body: [],
     published: true,
@@ -127,7 +129,7 @@ function toCuratedArPost(article: ReturnType<typeof getCuratedArticles>[number])
     category: article.category,
     categoryAr: arabicCategories[article.category] ?? 'التسويق بين الشركات',
     author: '',
-    date: '',
+    date: article.publishedAt ?? '',
     readingTime: `${minutes} min read`,
     readingTimeAr: `${minutes} دقائق قراءة`,
     bodyAr: [],
@@ -153,6 +155,12 @@ const completeArabicPostFilter = {
   excerptAr: { $type: 'string', $ne: '' },
   'bodyAr.0': { $exists: true },
 }
+
+/**
+ * Changes whenever checked-in curated articles are added or removed, so cached
+ * post lists from an earlier deployment are never reused after new articles ship.
+ */
+const CURATED_VERSION = `curated-${getCuratedArticles('en').length}-${getCuratedArticles('ar').length}`
 
 /** Drafts are visible in local development and Vercel preview deployments. */
 export const draftsVisible =
@@ -184,7 +192,7 @@ export const getPosts = unstable_cache(
       return curated
     }
   },
-  ['posts', draftsVisible ? 'drafts-visible' : 'published-only'],
+  ['posts', draftsVisible ? 'drafts-visible' : 'published-only', CURATED_VERSION],
   { revalidate: 300, tags: ['blog'] },
 )
 
@@ -200,7 +208,7 @@ export const getPost = unstable_cache(
     }
     return curated ? toCuratedPost(curated) : null
   },
-  ['post', draftsVisible ? 'drafts-visible' : 'published-only'],
+  ['post', draftsVisible ? 'drafts-visible' : 'published-only', CURATED_VERSION],
   { revalidate: 300, tags: ['blog'] },
 )
 
@@ -215,7 +223,7 @@ export const getAllPostSlugs = unstable_cache(
       return curated
     }
   },
-  ['post-slugs', draftsVisible ? 'drafts-visible' : 'published-only'],
+  ['post-slugs', draftsVisible ? 'drafts-visible' : 'published-only', CURATED_VERSION],
   { revalidate: 300, tags: ['blog'] },
 )
 
@@ -232,7 +240,7 @@ export const getArPosts = unstable_cache(
       return curated
     }
   },
-  ['posts-ar', draftsVisible ? 'drafts-visible' : 'published-only'],
+  ['posts-ar', draftsVisible ? 'drafts-visible' : 'published-only', CURATED_VERSION],
   { revalidate: 300, tags: ['blog'] },
 )
 
@@ -248,7 +256,7 @@ export const getArPost = unstable_cache(
     }
     return curated ? toCuratedArPost(curated) : null
   },
-  ['post-ar', draftsVisible ? 'drafts-visible' : 'published-only'],
+  ['post-ar', draftsVisible ? 'drafts-visible' : 'published-only', CURATED_VERSION],
   { revalidate: 300, tags: ['blog'] },
 )
 
@@ -263,6 +271,6 @@ export const getAllArPostSlugs = unstable_cache(
       return curated
     }
   },
-  ['post-slugs-ar', draftsVisible ? 'drafts-visible' : 'published-only'],
+  ['post-slugs-ar', draftsVisible ? 'drafts-visible' : 'published-only', CURATED_VERSION],
   { revalidate: 300, tags: ['blog'] },
 )

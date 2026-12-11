@@ -125,6 +125,9 @@ export default async function BlogPostPage({ params }: Params) {
                     'web-development': 'Website Development',
                     'content-creation': 'Content Marketing',
                     'paid-advertising': 'Google Ads & Paid Advertising',
+                    'mobile-app-development': 'Mobile App Development',
+                    'ui-ux-design': 'UI/UX Design',
+                    'business-analytics-ai': 'Business Analytics AI',
                   }
                   return <li key={service}><Link href={service === 'services' ? '/services' : `/services/${service}`}>{labels[service] ?? service}</Link></li>
                 })}

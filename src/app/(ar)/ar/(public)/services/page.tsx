@@ -238,6 +238,8 @@ export default async function ArServicesPage() {
         body="أخبرنا بما تريد تحسينه وما الذي يعيقك، وسنقترح نقطة بداية عملية."
         ctaLabel="ناقش احتياجاتك"
         ctaHref="/ar/contact"
+        secondaryHref="/ar/work"
+        secondaryLabel="اطّلع على أعمالنا"
       />
     </>
   )
