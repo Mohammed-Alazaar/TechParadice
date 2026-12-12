@@ -160,6 +160,9 @@ export default async function ArBlogPostPage({ params }: Params) {
                     'web-development': 'تطوير المواقع',
                     'content-creation': 'إنشاء المحتوى',
                     'paid-advertising': 'إعلانات Google والإعلانات المدفوعة',
+                    'mobile-app-development': 'تطوير تطبيقات الجوال',
+                    'ui-ux-design': 'تصميم واجهات وتجربة المستخدم',
+                    'business-analytics-ai': 'مساعد تحليل الأعمال الذكي',
                   }
                   return <li key={service}><Link href={service === 'services' ? '/ar/services' : `/ar/services/${service}`}>{labels[service] ?? service}</Link></li>
                 })}
@@ -196,6 +199,8 @@ export default async function ArBlogPostPage({ params }: Params) {
         body="أخبرنا بما تريد تحسينه، وسنساعدك على تحديد خطوة تالية عملية."
         ctaLabel={curated ? '\u0627\u0637\u0644\u0628 \u062a\u062f\u0642\u064a\u0642\u0627\u064b \u0631\u0642\u0645\u064a\u0627\u064b \u0645\u062c\u0627\u0646\u064a\u0627\u064b' : '\u0627\u0628\u062f\u0623 \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629'}
         ctaHref={curated ? '/ar/free-audit' : '/ar/contact'}
+        secondaryHref="/ar/work"
+        secondaryLabel="اطّلع على أعمالنا"
       />
     </>
   )

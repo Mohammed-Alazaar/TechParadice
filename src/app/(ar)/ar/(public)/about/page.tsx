@@ -162,6 +162,8 @@ export default function ArAboutPage() {
         body="شاركنا التحدي الذي تعمل عليه، وسنساعدك على تحديد الخطوة التالية بوضوح."
         ctaLabel="ابدأ المحادثة"
         ctaHref="/ar/contact"
+        secondaryHref="/ar/work"
+        secondaryLabel="اطّلع على أعمالنا"
       />
     </>
   )

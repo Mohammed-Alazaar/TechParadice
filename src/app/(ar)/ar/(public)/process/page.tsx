@@ -133,6 +133,8 @@ export default function ArProcessPage() {
         body="شاركنا أهدافك وقيودك ووضعك الحالي. سنساعدك على تحديد النطاق ونقطة البداية المناسبين."
         ctaLabel="ناقش مشروعك"
         ctaHref="/ar/contact"
+        secondaryHref="/ar/work"
+        secondaryLabel="اطّلع على أعمالنا"
       />
     </>
   )

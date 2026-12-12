@@ -89,6 +89,8 @@ export default async function ArWorkPage() {
         body="شاركنا أهدافك والتحدي الذي تواجهه، وسنساعدك على تحديد نطاق عملي وخطوة تالية واضحة."
         ctaLabel="ابدأ المحادثة"
         ctaHref="/ar/contact"
+        secondaryHref="/ar/services"
+        secondaryLabel="استكشف خدماتنا"
       />
     </>
   )

@@ -31,6 +31,8 @@ const categoryLabels: Record<string, string> = {
   'B2B Content Marketing': 'تسويق المحتوى بين الشركات',
   'B2B Website Marketing': 'تسويق مواقع الشركات',
   'Software Development': 'تطوير البرمجيات',
+  'B2B SEO': 'تحسين محركات البحث للشركات',
+  'Startup Growth': 'نمو الشركات الناشئة',
 }
 
 function formatArabicDate(date: string) {
