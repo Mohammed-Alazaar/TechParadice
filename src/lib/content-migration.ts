@@ -126,6 +126,32 @@ async function migrate() {
       })),
     )
   })
+
+  // Projects and products added to the code after the first import. Each one
+  // is inserted once; if it already exists (or is later edited or deleted in
+  // the dashboard) the dashboard version is kept.
+  await addOnce('solenne-estates-v1', 'solenne-estates')
+}
+
+async function addOnce(id: string, slug: string) {
+  await runOnce(id, async () => {
+    const project = staticProjects.find((p) => p.slug === slug)
+    if (project) {
+      await CaseStudyModel.updateOne(
+        { slug },
+        { $setOnInsert: staticProjectToDoc(project) },
+        { upsert: true },
+      )
+    }
+    const index = staticProducts.findIndex((p) => p.slug === slug)
+    if (index !== -1) {
+      await ProductModel.updateOne(
+        { slug },
+        { $setOnInsert: staticProductToDoc(staticProducts[index], index) },
+        { upsert: true },
+      )
+    }
+  })
 }
 
 let pending: Promise<void> | null = null

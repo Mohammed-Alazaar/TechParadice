@@ -103,8 +103,8 @@ export default function RealEstatePage() {
         body="Share your website and commercial goals. We will review the current experience and identify the highest-priority improvements."
         ctaHref="/free-audit"
         ctaLabel="Request a free audit"
-        secondaryHref="/work"
-        secondaryLabel="See our work"
+        secondaryHref="/work/solenne-estates"
+        secondaryLabel="See a real estate project we built"
       />
     </>
   )
