@@ -152,4 +152,58 @@ export const products: Product[] = [
       },
     },
   },
+  {
+    slug: 'paradice-cafe',
+    name: 'Paradice Café',
+    website: 'https://cafe.techparadice.com',
+    tech: [
+      'HTML, CSS and JavaScript',
+      'Vercel serverless functions',
+      'Neon Postgres',
+      'JWT sessions + bcrypt',
+      'Vercel',
+    ],
+    category: 'Cafe website & ordering system',
+    tagline: 'A minimal cafe website where guests order ahead, track their order live, and staff run everything from one dashboard.',
+    summary:
+      'Paradice Café is the cafe website and ordering system we built. Guests browse the menu, order ahead for pickup and follow their order live. Staff manage orders, the menu, hours, promos and bookings from one dashboard.',
+    features: [
+      'Order ahead for pickup, with pickup times, promo codes and prices checked on the server.',
+      'A private tracking page that shows each order move from received to ready.',
+      'Customer accounts with order history, one-tap reorder and reward points.',
+      'Staff dashboard: live orders, menu with photos, hours, homepage text, customers, promos, bookings, events, messages and sales reports.',
+      'Owner, Manager and Barista roles, each seeing only what it needs, checked on the server.',
+      'Bookings, contact messages and job applications go straight to the dashboard.',
+      'A calm, minimal design that keeps the coffee and food first, on a fast static site.',
+    ],
+    tags: ['Order ahead', 'Live tracking', 'Staff dashboard'],
+    seo: {
+      title: 'Paradice Café | Cafe website with online ordering & staff dashboard',
+      description:
+        'Paradice Café by TechParadice: a minimal cafe website with online ordering, live order tracking, customer rewards and a staff dashboard for orders, menu and bookings.',
+      keywords: ['cafe website', 'coffee shop website', 'cafe online ordering', 'order ahead pickup', 'cafe staff dashboard', 'TechParadice'],
+    },
+    ar: {
+      category: 'موقع مقهى ونظام طلبات',
+      tagline: 'موقع مقهى بسيط يطلب فيه الزبون مسبقًا ويتابع طلبه مباشرة، ويدير الفريق كل شيء من لوحة واحدة.',
+      summary:
+        'Paradice Café هو موقع المقهى ونظام الطلبات الذي بنيناه. يتصفح الزبون القائمة ويطلب مسبقًا ليستلم طلبه، ويتابع حالته مباشرة. ويدير الفريق الطلبات والقائمة والمواعيد والعروض والحجوزات من لوحة واحدة.',
+      features: [
+        'الطلب المسبق للاستلام، مع اختيار وقت الاستلام ورموز الخصم والتحقق من الأسعار على الخادم.',
+        'صفحة تتبع خاصة تُظهر الطلب من الاستلام حتى يصبح جاهزًا.',
+        'حسابات للزبائن مع سجل الطلبات وإعادة الطلب بنقرة واحدة ونقاط مكافآت.',
+        'لوحة تحكم للموظفين: الطلبات المباشرة، والقائمة مع الصور، ومواعيد العمل، ونصوص الصفحة الرئيسية، والزبائن، والعروض، والحجوزات، والفعاليات، والرسائل، وتقارير المبيعات.',
+        'أدوار المالك والمدير والباريستا، يرى كل منها ما يحتاجه فقط، مع التحقق على الخادم.',
+        'الحجوزات ورسائل التواصل وطلبات التوظيف تصل مباشرة إلى لوحة التحكم.',
+        'تصميم هادئ وبسيط يضع القهوة والطعام أولًا، على موقع ثابت وسريع.',
+      ],
+      tags: ['اطلب مسبقًا', 'تتبع مباشر', 'لوحة للموظفين'],
+      seo: {
+        title: 'Paradice Café | موقع مقهى مع الطلب عبر الإنترنت ولوحة للموظفين',
+        description:
+          'Paradice Café من TechParadice: موقع مقهى بسيط مع الطلب عبر الإنترنت وتتبع الطلب مباشرة ومكافآت للزبائن ولوحة تحكم للطلبات والقائمة والحجوزات.',
+        keywords: ['موقع مقهى', 'موقع كوفي شوب', 'الطلب عبر الإنترنت للمقاهي', 'اطلب واستلم', 'لوحة تحكم مقهى', 'TechParadice'],
+      },
+    },
+  },
 ]
