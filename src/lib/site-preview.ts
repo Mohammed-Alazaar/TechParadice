@@ -29,10 +29,17 @@ const variants: Record<PreviewVariant, string> = {
  */
 export const SCREENSHOT_PARAM = 'screenshot'
 
+/**
+ * Bump to force mShots to take new captures of every site (it caches per
+ * address). Used once the client sites shipped their popup-skip change.
+ */
+const CAPTURE_VERSION = '2'
+
 function screenshotTarget(website: string) {
   try {
     const url = new URL(website)
     url.searchParams.set(SCREENSHOT_PARAM, '1')
+    url.searchParams.set('v', CAPTURE_VERSION)
     return url.toString()
   } catch {
     return website
