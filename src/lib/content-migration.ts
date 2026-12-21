@@ -119,6 +119,18 @@ async function migrate() {
     )
   })
 
+  // DragLab was rewritten to lead with the marketing work (Dec 2026). Applied
+  // separately so it also reaches databases where the first import already ran.
+  await runOnce('draglab-marketing-v1', async () => {
+    const p = staticProjects.find((x) => x.slug === 'draglab-germany')
+    if (!p) return
+    await CaseStudyModel.updateOne(
+      { slug: p.slug },
+      { $set: staticProjectToDoc(p), $unset: { testimonial: '', testimonialAr: '' } },
+      { upsert: true },
+    )
+  })
+
   await runOnce('products-from-code-v1', async () => {
     await ProductModel.bulkWrite(
       staticProducts.map((p, i) => ({
