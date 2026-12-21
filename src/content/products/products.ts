@@ -97,5 +97,59 @@ export const products: Product[] = [
       },
     },
   },
+  {
+    slug: 'solenne-estates',
+    name: 'Solenne Estates',
+    website: 'https://realestate.techparadice.com',
+    tech: [
+      'Next.js 15 (App Router, Server Actions)',
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'Prisma + PostgreSQL',
+      'Vercel + Vercel Blob',
+    ],
+    category: 'Real estate website & sales dashboard',
+    tagline: 'A website and sales dashboard for property developers, where buyers pick their exact home floor by floor.',
+    summary:
+      'Solenne Estates is the website and sales dashboard we built for a Dubai property developer. Buyers pick an exact home floor by floor and book a viewing for it. The sales team manages projects, homes, prices, films and leads from one dashboard.',
+    features: [
+      '"Pick your home": choose a floor, then a door on the floor plan, and see size, view, price and live availability.',
+      'Development pages with photo and film galleries, amenities, construction progress, payment plans and nearby places.',
+      'Villa and penthouse pages with a mortgage calculator, plus a page with every project film.',
+      'Admin dashboard: create a development and every home is generated from the floor count. Set prices and status floor by floor.',
+      'Photos and YouTube films in one gallery, reordered by drag and drop. Films play through the privacy-friendly YouTube player.',
+      'Lead tracking: every form saves the exact home requested, with statuses from New to Won and call notes.',
+      'SEO-ready: sitemap, canonical URLs, social previews and real estate structured data (JSON-LD) on every page.',
+    ],
+    tags: ['Pick your home', 'Sales dashboard', 'SEO-ready'],
+    seo: {
+      title: 'Solenne Estates | Real estate developer website & sales dashboard',
+      description:
+        'Solenne Estates by TechParadice: a property developer website where buyers pick their exact home floor by floor, with a sales dashboard for homes, films and leads.',
+      keywords: ['real estate developer website', 'property developer website', 'interactive floor plan', 'real estate sales dashboard', 'real estate lead management', 'TechParadice'],
+    },
+    ar: {
+      category: 'موقع عقاري ولوحة مبيعات',
+      tagline: 'موقع ولوحة مبيعات لشركات التطوير العقاري، يختار فيه المشتري منزله بالضبط طابقًا بطابق.',
+      summary:
+        'Solenne Estates هو الموقع ولوحة المبيعات اللذان بنيناهما لشركة تطوير عقاري في دبي. يختار المشتري منزله بالضبط طابقًا بطابق ويحجز معاينة له، ويدير فريق المبيعات المشاريع والمنازل والأسعار والأفلام والعملاء المحتملين من لوحة واحدة.',
+      features: [
+        '"اختر منزلك": اختر الطابق ثم الباب على المخطط، لترى المساحة والإطلالة والسعر والتوفر المباشر.',
+        'صفحات للمشاريع مع معارض صور وفيديو والمرافق ونسبة الإنجاز وخطط الدفع والأماكن القريبة.',
+        'صفحات للفلل والبنتهاوس مع حاسبة للتمويل العقاري، وصفحة تجمع كل أفلام المشاريع.',
+        'لوحة تحكم: أنشئ مشروعًا فتُولَّد كل منازله تلقائيًا من عدد الطوابق، واضبط الأسعار والحالة طابقًا بطابق.',
+        'الصور وأفلام YouTube في معرض واحد يُعاد ترتيبه بالسحب والإفلات، وتُعرض الأفلام عبر مشغّل YouTube الذي يحافظ على الخصوصية.',
+        'متابعة العملاء المحتملين: كل نموذج يحفظ المنزل المطلوب بالضبط، مع مراحل من جديد حتى تم البيع وملاحظات المكالمات.',
+        'جاهز لمحركات البحث: خريطة موقع وروابط canonical ومعاينات للمشاركة وبيانات منظمة عقارية (JSON-LD) في كل صفحة.',
+      ],
+      tags: ['اختر منزلك', 'لوحة مبيعات', 'جاهز لمحركات البحث'],
+      seo: {
+        title: 'Solenne Estates | موقع ولوحة مبيعات لشركات التطوير العقاري',
+        description:
+          'Solenne Estates من TechParadice: موقع لشركة تطوير عقاري يختار فيه المشتري منزله بالضبط طابقًا بطابق، مع لوحة مبيعات لإدارة المنازل والأفلام والعملاء المحتملين.',
+        keywords: ['موقع شركة تطوير عقاري', 'موقع عقارات', 'مخطط طوابق تفاعلي', 'لوحة مبيعات عقارية', 'إدارة العملاء المحتملين العقاريين', 'TechParadice'],
+      },
+    },
+  },
 ]
-

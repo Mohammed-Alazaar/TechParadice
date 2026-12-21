@@ -201,6 +201,83 @@ export const staticProjects: StaticProject[] = [
     },
   },
   {
+    slug: 'solenne-estates',
+    client: 'Solenne Estates',
+    website: 'https://realestate.techparadice.com',
+    date: '2026-12-21',
+    industry: 'Real estate development',
+    services: ['Website Development', 'UI/UX Design', 'SEO & Content'],
+    tags: ['Next.js 15', 'React 19', 'TypeScript', 'PostgreSQL', 'Prisma', 'Admin dashboard', 'Vercel'],
+    title: 'A property developer website where buyers pick their exact home, floor by floor',
+    outcome: 'Website, interactive home picker and sales dashboard',
+    summary:
+      'We designed and built the website and sales dashboard for Solenne Estates, a Dubai property developer. Buyers pick an exact home floor by floor and book a viewing for it, and the sales team runs every project, home and lead from one dashboard.',
+    challenge:
+      'Solenne Estates sells its own developments in Dubai, both off-plan and ready to move in, plus individual villas and penthouses. Buyers wanted to see which homes were still available, at what price and with what view, before they called. The sales team updated availability by hand across brochures and spreadsheets, and enquiries arrived with no record of the home the buyer wanted.',
+    approach: [
+      'Mapped the buyer journey from first visit to a booked viewing, and built every page around one action: book a viewing for a specific home.',
+      'Modelled each development as floors and homes, so availability, price and view come from one source and show on the site as soon as the sales team updates them.',
+      'Designed a calm, editorial look with a drawn Dubai scene that moves from dawn to night, while keeping pages fast and accessible.',
+      'Planned technical SEO and structured data from the start, so every development and residence has its own indexable page.',
+    ],
+    solution: [
+      '"Pick your home": choose a floor, then a door on the drawn floor plan, and see the size, view and price, with live available, reserved and sold status and a bedroom filter.',
+      'Development pages with a photo and film gallery, amenities, construction progress, payment plan, nearby places and a viewing form for the exact home.',
+      'Residence pages for villas and penthouses with a mortgage calculator, plus a films page that gathers every project film.',
+      'An admin dashboard to create developments (every home is generated from the floor count), set prices and status floor by floor, and manage photos and YouTube films with drag-to-reorder.',
+      'Every form saves a lead with the home requested. The team filters leads, adds call notes and moves each one from New to Contacted, Viewing booked, and Won or Lost.',
+      'Technical SEO: canonical URLs, Open Graph and Twitter cards, XML sitemap, robots rules, and JSON-LD for RealEstateAgent, ApartmentComplex, RealEstateListing and breadcrumbs.',
+      'Built with Next.js 15, React 19, TypeScript, Tailwind CSS, Prisma and PostgreSQL, with hashed passwords, signed sessions, validated inputs and images on Vercel Blob.',
+    ],
+    results: [
+      { value: '3', label: 'developments' },
+      { value: '158', label: 'homes with live availability' },
+      { value: '3 steps', label: 'from floor to booked viewing' },
+    ],
+    seo: {
+      title: 'Solenne Estates: Real Estate Developer Website & Sales Dashboard',
+      description:
+        'How TechParadice built a Dubai property developer website where buyers pick their exact home floor by floor, with a sales dashboard, lead tracking and real estate SEO.',
+      keywords: ['real estate developer website', 'property developer website', 'interactive floor plan', 'real estate CRM dashboard', 'Dubai real estate website', 'real estate SEO', 'Next.js'],
+    },
+    ar: {
+      industry: 'التطوير العقاري',
+      tags: ['Next.js 15', 'React 19', 'TypeScript', 'PostgreSQL', 'Prisma', 'لوحة تحكم', 'Vercel'],
+      title: 'موقع لشركة تطوير عقاري يختار فيه المشتري منزله بالضبط، طابقًا بطابق',
+      outcome: 'موقع وأداة تفاعلية لاختيار المنزل ولوحة مبيعات',
+      summary:
+        'صممنا وبنينا الموقع ولوحة المبيعات لشركة Solenne Estates، وهي شركة تطوير عقاري في دبي. يختار المشتري منزله بالضبط طابقًا بطابق ويحجز معاينة له، ويدير فريق المبيعات كل مشروع ومنزل وعميل محتمل من لوحة واحدة.',
+      challenge:
+        'تبيع Solenne Estates مشاريعها الخاصة في دبي، قيد الإنشاء والجاهزة للسكن، إلى جانب فلل وبنتهاوس منفردة. أراد المشترون معرفة المنازل المتاحة وأسعارها وإطلالاتها قبل الاتصال. وكان فريق المبيعات يحدّث التوفر يدويًا في الكتيّبات وجداول البيانات، وتصل الاستفسارات دون أي إشارة إلى المنزل الذي يريده المشتري.',
+      approach: [
+        'رسمنا رحلة المشتري من الزيارة الأولى حتى حجز المعاينة، وبنينا كل صفحة حول هدف واحد: حجز معاينة لمنزل محدد.',
+        'نظّمنا كل مشروع على شكل طوابق ومنازل، ليأتي التوفر والسعر والإطلالة من مصدر واحد ويظهر على الموقع فور تحديثه من فريق المبيعات.',
+        'صممنا مظهرًا هادئًا بطابع تحريري، مع مشهد مرسوم لدبي يتنقّل من الفجر حتى الليل، مع الحفاظ على سرعة الصفحات وسهولة استخدامها.',
+        'خططنا لـ SEO التقني والبيانات المنظمة منذ البداية، لتكون لكل مشروع ووحدة سكنية صفحة خاصة قابلة للفهرسة.',
+      ],
+      solution: [
+        '"اختر منزلك": اختر الطابق ثم الباب على المخطط المرسوم، لترى المساحة والإطلالة والسعر، مع حالة مباشرة (متاح، محجوز، مباع) وفلتر لعدد غرف النوم.',
+        'صفحات للمشاريع تضم معرض صور وفيديو، والمرافق، ونسبة الإنجاز، وخطة الدفع، والأماكن القريبة، ونموذجًا لحجز معاينة للمنزل المحدد.',
+        'صفحات للفلل والبنتهاوس مع حاسبة للتمويل العقاري، وصفحة تجمع كل أفلام المشاريع.',
+        'لوحة تحكم لإنشاء المشاريع (تُولَّد كل المنازل تلقائيًا من عدد الطوابق)، وضبط الأسعار والحالة طابقًا بطابق، وإدارة الصور وأفلام YouTube وإعادة ترتيبها بالسحب.',
+        'كل نموذج يحفظ العميل المحتمل مع المنزل المطلوب. ويفلتر الفريق العملاء، ويضيف ملاحظات المكالمات، وينقل كل عميل من جديد إلى تم التواصل، ثم حُجزت معاينة، ثم تم البيع أو لم يتم.',
+        'SEO تقني: روابط canonical، وبطاقات Open Graph وTwitter، وخريطة موقع XML، وقواعد robots، وبيانات JSON-LD لـ RealEstateAgent وApartmentComplex وRealEstateListing ومسارات التنقل.',
+        'مبني بـ Next.js 15 وReact 19 وTypeScript وTailwind CSS وPrisma وPostgreSQL، مع تشفير كلمات المرور وجلسات موقّعة والتحقق من المدخلات وتخزين الصور على Vercel Blob.',
+      ],
+      results: [
+        { value: '3', label: 'مشاريع' },
+        { value: '158', label: 'منزلًا بحالة توفر مباشرة' },
+        { value: '3 خطوات', label: 'من اختيار الطابق إلى حجز المعاينة' },
+      ],
+      seo: {
+        title: 'Solenne Estates: موقع ولوحة مبيعات لشركة تطوير عقاري',
+        description:
+          'كيف بنت TechParadice موقعًا لشركة تطوير عقاري في دبي يختار فيه المشتري منزله بالضبط طابقًا بطابق، مع لوحة مبيعات ومتابعة للعملاء المحتملين وSEO عقاري.',
+        keywords: ['موقع شركة تطوير عقاري', 'موقع عقارات', 'مخطط طوابق تفاعلي', 'لوحة تحكم عقارية', 'موقع عقارات دبي', 'SEO عقاري', 'Next.js'],
+      },
+    },
+  },
+  {
     slug: 'mobile-command-control',
     client: 'Mobile Command Control',
     website: 'https://mobilecommandcontrol.com/',

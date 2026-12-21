@@ -105,8 +105,8 @@ export default function ArRealEstatePage() {
         body="شاركنا موقعك وأهدافك التجارية. سنراجع التجربة الحالية ونحدد التحسينات الأعلى أولوية."
         ctaHref="/ar/free-audit"
         ctaLabel="اطلب تدقيقاً مجانياً"
-        secondaryHref="/ar/work"
-        secondaryLabel="اطّلع على أعمالنا"
+        secondaryHref="/ar/work/solenne-estates"
+        secondaryLabel="شاهد مشروعًا عقاريًا من أعمالنا"
       />
     </>
   )
