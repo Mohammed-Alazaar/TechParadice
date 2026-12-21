@@ -131,6 +131,7 @@ async function migrate() {
   // is inserted once; if it already exists (or is later edited or deleted in
   // the dashboard) the dashboard version is kept.
   await addOnce('solenne-estates-v1', 'solenne-estates')
+  await addOnce('paradice-cafe-v1', 'paradice-cafe')
 }
 
 async function addOnce(id: string, slug: string) {

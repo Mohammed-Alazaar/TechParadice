@@ -278,6 +278,83 @@ export const staticProjects: StaticProject[] = [
     },
   },
   {
+    slug: 'paradice-cafe',
+    client: 'Paradice Café',
+    website: 'https://cafe.techparadice.com',
+    date: '2026-12-21',
+    industry: 'Cafe & hospitality',
+    services: ['Website Development', 'UI/UX Design', 'SEO & Content'],
+    tags: ['Online ordering', 'Live order tracking', 'Staff dashboard', 'Neon Postgres', 'Serverless API', 'Vercel'],
+    title: 'A minimal cafe website with online ordering, live order tracking and a staff dashboard',
+    outcome: 'Website, online ordering and a staff dashboard in one system',
+    summary:
+      'We designed and built the website and staff dashboard for Paradice Café. Guests browse the menu, order ahead for pickup and follow their order live. Staff run orders, the menu, hours, promos and bookings from one dashboard.',
+    challenge:
+      'A busy cafe loses guests to the queue at peak hours, and most cafe websites are only a menu and a map. Paradice Café wanted guests to order ahead and skip the line, and wanted the team to update the menu, opening hours and offers without calling a developer. The site also had to stay calm and focused on the coffee and food, not on features.',
+    approach: [
+      'Chose a minimal, warm look: espresso, cream and one terracotta accent, arch-framed product photos and plenty of space, so the products lead every page.',
+      'Built every page around one action: order ahead and pick up without waiting.',
+      'Priced every order on the server from the live menu, so the total a guest sees can never be changed in the browser.',
+      'Gave each staff role only what it needs: Owner, Manager and Barista, enforced on the server.',
+    ],
+    solution: [
+      'A 12-page website: home, menu, order, story, visit, events, gallery, careers, FAQ, contact, legal and a customer account.',
+      'Online ordering with pickup times and promo codes, then a private tracking page that shows each order move from received to ready.',
+      'Customer accounts with order history, one-tap reorder and reward points.',
+      'A staff dashboard with live orders, a menu manager with photos, opening hours, homepage text, customers, promos, bookings and events, messages, sales reports, staff and settings.',
+      'Bookings, contact messages and job applications saved straight to the dashboard.',
+      'Built as a fast static site with 5 serverless functions on Vercel and a Neon Postgres database, with hashed passwords and signed session cookies.',
+      'SEO basics on every page: titles, descriptions, social previews and a custom 404 page.',
+    ],
+    results: [
+      { value: '12', label: 'public pages' },
+      { value: '3', label: 'staff roles, checked on the server' },
+      { value: '1', label: 'dashboard for orders, menu and bookings' },
+    ],
+    seo: {
+      title: 'Paradice Café: Cafe Website with Online Ordering & Staff Dashboard',
+      description:
+        'How TechParadice built a minimal cafe website with online ordering, live order tracking, customer rewards and a staff dashboard, on Vercel and Neon Postgres.',
+      keywords: ['cafe website', 'coffee shop website', 'online ordering for cafes', 'order ahead pickup', 'restaurant staff dashboard', 'cafe website design'],
+    },
+    ar: {
+      industry: 'المقاهي والضيافة',
+      tags: ['الطلب عبر الإنترنت', 'تتبع الطلب مباشرة', 'لوحة تحكم للموظفين', 'Neon Postgres', 'API بدون خادم', 'Vercel'],
+      title: 'موقع مقهى بسيط مع الطلب عبر الإنترنت وتتبع الطلب مباشرة ولوحة تحكم للموظفين',
+      outcome: 'الموقع والطلب عبر الإنترنت ولوحة الموظفين في نظام واحد',
+      summary:
+        'صممنا وبنينا الموقع ولوحة تحكم الموظفين لمقهى Paradice Café. يتصفح الزبون القائمة ويطلب مسبقًا ليستلم طلبه دون انتظار، ويتابع حالته مباشرة. ويدير الفريق الطلبات والقائمة والمواعيد والعروض والحجوزات من لوحة واحدة.',
+      challenge:
+        'يخسر المقهى المزدحم زبائنه بسبب الطابور في ساعات الذروة، ومعظم مواقع المقاهي ليست أكثر من قائمة وخريطة. أراد Paradice Café أن يطلب الزبائن مسبقًا ويتجاوزوا الطابور، وأن يحدّث الفريق القائمة ومواعيد العمل والعروض دون الحاجة إلى مطوّر. وكان على الموقع أن يبقى هادئًا ويركّز على القهوة والطعام لا على الميزات.',
+      approach: [
+        'اخترنا مظهرًا بسيطًا ودافئًا: ألوان الإسبريسو والكريمي ولون مميز واحد، مع صور منتجات داخل أقواس ومساحات واسعة، لتكون المنتجات في صدارة كل صفحة.',
+        'بنينا كل صفحة حول هدف واحد: اطلب مسبقًا واستلم دون انتظار.',
+        'يُحسب سعر كل طلب على الخادم من القائمة الحالية، فلا يمكن تغيير المجموع من المتصفح.',
+        'أعطينا كل دور في الفريق ما يحتاجه فقط: المالك والمدير والباريستا، مع التحقق من الصلاحيات على الخادم.',
+      ],
+      solution: [
+        'موقع من 12 صفحة: الرئيسية والقائمة والطلب وقصتنا والزيارة والفعاليات والمعرض والوظائف والأسئلة الشائعة والتواصل والشروط وحساب الزبون.',
+        'طلب عبر الإنترنت مع اختيار وقت الاستلام ورموز الخصم، ثم صفحة تتبع خاصة تُظهر الطلب من الاستلام حتى يصبح جاهزًا.',
+        'حسابات للزبائن مع سجل الطلبات وإعادة الطلب بنقرة واحدة ونقاط مكافآت.',
+        'لوحة تحكم للموظفين تضم الطلبات المباشرة، وإدارة القائمة مع الصور، ومواعيد العمل، ونصوص الصفحة الرئيسية، والزبائن، والعروض، والحجوزات والفعاليات، والرسائل، وتقارير المبيعات، والموظفين، والإعدادات.',
+        'الحجوزات ورسائل التواصل وطلبات التوظيف تُحفظ مباشرة في لوحة التحكم.',
+        'موقع ثابت سريع مع 5 دوال بدون خادم على Vercel وقاعدة بيانات Neon Postgres، مع تشفير كلمات المرور وجلسات موقّعة.',
+        'أساسيات SEO في كل صفحة: العناوين والأوصاف ومعاينات المشاركة وصفحة 404 مخصصة.',
+      ],
+      results: [
+        { value: '12', label: 'صفحة عامة' },
+        { value: '3', label: 'أدوار للموظفين يُتحقق منها على الخادم' },
+        { value: '1', label: 'لوحة واحدة للطلبات والقائمة والحجوزات' },
+      ],
+      seo: {
+        title: 'Paradice Café: موقع مقهى مع الطلب عبر الإنترنت ولوحة للموظفين',
+        description:
+          'كيف بنت TechParadice موقع مقهى بسيطًا مع الطلب عبر الإنترنت وتتبع الطلب مباشرة ومكافآت للزبائن ولوحة تحكم للموظفين، على Vercel وNeon Postgres.',
+        keywords: ['موقع مقهى', 'موقع كوفي شوب', 'الطلب عبر الإنترنت للمقاهي', 'اطلب واستلم', 'لوحة تحكم مطعم', 'تصميم موقع مقهى'],
+      },
+    },
+  },
+  {
     slug: 'mobile-command-control',
     client: 'Mobile Command Control',
     website: 'https://mobilecommandcontrol.com/',
