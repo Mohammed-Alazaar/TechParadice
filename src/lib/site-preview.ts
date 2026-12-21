@@ -21,8 +21,26 @@ const variants: Record<PreviewVariant, string> = {
   og: 'w=1200&h=630',
 }
 
+/**
+ * Query flag added to the address we screenshot. Our own client sites read it
+ * and skip first-visit popups (demo notice, cookie banner) so the preview shows
+ * the real page, as if the visitor had already dismissed them. Changing the
+ * address also makes mShots take a fresh capture instead of its cached one.
+ */
+export const SCREENSHOT_PARAM = 'screenshot'
+
+function screenshotTarget(website: string) {
+  try {
+    const url = new URL(website)
+    url.searchParams.set(SCREENSHOT_PARAM, '1')
+    return url.toString()
+  } catch {
+    return website
+  }
+}
+
 export function sitePreviewUrl(website: string, variant: PreviewVariant = 'card') {
-  return `${MSHOTS}${encodeURIComponent(website)}?${variants[variant]}`
+  return `${MSHOTS}${encodeURIComponent(screenshotTarget(website))}?${variants[variant]}`
 }
 
 /** Cover image for a project: an uploaded cover wins, then a live screenshot. */
