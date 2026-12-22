@@ -12,7 +12,7 @@ export function Testimonial({ locale = 'en' }: TestimonialProps) {
       <figure className="relative mx-auto max-w-4xl text-center">
         <span
           aria-hidden
-          className="absolute -top-8 left-0 font-display text-[180px] font-extrabold leading-none text-teal/30 sm:left-4 sm:-top-12 sm:text-[240px]"
+          className="absolute -top-8 start-0 font-display text-[180px] font-extrabold leading-none text-teal/30 sm:start-4 sm:-top-12 sm:text-[240px]"
         >
           “
         </span>

@@ -12,6 +12,7 @@ export type CuratedArticle = {
   category: string
   services: string[]
   markdown: string
+  cover?: string
   status: 'published'
   canonicalPath: string
   publishedAt: string | null

@@ -18,9 +18,11 @@ export type RecaptchaExecutor = (action: string) => Promise<string>
 export function Recaptcha({
   onReady,
   unavailableMessage,
+  locale = 'en',
 }: {
   onReady: (executor: RecaptchaExecutor | null) => void
   unavailableMessage: string
+  locale?: 'en' | 'ar'
 }) {
   const siteKey = process.env.RECAPTCHA_SITE_KEY
 
@@ -51,9 +53,19 @@ export function Recaptcha({
         onError={() => onReady(null)}
       />
       <p className="text-xs text-muted">
-        This site is protected by reCAPTCHA and the Google{' '}
-        <a className="underline" href="https://policies.google.com/privacy">Privacy Policy</a> and{' '}
-        <a className="underline" href="https://policies.google.com/terms">Terms of Service</a> apply.
+        {locale === 'ar' ? (
+          <>
+            هذا الموقع محمي بواسطة reCAPTCHA، وتنطبق عليه{' '}
+            <a className="underline" href="https://policies.google.com/privacy?hl=ar">سياسة الخصوصية</a> و
+            <a className="underline" href="https://policies.google.com/terms?hl=ar">شروط الخدمة</a> من Google.
+          </>
+        ) : (
+          <>
+            This site is protected by reCAPTCHA and the Google{' '}
+            <a className="underline" href="https://policies.google.com/privacy">Privacy Policy</a> and{' '}
+            <a className="underline" href="https://policies.google.com/terms">Terms of Service</a> apply.
+          </>
+        )}
       </p>
     </div>
   )

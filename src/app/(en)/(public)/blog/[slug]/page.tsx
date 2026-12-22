@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     keywords: [...new Set([...(post.focusKeyword ? [post.focusKeyword] : []), ...(post.secondaryKeywords ?? []), ...(post.metaKeywords ?? [])])],
     path: curated?.canonicalPath ?? `/blog/${post.slug}`,
     alternatePath: translated?.canonicalPath ?? `/ar/blog/${post.slug}`,
-    hasAlternate: translated ? true : Boolean(post.publishedAr || post.draft),
+    hasAlternate: translated ? true : Boolean(post.publishedAr || post.draft || getCuratedArticle('ar', post.slug)),
     openGraphType: 'article',
   })
 }

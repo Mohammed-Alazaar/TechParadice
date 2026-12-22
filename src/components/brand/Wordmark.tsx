@@ -38,6 +38,8 @@ export function Wordmark({
 
   return (
     <Tag
+      // The name always reads left to right, including on Arabic pages.
+      dir="ltr"
       className={cn(
         'inline-flex items-baseline font-display leading-none tracking-[-1.5px]',
         sizeMap[size],
