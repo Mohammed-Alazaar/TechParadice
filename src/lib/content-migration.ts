@@ -133,9 +133,12 @@ async function migrate() {
   await addOnce('solenne-estates-v1', 'solenne-estates')
   await addOnce('paradice-cafe-v1', 'paradice-cafe')
   await addOnce('aster-medical-clinic-v1', 'aster-medical-clinic')
+  await addOnce('jamr-v1', 'jamr')
 }
 
 async function addOnce(id: string, slug: string) {
+  // Previews may share the live database, so a new entry waits for the merge.
+  if (process.env.VERCEL_ENV === 'preview') return
   await runOnce(id, async () => {
     const project = staticProjects.find((p) => p.slug === slug)
     if (project) {

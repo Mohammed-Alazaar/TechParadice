@@ -261,4 +261,57 @@ export const products: Product[] = [
       },
     },
   },
+  {
+    slug: 'jamr',
+    name: 'Jamr',
+    website: 'https://jamr-restaurant.techparadice.com',
+    tech: [
+      'HTML, CSS and JavaScript',
+      'Vercel serverless functions',
+      'Neon Postgres',
+      'JWT sessions + bcrypt',
+    ],
+    category: 'Restaurant website & reservation system',
+    tagline: 'A fine dining website where guests reserve a real free table, and staff run the whole evening from one dashboard.',
+    summary:
+      'Jamr is the restaurant website and reservation system we built, shown here as a concept fine dining restaurant. Guests browse seasonal menus, reserve a table or a seat at the chef\'s counter and manage their booking online. Staff manage reservations, the floor, menus and guests from one dashboard.',
+    features: [
+      'Live availability by date, party size and seating, with double booking blocked in the database.',
+      'Menu, pairing, allergies, occasion and requests collected before the guest arrives.',
+      'Guests change or cancel online, and join a waitlist when the evening is full.',
+      'Tasting, vegetarian and a la carte menus with allergens, scheduled by season.',
+      'Staff dashboard: tonight\'s arrivals, calendar, floor plan, waitlist, guest profiles, menus, private dining, gift cards and reports.',
+      'A kitchen view with covers for each seating and the allergy list.',
+      'Owner, Manager, Host, Sommelier and Kitchen roles, each seeing only what it needs, checked on the server.',
+    ],
+    tags: ['Table reservations', 'Seasonal menus', 'Staff dashboard'],
+    seo: {
+      title: 'Jamr | Restaurant website with table reservations & staff dashboard',
+      description:
+        'Jamr by TechParadice: a fine dining website with live table reservations, a waitlist, seasonal menus with allergens and a staff dashboard for the whole evening.',
+      keywords: ['restaurant website', 'fine dining website', 'table reservation system', 'restaurant waitlist', 'restaurant staff dashboard', 'TechParadice'],
+    },
+    ar: {
+      category: 'موقع مطعم ونظام حجوزات',
+      tagline: 'موقع مطعم راقٍ يحجز فيه الضيف طاولة متاحة فعلًا، ويدير الفريق الأمسية كاملة من لوحة واحدة.',
+      summary:
+        'Jamr «جمر» هو موقع المطعم ونظام الحجوزات الذي بنيناه، ونعرضه هنا كمطعم راقٍ تخيّلي. يتصفح الضيف القوائم الموسمية ويحجز طاولة أو مقعدًا على طاولة الشيف ويدير حجزه عبر الإنترنت. ويدير الفريق الحجوزات والصالة والقوائم والضيوف من لوحة واحدة.',
+      features: [
+        'توفر مباشر حسب التاريخ وعدد الضيوف والجلسة، مع منع الحجز المكرر في قاعدة البيانات.',
+        'القائمة والمشروبات المرافقة والحساسية والمناسبة والطلبات الخاصة تُسجَّل قبل وصول الضيف.',
+        'يعدّل الضيف حجزه أو يلغيه عبر الإنترنت، وينضم إلى قائمة الانتظار عند اكتمال الأمسية.',
+        'قائمة تذوق وقائمة نباتية وأطباق حسب الطلب مع مسببات الحساسية، تُجدول حسب الموسم.',
+        'لوحة تحكم للموظفين: ضيوف الليلة، والتقويم، ومخطط الصالة، وقائمة الانتظار، وملفات الضيوف، والقوائم، والمناسبات الخاصة، وبطاقات الهدايا، والتقارير.',
+        'شاشة للمطبخ تعرض عدد الضيوف في كل جلسة وقائمة الحساسية.',
+        'أدوار المالك والمدير والمضيف والساقي والمطبخ، يرى كل منها ما يحتاجه فقط، مع التحقق على الخادم.',
+      ],
+      tags: ['حجز الطاولات', 'قوائم موسمية', 'لوحة للموظفين'],
+      seo: {
+        title: 'Jamr | موقع مطعم مع حجز الطاولات ولوحة للموظفين',
+        description:
+          'Jamr من TechParadice: موقع مطعم راقٍ مع حجز مباشر للطاولات وقائمة انتظار وقوائم موسمية تعرض مسببات الحساسية ولوحة تحكم لإدارة الأمسية كاملة.',
+        keywords: ['موقع مطعم', 'موقع مطعم راقٍ', 'نظام حجز طاولات', 'قائمة انتظار مطعم', 'لوحة تحكم مطعم', 'TechParadice'],
+      },
+    },
+  },
 ]

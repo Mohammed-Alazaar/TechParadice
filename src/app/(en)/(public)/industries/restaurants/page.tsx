@@ -105,8 +105,8 @@ export default function RestaurantsPage() {
         body="Share your restaurant website and goals. We will review the current journey and prioritise practical improvements."
         ctaHref="/free-audit"
         ctaLabel="Request a free audit"
-        secondaryHref="/work/paradice-cafe"
-        secondaryLabel="See a cafe website we built"
+        secondaryHref="/work/jamr"
+        secondaryLabel="See a restaurant website we built"
       />
     </>
   )

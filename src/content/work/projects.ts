@@ -432,6 +432,83 @@ export const staticProjects: StaticProject[] = [
     },
   },
   {
+    slug: 'jamr',
+    client: 'Jamr',
+    website: 'https://jamr-restaurant.techparadice.com',
+    date: '2026-12-22',
+    industry: 'Restaurants & fine dining',
+    services: ['Website Development', 'UI/UX Design', 'SEO & Content'],
+    tags: ['Table reservations', 'Waitlist', 'Staff dashboard', 'Private dining', 'Neon Postgres', 'Serverless API', 'Vercel'],
+    title: 'A fine dining website with live table reservations, seasonal menus and a staff dashboard',
+    outcome: 'Website, reservations and the evening service in one system',
+    summary:
+      'Jamr is a concept restaurant we created to show what a complete fine dining website can do. Guests see the free tables, reserve in a few minutes and manage their own booking. Staff run the evening, the floor plan, the menus and guest profiles from one dashboard that works on a phone.',
+    challenge:
+      'A fine dining website has to sell an evening before it sells a table, so it needs atmosphere and very few words. Behind that calm page is a hard problem: a small room, fixed seatings, a chef\'s counter and guests with allergies, where one double booking spoils a night. We set out to solve both in one system, without a separate booking service.',
+    approach: [
+      'Mixed classic and modern: pointed arches, eight-pointed stars and a double-ruled menu card in a quiet layout of near-black, warm bone and one brass accent.',
+      'Let large photographs and short sentences carry the story, and kept Reserve within reach on the pages guests browse.',
+      'Put the booking rules in the database, so two guests can never hold the same table for the same seating.',
+      'Designed the dashboard around a real evening: who is arriving, where they sit, and what the kitchen must know.',
+    ],
+    solution: [
+      'A 15-page website: home, menus, wine and pairings, the chef, our story, private dining, gift cards, gallery, visit, contact, FAQ, reservations, booking management, guest account and legal.',
+      'Live reservations for the dining room or the chef\'s counter, with menu, pairing, allergies and occasion chosen in advance. A table is held for 10 minutes while the guest finishes.',
+      'Guests can change or cancel online, and join a waitlist when the evening is full.',
+      'Tasting, vegetarian and a la carte menus with allergens for each course, and seasonal menus that staff schedule ahead of time.',
+      'A staff dashboard with tonight\'s arrivals, a reservations calendar, floor plan, waitlist, guest profiles, menu and wine editor, private dining requests, gift cards, reports and a kitchen view with the allergy list.',
+      'Five staff roles, Owner, Manager, Host, Sommelier and Kitchen, with permissions checked on the server for every request.',
+      'Built as a fast static site with serverless functions on Vercel and a Neon Postgres database. The public demo uses sample guests only.',
+    ],
+    results: [
+      { value: '15', label: 'public pages' },
+      { value: '5', label: 'staff roles, checked on the server' },
+      { value: '1', label: 'system for bookings, menus and service' },
+    ],
+    seo: {
+      title: 'Jamr: Fine Dining Website with Table Reservations & Staff Dashboard',
+      description:
+        'How TechParadice designed and built Jamr, a concept fine dining website with live table reservations, a waitlist, seasonal menus and a staff dashboard, on Vercel and Neon Postgres.',
+      keywords: ['restaurant website', 'fine dining website', 'table reservation system', 'restaurant booking website', 'restaurant staff dashboard', 'restaurant website design'],
+    },
+    ar: {
+      industry: 'المطاعم والضيافة الراقية',
+      tags: ['حجز الطاولات', 'قائمة انتظار', 'لوحة تحكم للموظفين', 'مناسبات خاصة', 'Neon Postgres', 'API بدون خادم', 'Vercel'],
+      title: 'موقع مطعم راقٍ مع حجز مباشر للطاولات وقوائم موسمية ولوحة تحكم للموظفين',
+      outcome: 'الموقع والحجوزات وإدارة الأمسية في نظام واحد',
+      summary:
+        '«جمر» مطعم تخيّلي ابتكرناه لنُظهر ما يمكن أن يقدمه موقع متكامل لمطعم راقٍ. يرى الضيف الطاولات المتاحة ويحجز في دقائق ويدير حجزه بنفسه. ويدير الفريق الأمسية ومخطط الصالة والقوائم وملفات الضيوف من لوحة واحدة تعمل على الهاتف.',
+      challenge:
+        'على موقع المطعم الراقي أن يقدّم أجواء الأمسية قبل أن يعرض الطاولة، لذلك يحتاج إلى حضور بصري وكلمات قليلة. وخلف هذا الهدوء مسألة صعبة: صالة صغيرة وجلسات بمواعيد محددة وطاولة الشيف وضيوف لديهم حساسية من بعض الأطعمة، وحجز مكرر واحد يكفي لإفساد الليلة. أردنا حل الأمرين في نظام واحد دون الاعتماد على خدمة حجز منفصلة.',
+      approach: [
+        'مزجنا الكلاسيكي بالحديث: أقواس مدببة ونجوم ثمانية وبطاقة قائمة بإطار مزدوج، ضمن تصميم هادئ بالأسود الدافئ ولون العظم ولمسة نحاسية واحدة.',
+        'تركنا الصور الكبيرة والجمل القصيرة تروي القصة، وأبقينا الحجز قريبًا في الصفحات التي يتصفحها الضيف.',
+        'وضعنا قواعد الحجز في قاعدة البيانات نفسها، فلا يمكن لضيفين حجز الطاولة ذاتها في الجلسة ذاتها.',
+        'صممنا لوحة التحكم حول أمسية حقيقية: من سيصل، وأين يجلس، وما الذي يجب أن يعرفه المطبخ.',
+      ],
+      solution: [
+        'موقع من 15 صفحة: الرئيسية والقوائم والنبيذ والمشروبات المرافقة والشيف وقصتنا والمناسبات الخاصة وبطاقات الهدايا والمعرض والزيارة والتواصل والأسئلة الشائعة والحجز وإدارة الحجز وحساب الضيف والصفحة القانونية.',
+        'حجز مباشر في الصالة أو على طاولة الشيف، مع اختيار القائمة والمشروبات المرافقة وذكر الحساسية والمناسبة مسبقًا. تُحفظ الطاولة 10 دقائق حتى يُكمل الضيف حجزه.',
+        'يمكن للضيف تعديل حجزه أو إلغاؤه عبر الإنترنت، والانضمام إلى قائمة الانتظار عند اكتمال الأمسية.',
+        'قائمة تذوق وقائمة نباتية وأطباق حسب الطلب مع مسببات الحساسية لكل طبق، وقوائم موسمية يجدولها الفريق مسبقًا.',
+        'لوحة تحكم للموظفين تضم ضيوف الليلة، وتقويم الحجوزات، ومخطط الصالة، وقائمة الانتظار، وملفات الضيوف، ومحرر القوائم والنبيذ، وطلبات المناسبات الخاصة، وبطاقات الهدايا، والتقارير، وشاشة للمطبخ مع قائمة الحساسية.',
+        'خمسة أدوار للفريق: المالك والمدير والمضيف والساقي والمطبخ، مع التحقق من الصلاحيات على الخادم في كل طلب.',
+        'موقع ثابت سريع مع دوال بدون خادم على Vercel وقاعدة بيانات Neon Postgres. ويستخدم العرض التجريبي ضيوفًا افتراضيين فقط.',
+      ],
+      results: [
+        { value: '15', label: 'صفحة عامة' },
+        { value: '5', label: 'أدوار للموظفين يُتحقق منها على الخادم' },
+        { value: '1', label: 'نظام واحد للحجوزات والقوائم والخدمة' },
+      ],
+      seo: {
+        title: 'Jamr: موقع مطعم راقٍ مع حجز الطاولات ولوحة للموظفين',
+        description:
+          'كيف صممت TechParadice وبنت «جمر»، موقع مطعم راقٍ تخيّلي مع حجز مباشر للطاولات وقائمة انتظار وقوائم موسمية ولوحة تحكم للموظفين، على Vercel وNeon Postgres.',
+        keywords: ['موقع مطعم', 'موقع مطعم راقٍ', 'نظام حجز طاولات', 'حجز مطعم عبر الإنترنت', 'لوحة تحكم مطعم', 'تصميم موقع مطعم'],
+      },
+    },
+  },
+  {
     slug: 'mobile-command-control',
     client: 'Mobile Command Control',
     website: 'https://mobilecommandcontrol.com/',
