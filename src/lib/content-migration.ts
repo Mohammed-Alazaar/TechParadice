@@ -132,6 +132,7 @@ async function migrate() {
   // the dashboard) the dashboard version is kept.
   await addOnce('solenne-estates-v1', 'solenne-estates')
   await addOnce('paradice-cafe-v1', 'paradice-cafe')
+  await addOnce('aster-medical-clinic-v1', 'aster-medical-clinic')
 }
 
 async function addOnce(id: string, slug: string) {

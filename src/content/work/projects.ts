@@ -355,6 +355,83 @@ export const staticProjects: StaticProject[] = [
     },
   },
   {
+    slug: 'aster-medical-clinic',
+    client: 'Aster Medical Clinic',
+    website: 'https://aster-clinic.techparadice.com',
+    date: '2026-12-22',
+    industry: 'Healthcare & clinics',
+    services: ['Website Development', 'UI/UX Design', 'SEO & Content'],
+    tags: ['Next.js 16', 'React 19', 'TypeScript', 'Neon Postgres', 'Patient portal', 'Staff dashboards', 'Vercel'],
+    title: 'A multi-specialty clinic website with online booking, a patient portal and doctor and admin dashboards',
+    outcome: 'Clinic website, patient portal and clinical records system in one',
+    summary:
+      'We designed and built Aster Medical Clinic, a complete website and records system for a multi-specialty clinic. Patients book online and see their visits, results and prescriptions in a private portal. Doctors and admins run schedules, patient files and PDF results from role-based dashboards.',
+    challenge:
+      'Most clinic websites are a brochure with a phone number, and booking, results and patient records live in separate tools. A clinic needs one place where patients can find the right doctor, book a visit and see their own results, and where doctors keep notes, prescriptions and lab results that only the right people can open. Because it holds health data, security and privacy had to be built in from the first line, not added at the end.',
+    approach: [
+      'Mapped the patient journey from finding a service to a booked visit, and built every page around one action: book the right doctor.',
+      'Designed a calm, trustworthy look in navy, teal and sand, with clear typography and plenty of space, so information is easy to read on any device.',
+      'Gave each role only what it needs: patients see their own record, doctors see their care team, admins see the whole clinic, enforced in every SQL query and server action.',
+      'Planned security, accessibility and medical SEO from the start: strict headers, rate limits, an audit log, KVKK/GDPR pages and structured data.',
+    ],
+    solution: [
+      'A 25+ page website: home, 12 service pages, a doctors directory with filters and 8 profiles, insurance and pricing, patient guide, FAQ, health blog, careers, contact, urgent care and legal pages.',
+      'Multi-step online booking that saves each appointment straight to the database and the doctor\'s schedule.',
+      'A patient portal with upcoming visits, visit history, shared doctor notes, prescriptions, lab values, PDF results to download and a full export of their own record.',
+      'Doctor dashboard: today\'s schedule, patient files, clinical notes (internal notes never shown to patients), prescriptions, lab values, PDF uploads and a printable patient report.',
+      'Admin dashboard: clinic-wide stats, assigning doctors to patients, adding and removing staff, password resets, messages, job applications, subscribers and the security log.',
+      'Security first: per-request CSP nonces, signed short-lived sessions, hashed passwords, validated inputs, rate limiting and PDFs stored in Postgres and served only after an access check.',
+      'Technical SEO and accessibility: per-page metadata, JSON-LD for MedicalClinic, Physician, FAQPage and MedicalWebPage, sitemap, skip link, keyboard navigation and reduced-motion support.',
+    ],
+    results: [
+      { value: '25+', label: 'public pages' },
+      { value: '3', label: 'roles, scoped in every SQL query' },
+      { value: '1', label: 'system for booking, portal and records' },
+    ],
+    seo: {
+      title: 'Aster Medical Clinic: Clinic Website with Patient Portal & Doctor Dashboard',
+      description:
+        'How TechParadice built a multi-specialty clinic website with online booking, a secure patient portal, doctor and admin dashboards and PDF lab results, on Next.js and Neon Postgres.',
+      keywords: ['clinic website', 'medical clinic website', 'patient portal', 'online appointment booking', 'doctor dashboard', 'healthcare website design', 'medical SEO'],
+    },
+    ar: {
+      industry: 'الرعاية الصحية والعيادات',
+      tags: ['Next.js 16', 'React 19', 'TypeScript', 'Neon Postgres', 'بوابة المرضى', 'لوحات تحكم للفريق', 'Vercel'],
+      title: 'موقع لعيادة متعددة التخصصات مع حجز عبر الإنترنت وبوابة للمرضى ولوحات تحكم للأطباء والإدارة',
+      outcome: 'موقع العيادة وبوابة المرضى ونظام السجلات الطبية في نظام واحد',
+      summary:
+        'صممنا وبنينا Aster Medical Clinic، وهو موقع ونظام سجلات متكامل لعيادة متعددة التخصصات. يحجز المريض موعده عبر الإنترنت ويرى زياراته ونتائجه ووصفاته في بوابة خاصة. ويدير الأطباء والإدارة المواعيد وملفات المرضى ونتائج PDF من لوحات تحكم حسب الدور.',
+      challenge:
+        'معظم مواقع العيادات ليست أكثر من كتيّب ورقم هاتف، بينما يتوزع الحجز والنتائج وسجلات المرضى على أدوات منفصلة. تحتاج العيادة إلى مكان واحد يجد فيه المريض الطبيب المناسب ويحجز موعده ويرى نتائجه، ويحفظ فيه الأطباء الملاحظات والوصفات ونتائج التحاليل بحيث لا يفتحها إلا من يحق له. ولأن النظام يحمل بيانات صحية، كان لا بد من بناء الأمان والخصوصية من السطر الأول.',
+      approach: [
+        'رسمنا رحلة المريض من البحث عن الخدمة حتى حجز الموعد، وبنينا كل صفحة حول هدف واحد: احجز مع الطبيب المناسب.',
+        'صممنا مظهرًا هادئًا يبعث على الثقة بألوان الكحلي والفيروزي والرملي، مع خطوط واضحة ومساحات واسعة لتسهل القراءة على أي جهاز.',
+        'أعطينا كل دور ما يحتاجه فقط: يرى المريض سجله، ويرى الطبيب مرضى فريقه، وترى الإدارة العيادة كاملة، مع التحقق في كل استعلام SQL وكل إجراء على الخادم.',
+        'خططنا للأمان وسهولة الوصول وSEO الطبي منذ البداية: ترويسات أمان صارمة، وحدود للطلبات، وسجل تدقيق، وصفحات KVKK/GDPR، وبيانات منظمة.',
+      ],
+      solution: [
+        'موقع من أكثر من 25 صفحة: الرئيسية و12 صفحة للخدمات ودليل للأطباء مع فلاتر و8 ملفات شخصية، والتأمين والأسعار، ودليل المريض، والأسئلة الشائعة، ومدونة صحية، والوظائف، والتواصل، والطوارئ، والصفحات القانونية.',
+        'حجز عبر الإنترنت على عدة خطوات يحفظ كل موعد مباشرة في قاعدة البيانات وجدول الطبيب.',
+        'بوابة للمرضى تضم المواعيد القادمة وسجل الزيارات وملاحظات الطبيب المشتركة والوصفات وقيم التحاليل ونتائج PDF للتنزيل وتصديرًا كاملًا لسجل المريض.',
+        'لوحة للطبيب: جدول اليوم، وملفات المرضى، والملاحظات السريرية (الملاحظات الداخلية لا تظهر للمريض أبدًا)، والوصفات، وقيم التحاليل، ورفع ملفات PDF، وتقرير قابل للطباعة.',
+        'لوحة للإدارة: إحصاءات العيادة، وربط الأطباء بالمرضى، وإضافة الموظفين وإزالتهم، وإعادة تعيين كلمات المرور، والرسائل، وطلبات التوظيف، والمشتركين، وسجل الأمان.',
+        'الأمان أولًا: CSP بقيمة nonce لكل طلب، وجلسات موقّعة قصيرة العمر، وتشفير كلمات المرور، والتحقق من المدخلات، وحدود للطلبات، وملفات PDF محفوظة في Postgres ولا تُقدَّم إلا بعد التحقق من الصلاحية.',
+        'SEO تقني وسهولة وصول: بيانات وصفية لكل صفحة، وJSON-LD لـ MedicalClinic وPhysician وFAQPage وMedicalWebPage، وخريطة موقع، ورابط تخطٍّ، وتنقل بلوحة المفاتيح، ودعم تقليل الحركة.',
+      ],
+      results: [
+        { value: '+25', label: 'صفحة عامة' },
+        { value: '3', label: 'أدوار يُتحقق منها في كل استعلام SQL' },
+        { value: '1', label: 'نظام واحد للحجز والبوابة والسجلات' },
+      ],
+      seo: {
+        title: 'Aster Medical Clinic: موقع عيادة مع بوابة للمرضى ولوحة للأطباء',
+        description:
+          'كيف بنت TechParadice موقعًا لعيادة متعددة التخصصات مع حجز عبر الإنترنت وبوابة آمنة للمرضى ولوحات تحكم للأطباء والإدارة ونتائج تحاليل PDF، على Next.js وNeon Postgres.',
+        keywords: ['موقع عيادة', 'موقع عيادة طبية', 'بوابة المرضى', 'حجز المواعيد عبر الإنترنت', 'لوحة تحكم الطبيب', 'تصميم مواقع طبية', 'SEO طبي'],
+      },
+    },
+  },
+  {
     slug: 'mobile-command-control',
     client: 'Mobile Command Control',
     website: 'https://mobilecommandcontrol.com/',

@@ -105,8 +105,8 @@ export default function ArClinicsPage() {
         body="شاركنا رابط موقع العيادة وأولوياتك. سنراجع التجربة ونوضح فرصاً عملية لتحسينها."
         ctaHref="/ar/free-audit"
         ctaLabel="اطلب تدقيقاً مجانياً"
-        secondaryHref="/ar/work"
-        secondaryLabel="اطّلع على أعمالنا"
+        secondaryHref="/ar/work/aster-medical-clinic"
+        secondaryLabel="شاهد موقع عيادة من أعمالنا"
       />
     </>
   )
