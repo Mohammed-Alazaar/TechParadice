@@ -105,8 +105,8 @@ export default function ArRestaurantsPage() {
         body="شاركنا رابط موقع مطعمك وأهدافك. سنراجع الرحلة الحالية ونرتب التحسينات العملية حسب الأولوية."
         ctaHref="/ar/free-audit"
         ctaLabel="اطلب تدقيقاً مجانياً"
-        secondaryHref="/ar/work/jamr"
-        secondaryLabel="شاهد موقع مطعم من أعمالنا"
+        secondaryHref="/ar/work/paradice-cafe"
+        secondaryLabel="شاهد موقع مقهى من أعمالنا"
       />
     </>
   )

@@ -137,8 +137,6 @@ async function migrate() {
 }
 
 async function addOnce(id: string, slug: string) {
-  // Previews may share the live database, so a new entry waits for the merge.
-  if (process.env.VERCEL_ENV === 'preview') return
   await runOnce(id, async () => {
     const project = staticProjects.find((p) => p.slug === slug)
     if (project) {
