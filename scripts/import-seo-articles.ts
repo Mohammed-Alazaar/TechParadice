@@ -30,9 +30,11 @@ async function main() {
     groups.set(record.translationId, pair)
   }
 
-  const operations = [...groups.entries()].map(([translationId, pair]) => {
+  const operations = [...groups.entries()].flatMap(([translationId, pair]) => {
     const en = pair.en
     const ar = pair.ar
+    // Arabic translation of an English post that was written in the admin dashboard.
+    if (ar && !en) return []
     if (!en || !ar) throw new Error(`Missing translation for ${translationId}`)
     if (en.slug !== ar.slug) throw new Error(`Slug mismatch for ${translationId}`)
     return {

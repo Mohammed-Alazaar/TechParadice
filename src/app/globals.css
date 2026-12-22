@@ -10,6 +10,13 @@
     --font-arabic: 'Noto Sans Arabic';
   }
 
+  /* Headings, buttons and labels use the Latin display fonts, which have no
+     Arabic letters. Name the Arabic font next so they don't drop to a system font. */
+  :root:lang(ar) {
+    --font-figtree: 'Figtree', 'Noto Sans Arabic';
+    --font-plus-jakarta: 'Plus Jakarta Sans', 'Noto Sans Arabic';
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -126,7 +133,7 @@
   }
 }
 
-/* English homepage: restrained editorial layout matching the approved reference. */
+/* Homepage (both languages): restrained editorial layout matching the approved reference. */
 .home-page {
   background: #fff;
   color: #101112;
@@ -249,12 +256,13 @@
   grid-template-columns: 56px 1fr;
   gap: 28px;
   min-height: 104px;
-  padding: 4px 32px 0 4px;
+  padding-block: 4px 0;
+  padding-inline: 4px 32px;
 }
 
 .home-service + .home-service {
-  border-left: 1px solid #c4c9cb;
-  padding-left: 46px;
+  border-inline-start: 1px solid #c4c9cb;
+  padding-inline-start: 46px;
 }
 
 .home-service-icon {
@@ -388,7 +396,7 @@
 .home-legacy-sections img { border-radius: 0 !important; }
 .home-legacy-sections .bg-white\/5 { background: #f3f4f4 !important; }
 .home-legacy-sections .bg-white\/\[0\.05\] { background: #f3f4f4 !important; }
-.home-legacy-sections .absolute.-right-12 { display: none; }
+.home-legacy-sections .absolute.-end-12 { display: none; }
 
 /* Technology list */
 .home-legacy-sections > section:first-child {
@@ -413,10 +421,10 @@
 
 .home-legacy-sections > section:nth-child(2) li {
   padding: 8px 24px;
-  border-left: 1px solid #cbd0d1;
+  border-inline-start: 1px solid #cbd0d1;
 }
 
-.home-legacy-sections > section:nth-child(2) li:first-child { border-left: 0; padding-left: 0; }
+.home-legacy-sections > section:nth-child(2) li:first-child { border-inline-start: 0; padding-inline-start: 0; }
 .home-legacy-sections > section:nth-child(2) li > span {
   width: auto;
   height: auto;
@@ -523,7 +531,7 @@
   .home-service + .home-service {
     min-height: 0;
     padding: 20px 0;
-    border-left: 0;
+    border-inline-start: 0;
   }
   .home-service + .home-service { border-top: 1px solid #c4c9cb; }
   .home-about { padding-block: 32px; }
@@ -907,6 +915,25 @@ html.dark .blog-content th {
 .site-shell-ar h3,
 .site-shell-ar h4 { font-family: var(--font-arabic), sans-serif; }
 
+/* Arabic letters join up, so letter-spacing breaks words apart, and the marks
+   above and below the line need more height than Latin headings. */
+.site-shell-ar :is(h1, h2, h3, h4, p, a, blockquote, [class*="tracking-"], .text-caption):not([aria-label="TechParadice"]) {
+  letter-spacing: 0 !important;
+}
+.site-shell.site-shell-ar .page-hero h1,
+.site-shell-ar .heading-h1,
+.site-shell-ar .home-hero-copy h1 { line-height: 1.35; }
+.site-shell.site-shell-ar h2.heading-h2,
+.site-shell-ar .home-about-copy h2,
+.site-shell-ar .home-legacy-sections blockquote { line-height: 1.45 !important; }
+
+/* 11px labels are legible in Latin capitals but too small for Arabic. */
+.site-shell-ar .text-caption,
+.site-shell-ar [class*="text-[11px]"] { font-size: 13px; line-height: 1.5; }
+
+/* Diagonal "open" arrows point the reading direction. */
+[dir="rtl"] .lucide-arrow-up-right { transform: scaleX(-1); }
+
 @media (max-width: 800px) {
   .site-shell .page-hero { padding-top: 100px; padding-bottom: 36px; }
   .site-shell main section[class*="py-16"],
@@ -1026,6 +1053,9 @@ html.dark .site-shell .home-button-secondary { background: #111415; color: #f2f5
 html.dark .site-shell .home-legacy-sections > section { background: #111415 !important; }
 html.dark .site-shell .home-legacy-sections > section:nth-child(2),
 html.dark .site-shell .home-legacy-sections > section:nth-child(5) { background: #1b2223 !important; }
+html.dark .site-shell .home-legacy-sections h2,
+html.dark .site-shell .home-legacy-sections h3,
+html.dark .site-shell .home-legacy-sections blockquote { color: #f2f5f5 !important; }
 html.dark .site-shell .home-legacy-sections p,
 html.dark .site-shell .home-legacy-sections figcaption { color: #c2c9ca !important; }
 html.dark .site-shell .home-legacy-sections .text-teal,

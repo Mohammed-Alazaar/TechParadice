@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { Clock, Mail, MapPin } from 'lucide-react'
 import { PageHero } from '@/components/sections/PageHero'
 import { Section } from '@/components/ui/Section'
@@ -36,16 +37,14 @@ export default function ArContactPage() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <aside className="space-y-8">
             <div>
-              <div className="flex items-center gap-3">
-                <Mail size={18} className="text-teal" />
-                <p className="text-caption uppercase text-teal">البريد الإلكتروني</p>
-              </div>
-              <a
+              <p className="text-caption uppercase text-teal">راسلنا</p>
+              <Link
                 href={`mailto:${BRAND.email}`}
-                className="mt-2 block text-[15px] text-white/80 hover:text-teal"
+                className="mt-3 inline-flex items-center gap-2 font-display text-h3 font-semibold text-white hover:text-teal"
               >
+                <Mail size={20} />
                 {BRAND.email}
-              </a>
+              </Link>
             </div>
 
             <div className="h-px w-full bg-border-dark" />

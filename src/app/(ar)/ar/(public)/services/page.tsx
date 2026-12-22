@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { PageHero } from '@/components/sections/PageHero'
 import { Section, SectionHeading } from '@/components/ui/Section'
+import { Faq } from '@/components/sections/Faq'
 import { CtaBanner } from '@/components/sections/CtaBanner'
 import { getArServices, type ArabicService } from '@/lib/services'
 import { buildMetadata } from '@/lib/seo'
@@ -222,14 +223,7 @@ export default async function ArServicesPage() {
           description="تشرح صفحة كل خدمة المخرجات المعتادة وآلية العمل والأدوات والأسئلة المرتبطة بها بمزيد من التفصيل."
         />
         <div className="mt-10 max-w-3xl">
-          <ul className="divide-y divide-border-dark">
-            {overviewFaqs.map((faq) => (
-              <li key={faq.q} className="py-6">
-                <p className="font-display text-[17px] font-semibold text-white">{faq.q}</p>
-                <p className="mt-2 text-[15px] text-white/70">{faq.a}</p>
-              </li>
-            ))}
-          </ul>
+          <Faq items={overviewFaqs} />
         </div>
       </Section>
 

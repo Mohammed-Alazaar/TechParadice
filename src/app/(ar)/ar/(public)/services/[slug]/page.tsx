@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { PageHero } from '@/components/sections/PageHero'
 import { Section, SectionHeading } from '@/components/ui/Section'
+import { Faq } from '@/components/sections/Faq'
 import { CtaBanner } from '@/components/sections/CtaBanner'
 import { ButtonLink } from '@/components/ui/Button'
+import { Badge } from '@/components/ui/Badge'
 import { getArService, getAllServiceSlugs } from '@/lib/services'
 import { getArPortfolio } from '@/lib/portfolio'
 import { localizePortfolioIndustryAr, localizePortfolioTimelineAr } from '@/lib/i18n/portfolio-ar'
@@ -194,6 +196,9 @@ export default async function ArServiceDetailPage({ params }: Params) {
                     <div className="absolute inset-0 flex items-center justify-center font-display text-[56px] font-extrabold text-white/10">
                       {c.client}
                     </div>
+                    <div className="absolute end-4 top-4">
+                      <Badge tone="teal">{c.outcomeAr}</Badge>
+                    </div>
                   </div>
                   <div className="p-6">
                     <h3 className="font-display text-h4 font-semibold text-white">
@@ -214,14 +219,7 @@ export default async function ArServiceDetailPage({ params }: Params) {
         <Section tone="void">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
             <SectionHeading eyebrow="الأسئلة الشائعة" title={`أسئلة حول ${name}`} />
-            <ul className="divide-y divide-border-dark">
-              {faqs.map((faq) => (
-                <li key={faq.q} className="py-6">
-                  <p className="font-display text-[17px] font-semibold text-white">{faq.q}</p>
-                  <p className="mt-2 text-[15px] text-white/70">{faq.a}</p>
-                </li>
-              ))}
-            </ul>
+            <Faq items={faqs} />
           </div>
         </Section>
       ) : null}
@@ -252,7 +250,7 @@ export default async function ArServiceDetailPage({ params }: Params) {
                       <p className="mt-2 text-[14px] text-white/60">{r.shortAr}</p>
                     </div>
                     <span className="mt-6 inline-flex items-center gap-1 text-[13px] font-semibold text-teal">
-                      استكشف المشروع <ArrowUpRight size={14} />
+                      عرض الخدمة <ArrowUpRight size={14} />
                     </span>
                   </Link>
                 </li>

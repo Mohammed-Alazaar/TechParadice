@@ -24,7 +24,7 @@ export function CtaBanner({
         <div className="relative overflow-hidden rounded-3xl border border-border-light bg-gradient-to-br from-neutral-50 via-white to-white p-10 dark:border-border-dark dark:from-surface dark:via-void dark:to-void sm:p-14 lg:p-20">
           <span
             aria-hidden
-            className="pointer-events-none absolute -right-12 -top-12 font-display text-[280px] font-extrabold leading-none text-teal/10"
+            className="pointer-events-none absolute -end-12 -top-12 font-display text-[280px] font-extrabold leading-none text-teal/10"
           >
             /
           </span>
@@ -36,7 +36,7 @@ export function CtaBanner({
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={ctaHref} size="lg">
                 {ctaLabel}
-                <ArrowRight size={16} />
+                <ArrowRight size={16} className="rtl:rotate-180" />
               </ButtonLink>
               <ButtonLink href={secondaryHref} variant="secondary" size="lg">
                 {secondaryLabel}

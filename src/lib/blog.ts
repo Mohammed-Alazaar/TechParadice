@@ -81,6 +81,7 @@ function toArPost(doc: any): BlogPostAr {
 }
 
 const arabicCategories: Record<string, string> = {
+  Web: 'تطوير الويب',
   'B2B Marketing': 'التسويق بين الشركات',
   'B2B Paid Advertising': 'الإعلانات المدفوعة بين الشركات',
   'B2B Content Marketing': 'تسويق المحتوى بين الشركات',
@@ -133,6 +134,7 @@ function toCuratedArPost(article: ReturnType<typeof getCuratedArticles>[number])
     readingTime: `${minutes} min read`,
     readingTimeAr: `${minutes} دقائق قراءة`,
     bodyAr: [],
+    cover: article.cover,
     publishedAr: true,
     published: true,
     draft: false,

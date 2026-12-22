@@ -140,7 +140,7 @@ export default function ArAboutPage() {
         <div className="grid gap-12 lg:grid-cols-2">
           <SectionHeading
             eyebrow="شبكة المتخصصين"
-            title={<>الخبرات المناسبة، <span className="text-teal">بقيادة ${BRAND.owner}.</span></>}
+            title={<>الخبرات المناسبة، <span className="text-teal">بقيادة {BRAND.owner}.</span></>}
             description="نُشكّل كل فريق وفق المشروع. نختار المساهمين لخبرتهم ذات الصلة، ونحدد لهم نطاقًا واضحًا، ونعمل جميعًا وفق معايير تنفيذ مشتركة."
           />
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
