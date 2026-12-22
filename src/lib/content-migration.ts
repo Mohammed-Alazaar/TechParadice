@@ -133,6 +133,7 @@ async function migrate() {
   await addOnce('solenne-estates-v1', 'solenne-estates')
   await addOnce('paradice-cafe-v1', 'paradice-cafe')
   await addOnce('aster-medical-clinic-v1', 'aster-medical-clinic')
+  await addOnce('jamr-v1', 'jamr')
 }
 
 async function addOnce(id: string, slug: string) {
