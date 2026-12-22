@@ -206,4 +206,59 @@ export const products: Product[] = [
       },
     },
   },
+  {
+    slug: 'aster-medical-clinic',
+    name: 'Aster Medical Clinic',
+    website: 'https://aster-clinic.techparadice.com',
+    tech: [
+      'Next.js 16 + React 19',
+      'TypeScript',
+      'Tailwind CSS v4',
+      'Neon Postgres',
+      'JWT sessions + bcrypt',
+      'Vercel',
+    ],
+    category: 'Clinic website & patient records system',
+    tagline: 'A clinic website where patients book online and see their own results, and doctors and admins run everything from secure dashboards.',
+    summary:
+      'Aster Medical Clinic is the clinic website and records system we built. Patients find a doctor, book online and see their visits, prescriptions and PDF results in a private portal. Doctors and admins manage schedules, patient files and staff from role-based dashboards.',
+    features: [
+      'Multi-step online booking that goes straight to the doctor\'s schedule.',
+      'A patient portal with visits, shared doctor notes, prescriptions, lab values, PDF results and a full record download.',
+      'Doctor dashboard: today\'s schedule, patient files, clinical notes, prescriptions, lab values, PDF uploads and a printable report.',
+      'Admin dashboard: clinic stats, doctor assignment, staff management, messages, job applications and a security log.',
+      'Patient, doctor and admin access scoped in every SQL query and server action, not only in the UI.',
+      'Strict CSP with per-request nonces, rate limiting, signed sessions and PDFs served only after an access check.',
+      '25+ pages with medical structured data, KVKK/GDPR pages and accessible, keyboard-friendly forms.',
+    ],
+    tags: ['Online booking', 'Patient portal', 'Doctor dashboard'],
+    seo: {
+      title: 'Aster Medical Clinic | Clinic website with patient portal & doctor dashboard',
+      description:
+        'Aster Medical Clinic by TechParadice: a clinic website with online booking, a secure patient portal, doctor and admin dashboards and PDF lab results.',
+      keywords: ['clinic website', 'medical clinic website', 'patient portal', 'online appointment booking', 'doctor dashboard', 'TechParadice'],
+    },
+    ar: {
+      category: 'موقع عيادة ونظام سجلات المرضى',
+      tagline: 'موقع عيادة يحجز فيه المريض عبر الإنترنت ويرى نتائجه، ويدير الأطباء والإدارة كل شيء من لوحات تحكم آمنة.',
+      summary:
+        'Aster Medical Clinic هو موقع العيادة ونظام السجلات الذي بنيناه. يجد المريض طبيبه ويحجز عبر الإنترنت ويرى زياراته ووصفاته ونتائج PDF في بوابة خاصة. ويدير الأطباء والإدارة المواعيد وملفات المرضى والموظفين من لوحات تحكم حسب الدور.',
+      features: [
+        'حجز عبر الإنترنت على عدة خطوات يصل مباشرة إلى جدول الطبيب.',
+        'بوابة للمرضى تضم الزيارات وملاحظات الطبيب المشتركة والوصفات وقيم التحاليل ونتائج PDF وتنزيل السجل كاملًا.',
+        'لوحة للطبيب: جدول اليوم، وملفات المرضى، والملاحظات السريرية، والوصفات، وقيم التحاليل، ورفع ملفات PDF، وتقرير قابل للطباعة.',
+        'لوحة للإدارة: إحصاءات العيادة، وربط الأطباء بالمرضى، وإدارة الموظفين، والرسائل، وطلبات التوظيف، وسجل الأمان.',
+        'صلاحيات المريض والطبيب والإدارة يُتحقق منها في كل استعلام SQL وكل إجراء على الخادم، لا في الواجهة فقط.',
+        'CSP صارم بقيمة nonce لكل طلب، وحدود للطلبات، وجلسات موقّعة، وملفات PDF لا تُقدَّم إلا بعد التحقق من الصلاحية.',
+        'أكثر من 25 صفحة مع بيانات منظمة طبية، وصفحات KVKK/GDPR، ونماذج سهلة الوصول تعمل بلوحة المفاتيح.',
+      ],
+      tags: ['حجز عبر الإنترنت', 'بوابة المرضى', 'لوحة للأطباء'],
+      seo: {
+        title: 'Aster Medical Clinic | موقع عيادة مع بوابة للمرضى ولوحة للأطباء',
+        description:
+          'Aster Medical Clinic من TechParadice: موقع عيادة مع حجز عبر الإنترنت وبوابة آمنة للمرضى ولوحات تحكم للأطباء والإدارة ونتائج تحاليل PDF.',
+        keywords: ['موقع عيادة', 'موقع عيادة طبية', 'بوابة المرضى', 'حجز المواعيد عبر الإنترنت', 'لوحة تحكم الطبيب', 'TechParadice'],
+      },
+    },
+  },
 ]

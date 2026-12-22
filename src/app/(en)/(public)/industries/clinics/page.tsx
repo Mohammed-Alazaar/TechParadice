@@ -105,8 +105,8 @@ export default function ClinicsPage() {
         body="Share your clinic website and priorities. We will review the experience and highlight practical opportunities to improve it."
         ctaHref="/free-audit"
         ctaLabel="Request a free audit"
-        secondaryHref="/work"
-        secondaryLabel="See our work"
+        secondaryHref="/work/aster-medical-clinic"
+        secondaryLabel="See a clinic website we built"
       />
     </>
   )
